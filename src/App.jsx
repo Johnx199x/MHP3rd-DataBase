@@ -25,7 +25,6 @@ function App() {
         <SearchProvider>
           <HeaderApp />
           <SideBar />
-          
            <div className='main-container'>
             <Suspense fallback={<CustomLoader />}>
               <Routes>
