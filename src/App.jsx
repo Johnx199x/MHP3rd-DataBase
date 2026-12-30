@@ -1,6 +1,6 @@
 import "./Styles/App.css"
-import { lazy, Suspense } from "react"
-import { HashRouter, Routes, Route } from "react-router-dom"
+import { lazy, Suspense, useEffect } from "react"
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
 import { HeaderApp } from "./Components/layout/HeaderApp"
 import { FooterApp } from "./Components/layout/FooterApp"
 import { SideBar } from "./Components/layout/SideBar"
@@ -8,6 +8,7 @@ import { SearchProvider } from "./context/SearchContext"
 import CustomLoader from "./Components/ui/CustomLoader"
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { Analytics } from "@vercel/analytics/react"
+import { PAGE_META, applyPageMeta } from "./utils/seo"
 
 const HomePage = lazy(() => import("./pages/HomePage"))
 const MonstersPage = lazy(() => import("./pages/MonstersPage"))
@@ -16,11 +17,27 @@ const ItemsPage = lazy(() => import("./pages/ItemsPage"))
 const UbicationsPage = lazy(() => import("./pages/UbicationsPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
 
+/**
+ * Mantiene <title>, la meta description y el canonical sincronizados con la
+ * ruta activa. Sin esto, las 6 páginas compartirían los mismos metadatos.
+ */
+function DocumentMeta() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    // Normaliza barra final: "/monsters/" y "/monsters" deben dar los mismos
+    // metadatos, o la ruta con barra caería al fallback de home.
+    const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+    applyPageMeta(PAGE_META[key] || PAGE_META["*"])
+  }, [pathname])
+
+  return null
+}
 
 function App() {
 
   return (
-   <HashRouter>
+   <BrowserRouter>
       <div className="app-container">
         <SearchProvider>
           <HeaderApp />
@@ -44,8 +61,9 @@ function App() {
 
         <Analytics />
         <SpeedInsights />
+        <DocumentMeta />
       </div>
-    </HashRouter>
+    </BrowserRouter>
   );
 } 
 

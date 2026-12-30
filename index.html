@@ -3,21 +3,81 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="MHP3rd Database: Monster Hunter Portable 3rd information, monsters, quests, and more.">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!--
+    Tipografía: Zilla Slab (títulos) + Inter (UI y datos).
+    preconnect abre el canal antes de que CSS lo pida; display=swap pinta con
+    la fuente de reserva para no bloquear el primer render.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!--
+    Los metadatos por ruta (title, description, canonical, og:) los escribe
+    src/utils/seo.js al cambiar de página. Lo que hay aquí es el valor por
+    defecto, que es el que verá un rastreador que no ejecuta JavaScript.
+  -->
+  <title>MHP3rd Database — Monster Hunter Portable 3rd: Monsters, Quests &amp; Loot</title>
+  <meta name="description"
+    content="Fan database for Monster Hunter Portable 3rd: 60 monsters with weaknesses, elements, drop rates and hunt tips, plus all 129 village quests with rewards and key quest markers.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://mhp3rd-database.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MHP3rd Database">
+  <meta property="og:title"
+    content="MHP3rd Database — Monster Hunter Portable 3rd: Monsters, Quests &amp; Loot">
+  <meta property="og:description"
+    content="Fan database for Monster Hunter Portable 3rd: 60 monsters with weaknesses, elements, drop rates and hunt tips, plus all 129 village quests with rewards and key quest markers.">
+  <meta property="og:url" content="https://mhp3rd-database.vercel.app/">
+  <meta property="og:image" content="https://mhp3rd-database.vercel.app/web-app-manifest-512x512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="MHP3rd Database logo">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+    content="MHP3rd Database — Monster Hunter Portable 3rd: Monsters, Quests &amp; Loot">
+  <meta name="twitter:description"
+    content="Fan database for Monster Hunter Portable 3rd: 60 monsters with weaknesses, elements, drop rates and hunt tips, plus all 129 village quests with rewards and key quest markers.">
+  <meta name="twitter:image" content="https://mhp3rd-database.vercel.app/web-app-manifest-512x512.png">
+  <meta name="twitter:image:alt" content="MHP3rd Database logo">
+
+  <meta name="theme-color" content="#1a1a2e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e2e8f0" media="(prefers-color-scheme: light)">
+
+  <!-- Icons. favicon.svg (240 kB) se excluye a propósito: es un PNG en base64
+       dentro de un SVG y se descarga en cada carga. Usamos el PNG de 8 kB. -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-title" content="Mh3rd-Data-Base" />
+  <meta name="apple-mobile-web-app-title" content="MHP3rd Database" />
   <link rel="manifest" href="/site.webmanifest" />
 
- 
-
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#000000" />
-
-
-  <title>MHP3rd Data-Base</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "MHP3rd Database",
+    "alternateName": "Monster Hunter Portable 3rd Database",
+    "url": "https://mhp3rd-database.vercel.app/",
+    "description": "Fan database for Monster Hunter Portable 3rd: monsters with weaknesses, elements, drop rates and hunt tips, plus all village quests with rewards and key quest markers.",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "about": {
+      "@type": "Thing",
+      "name": "Monster Hunter Portable 3rd",
+      "description": "Action role-playing game developed and published by Capcom for the PlayStation Portable."
+    }
+  }
+  </script>
 </head>
 
 <body>

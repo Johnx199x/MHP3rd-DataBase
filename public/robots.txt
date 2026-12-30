@@ -1,3 +1,7 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Los rastreadores que no ejecutan JS ven el shell vacío de la SPA;
+# no bloqueamos nada para que puedan leer index.html y el sitemap.
+Sitemap: https://mhp3rd-database.vercel.app/sitemap.xml
