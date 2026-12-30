@@ -7,12 +7,10 @@ export const useMonsterData = () => {
   const [allMonsters, setAllMonsters] = useState([])
 
   useEffect(() => {
-    const fetchMonsters = async () => {
+    const fetchMonsters = () => {
       try {
         setLoading(true)
         setError(null)
-
-        await new Promise(resolve => setTimeout(resolve, 100))
 
         const allMonster = []
 

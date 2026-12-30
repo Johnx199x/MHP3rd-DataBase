@@ -7,12 +7,10 @@ export const useQuestData = () => {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    const fetchQuests = async () => {
+    const fetchQuests = () => {
       try {
         setLoading(true)
         setError(null)
-
-        await new Promise(resolve => setTimeout(resolve, 100))
 
         const questArr = []
 
