@@ -1,20 +1,29 @@
 /* Las variables globales de color/acento ahora están en src/Styles/App.css */
 
-.item-type-select{
-    list-style: none;
-    display: flex;
-    flex: 1;
-    margin: 0;
-    padding: 0;
+/*
+ * Barra de herramientas (selector Small/Large + contador de resultados).
+ * Se alinea con las fichas: mismo margen de 1.25rem y el mismo tope de
+ * 900px que `.monster-list`, en vez de ir a sangre hasta el borde del
+ * sidebar. `width` queda en auto para que el padding no desborde la caja.
+ */
+.monsters-toolbar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 0;
 }
-.item-type-select > li{
-    cursor: pointer;
-    flex: auto;
-    padding: 1.5rem;
-    text-align: center;
-    margin: 0;
-    font-size: 20px;
-    font-weight: 500;
+
+.monsters-toolbar > nav,
+.monsters-toolbar > .search-results-indicator {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Mismo ritmo que `.monster-list` en pantallas estrechas. */
+@media (max-width: 768px) {
+  .monsters-toolbar {
+    padding: 0.75rem 0.75rem 0;
+  }
 }
 
 .search-results-indicator {
@@ -23,26 +32,25 @@
   border-radius: 8px;
   display: flex;
   flex-direction: column;
-  font-family: 'Segoe UI', Arial, sans-serif;
   align-items: center;
 }
 
 .results-count {
   font-weight: 600;
-  color: var(--second-text-color-dark);
+  color: var(--text-secondary);
   font-size: 1.1rem;
   margin-bottom: 4px;
 }
 
 .no-results {
-  color: var(--monster-accent-color-light);
+  color: var(--detail-color-dark);
   font-size: 0.98rem;
   margin-top: 4px;
   font-style: italic;
   letter-spacing: 0.01em;
 }
 
-
-
-
+body.lightTheme .no-results {
+  color: var(--detail-color-light);
+}
 

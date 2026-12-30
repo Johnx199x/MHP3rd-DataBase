@@ -1,4 +1,4 @@
-import "../Styles/Theme.css"
+import "../Styles/App.css"
 
 export const ThemeContext = ({theme}) => {
     let $body = document.body;

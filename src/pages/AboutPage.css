@@ -1,253 +1,255 @@
+/*
+ * Página "Acerca de".
+ * Se quitan `backdrop-filter`, el `translateY` del hover y la fuente Roboto,
+ * que nunca se cargaba. Los colores de marca de cada plataforma (GitHub,
+ * LinkedIn, Telegram, correo) se mantienen: son información real.
+ */
 .about {
-    padding: 2rem;
-    max-width: 900px;
-    margin: 0 auto;
-    color: var(--main-text-color-dark);
-    line-height: 1.6;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  color: var(--main-text-color-dark);
+  line-height: 1.6;
 }
 
 .about-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .about-section {
-    background: var(--glass-background-dark);
-    border: 1px solid var(--glass-border-dark);
-    border-top: 3px solid var(--main-interactive-color);
-    border-radius: 16px;
-    padding: 2rem;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s ease;
+  background: var(--glass-background-dark);
+  border: 1px solid var(--glass-border-dark);
+  /* Filete superior: cada sección del acta queda marcada por su regla. */
+  border-top: 3px solid var(--main-interactive-color);
+  border-radius: 14px;
+  padding: 1.75rem;
+  transition: border-color 0.2s ease;
 }
 
 .about-section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(78, 205, 196, 0.15);
-    border-color: var(--main-interactive-color);
+  border-color: var(--main-interactive-color);
 }
 
 .about-section-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    gap: 1rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
 }
 
 .about-section-icon {
-    font-size: 1.8rem;
-    color: var(--main-interactive-color);
-    background: var(--glass-background-dark);
-    padding: 0.8rem;
-    border-radius: 12px;
-    border: 1px solid var(--glass-border-dark);
-    transition: all 0.3s ease;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--main-interactive-color);
+  background: var(--second-background-color);
+  padding: 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border-dark);
 }
 
-.about-section:hover .about-section-icon {
-    color: var(--monster-gold-color);
-    background: rgba(255, 215, 0, 0.1);
-    border-color: var(--monster-gold-color);
-}
-
-.about-section h4 {
-    margin: 0;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--main-text-color-dark);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+.about-section h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--main-text-color-dark);
 }
 
 .about-section p {
-    font-family: 'Roboto', sans-serif;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1rem;
-    text-align: justify;
+  margin: 0;
+  color: var(--main-text-color-dark);
+  font-size: 1rem;
+  text-align: left;
+  /* Sin `justify`: en columnas de ~900px produce ríos de espacio en blanco.
+     Y se limita la medida a ~70 caracteres para que la lectura sea cómoda. */
+  max-width: 70ch;
 }
 
+/* --- Créditos --- */
 .about-credits-list {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0 0;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0 0;
 }
 
 .about-credits-item {
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 0.8rem;
-    border-left: 3px solid var(--detail-color-dark);
+  background: var(--second-background-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid var(--detail-color-dark);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .about-credits-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-left-color: var(--monster-gold-color);
+  background: var(--main-background-color-dark-hover);
+  border-left-color: var(--main-interactive-color);
 }
 
 .about-credits-item a {
-    font-weight: 600;
-    color: var(--main-interactive-color);
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .about-credits-item a:hover {
-    color: var(--monster-gold-color);
-    border-bottom-color: var(--monster-gold-color);
+  border-bottom-color: currentColor;
 }
 
+/* --- Contacto --- */
 .about-contact-container {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
 }
 
 .about-contact-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 60px;
-    height: 60px;
-    background: var(--glass-background-dark);
-    border: 2px solid var(--glass-border-dark);
-    border-radius: 16px;
-    text-decoration: none;
-    transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .about-contact-link:hover {
-    border-color: var(--main-interactive-color);
-    transform: translateY(-5px);
-
+  border-color: var(--main-interactive-color);
+  background: var(--hover-color-dark);
 }
 
 .about-contact-icon {
-    font-size: 1.5rem;
-    color: var(--main-interactive-color);
+  font-size: 1.5rem;
+  color: var(--main-interactive-color);
+  transition: color 0.2s ease;
 }
 
-.about-contact-link:hover .about-contact-icon {
-    color: var(--monster-gold-color);
+/* Colores de marca por plataforma: identifican el destino. */
+.about-contact-link[data-platform='github']:hover .about-contact-icon {
+  color: var(--main-text-color-dark);
 }
 
-/* Platform specific colors */
-.about-contact-link[data-platform="github"]:hover {
-    border-color: #333;
+.about-contact-link[data-platform='email']:hover .about-contact-icon {
+  color: #ea4335;
 }
 
-.about-contact-link[data-platform="github"]:hover .about-contact-icon {
-    color: #333;
+.about-contact-link[data-platform='linkedin'] .about-contact-icon {
+  color: #4aa3df;
 }
 
-.about-contact-link[data-platform="email"]:hover {
-    border-color: #ea4335;
+.about-contact-link[data-platform='linkedin']:hover {
+  border-color: #4aa3df;
 }
 
-.about-contact-link[data-platform="email"]:hover .about-contact-icon {
-    color: #ea4335;
+.about-contact-link[data-platform='telegram'] .about-contact-icon {
+  color: #24a1de;
 }
 
-.about-contact-link[data-platform="linkedin"] .about-contact-icon {
-    color: #0077B5;
+.about-contact-link[data-platform='telegram']:hover {
+  border-color: #24a1de;
 }
 
-.about-contact-link[data-platform="linkedin"]:hover {
-    border-color: #0077B5;
+/* --- Tema claro --- */
+body.lightTheme .about {
+  color: var(--main-text-color-light);
 }
 
-.about-contact-link[data-platform="telegram"] .about-contact-icon {
-    color: #24A1DE;
-}
-
-.about-contact-link[data-platform="telegram"]:hover {
-    border-color: #24A1DE;
-}
-
-/* Light theme */
 body.lightTheme .about-section {
-    background: var(--glass-background-light);
-    border-color: var(--glass-border-light);
-    color: var(--main-text-color-light);
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+  border-top-color: var(--main-interactive-color);
 }
 
-body.lightTheme .about-section h4 {
-    color: var(--main-text-color-light);
-}
-
+body.lightTheme .about-section h2,
 body.lightTheme .about-section p {
-    color: var(--second-text-color-light);
+  color: var(--main-text-color-light);
 }
 
 body.lightTheme .about-section-icon {
-    background: var(--glass-background-light);
-    border-color: var(--glass-border-light);
-    color: var(--main-interactive-color-dark);
+  background: var(--glass-background-light);
+  border-color: var(--glass-border-light);
+  color: var(--main-interactive-color);
 }
 
 body.lightTheme .about-credits-item {
-    background: rgba(0, 0, 0, 0.02);
-    border-left-color: var(--detail-color-light);
+  background: var(--glass-background-light);
+  border-left-color: var(--detail-color-light);
 }
 
 body.lightTheme .about-credits-item:hover {
-    background: rgba(0, 0, 0, 0.05);
+  background: var(--main-background-color-light-hover);
+  border-left-color: var(--main-interactive-color);
 }
 
 body.lightTheme .about-credits-item a {
-    color: var(--main-interactive-color-dark);
+  color: var(--main-interactive-color);
 }
 
 body.lightTheme .about-contact-link {
-    background: var(--glass-background-light);
-    border-color: var(--glass-border-light);
+  background: var(--glass-background-light);
+  border-color: var(--glass-border-light);
 }
 
-/* Responsive Design */
+body.lightTheme .about-contact-link:hover {
+  background: var(--hover-color-light);
+  border-color: var(--main-interactive-color);
+}
+
+/* En papel, el gris de GitHub se ve; en tinta oscura no. */
+body.lightTheme .about-contact-link[data-platform='github']:hover .about-contact-icon {
+  color: #333333;
+}
+
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .about {
-        padding: 1rem;
-    }
-    
-    .about-section {
-        padding: 1.5rem;
-    }
-    
-    .about-section h4 {
-        font-size: 1.2rem;
-    }
-    
-    .about-section p {
-        font-size: 0.9rem;
-        text-align: left;
-    }
-    
-    .about-contact-link {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .about-contact-icon {
-        font-size: 1.3rem;
-    }
+  .about {
+    padding: 1rem;
+  }
+
+  .about-section {
+    padding: 1.25rem;
+  }
+
+  .about-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .about-section p {
+    font-size: 0.92rem;
+  }
+
+  .about-contact-link {
+    width: 50px;
+    height: 50px;
+  }
+
+  .about-contact-icon {
+    font-size: 1.3rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .about-section {
-        padding: 1rem;
-    }
-    
-    .about-section-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-    
-    .about-section-icon {
-        font-size: 1.5rem;
-        padding: 0.6rem;
-    }
+  .about-section {
+    padding: 1rem;
+  }
+
+  .about-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .about-section-icon {
+    font-size: 1.4rem;
+    padding: 0.6rem;
+  }
 }

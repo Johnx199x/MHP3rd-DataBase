@@ -1,115 +1,163 @@
+/*
+ * Tarjetas de sección — entradas del índice del registro.
+ * Sin degradado de fondo, sin `translateY(-10px)` en hover (repintaba la
+ * tarjeta entera en cada pasada) y sin el título en oro, que competía con
+ * las estrellas de valoración.
+ */
 .feature-cards {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 2rem;
-    margin-top: 3rem;
-    margin-bottom: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  align-content: start;
+}
+
+/*
+ * Reparto de la retícula (los hijos, en orden): imagen, tarjeta intro,
+ * 4 secciones enlazadas, About.
+ *   - la imagen y la intro van a ancho completo,
+ *   - las 4 secciones rellenan 2×2,
+ *   - About cierra a ancho completo.
+ */
+.feature-cards > .home-img {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.feature-cards > *:nth-child(2),
+.feature-cards > *:last-child {
+  grid-column: 1 / -1;
 }
 
 .feature-card {
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-    border-radius: 15px;
-    padding: 2rem;
-    text-align: center;
-    border: 1px solid rgba(79, 209, 199, 0.2);
-    transition: all 0.3s ease;
-    width: 70%;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--glass-background-dark);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(79, 209, 199, 0.2);
-    border-color: #4fd1c7;
+  border-color: var(--main-interactive-color);
+  background: var(--second-background-color);
 }
 
 .feature-card-icon {
-    font-size: 3rem;
-    color: #4fd1c7;
+  line-height: 0;
 }
-.feature-card-icon>img{
-    width: 4rem;
 
+.feature-card-icon > img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
 }
 
 .feature-card-title {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: #ffd700;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--main-text-color-dark);
+  line-height: 1.25;
 }
 
 .feature-card-description {
-    margin: 0 auto;
-    color: #cccccc;
-    line-height: 1.5;
-    text-align: left
-}
-.feature-card-description>br {
-    margin-bottom: 0.5rem;
+  margin: 0;
+  color: var(--second-text-color-dark);
+  line-height: 1.6;
+  font-size: 0.95rem;
 }
 
+/* Los términos definidos dentro de la descripción. */
+.feature-card-description .home-tags {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--main-text-color-dark);
+}
+
+/* El enlace debe generar caja: con `display: contents` no había dónde
+   pintar el foco de teclado. */
+.nav-link-custom {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav-link-custom:focus-visible {
+  outline: 2px solid var(--main-interactive-color);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .feature-card {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .feature-card:hover {
+  background: var(--main-background-color-light-hover);
+  border-color: var(--main-interactive-color);
+}
+
+body.lightTheme .feature-card-title {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .feature-card-description {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .feature-card-description .home-tags {
+  color: var(--main-text-color-light);
+}
+
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .feature-card {
-        padding: 1rem;
-        border-radius: 12px;
-    }
-    
-    .feature-card-icon {
-        font-size: 2.5rem;
-    }
-    
-    .feature-card-icon > img {
-        width: 3rem;
-    }
-    
-    .feature-card-title {
-        font-size: 1.3rem;
-        margin-bottom: 0.8rem;
-    }
-    
-    .feature-card-description {
-        font-size: 14px;
-        line-height: 1.4;
-    }
+  .feature-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .feature-card {
+    padding: 1.15rem;
+    border-radius: 12px;
+  }
+
+  .feature-card-title {
+    font-size: 1.2rem;
+  }
+
+  .feature-card-description {
+    font-size: 0.92rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .feature-card {
-        padding: 0.8rem;
-        border-radius: 10px;
-    }
-    
-    .feature-card-icon {
-        font-size: 2rem;
-    }
-    
-    .feature-card-icon > img {
-        width: 2.5rem;
-    }
-    
-    .feature-card-title {
-        font-size: 1.1rem;
-        margin-bottom: 0.6rem;
-    }
-    
-    .feature-card-description {
-        font-size: 13px;
-        line-height: 1.3;
-    }
-}
+  .feature-cards {
+    padding: 1rem 0.85rem 2rem;
+  }
 
+  .feature-card {
+    padding: 1rem;
+  }
 
-/****** Colors ******/
-body.lightTheme {
-    .feature-card {
-        background-color: var(--second-background-color-light);
-    }
+  .feature-card-title {
+    font-size: 1.1rem;
+  }
 
-    .feature-card-description {
-        color: var(--second-text-color-light);
-    }
+  .feature-card-description {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
 }

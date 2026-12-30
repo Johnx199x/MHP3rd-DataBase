@@ -7,7 +7,9 @@ export const MonsterList = ({ monsters }) => {
     return (
         <ul className='monster-list'>
             {monsters.map((monster, index) => (
-                <li key={monster.id || index} className='search-item' style={{margin:"7.5px"}}>
+                /* Sin margin inline: el espaciado vive en MonsterList.css para
+                   que sea responsivo y no compita con la cascada. */
+                <li key={monster.id || index} className='search-item'>
                     
                     <MonsterInfo 
                         name={monster.name} 

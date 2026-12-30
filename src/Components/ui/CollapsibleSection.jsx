@@ -49,8 +49,7 @@ export const CollapsibleSection = ({ title, children, image, imgArr }) => {
         }
         <span className='collapseSection-title'>{title}</span>
         <span
-          className={`collapseSection-arrow ${!isCollapsed ? 'rotate' : ''}`}
-          style={{maxWidth:"50px"}}>
+          className={`collapseSection-arrow ${!isCollapsed ? 'rotate' : ''}`}>
           &gt;
         </span>
       </div>

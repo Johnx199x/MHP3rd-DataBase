@@ -1,127 +1,165 @@
+/*
+ * Cuerpo de la ficha de monstruo — campos del registro.
+ *
+ * Antes cada campo era una píldora de vidrio redondeada idéntica (el patrón
+ * de "tarjetas SaaS"). Ahora son filas separadas por un filete, como las
+ * líneas de un acta: se escanea de arriba abajo sin ruido visual.
+ * También se quitan `backdrop-filter` y el `translateY` del hover.
+ */
 .monster-description {
-    overflow: hidden;
-    max-height: 5000px;
-    background: var(--main-background-color-dark);
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    margin: 10px 0;
-    color: var(--main-text-color-dark);
+  overflow: hidden;
+  background: transparent;
+  color: var(--main-text-color-dark);
 }
 
+/* Notas del cazador: la anotación al margen de la placa. */
 .monster-description-notes {
-    font-family: 'Roboto', sans-serif;
-    background: var(--glass-background-dark);
-    border-left: 4px solid var(--monster-accent-color);
-    backdrop-filter: blur(10px);
-    border-radius: 10px;
-    margin: 15px;
-    padding: 20px !important;
-    line-height: 1.6;
-    font-size: 14px;
+  /* `Roboto` nunca se cargaba (solo existía en la pila de sistema): se usa
+     la tipografía de la app. */
+  background: var(--second-background-color);
+  border-left: 3px solid var(--main-interactive-color);
+  border-radius: 0 8px 8px 0;
+  margin: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
+  line-height: 1.65;
+  font-size: 0.94rem;
 }
 
-.monster-description>*:not(.hunt-tips-container, .monster-drops-container) {
-    margin: 10px 15px;
-    padding: 15px 20px;
-    text-align: left;
-    background: var(--glass-background-dark);
-    border-radius: 8px;
-    border: 1px solid var(--glass-border-dark);
-    transition: all 0.3s ease;
+/*
+ * Filas de campo. El `:not()` replica la exclusión original de los bloques
+ * plegables; `!important` en las notas evita que la regla general de filas
+ * (mayor especificidad por el doble `:not`) las pise.
+ */
+.monster-description > *:not(.hunt-tips-container, .monster-drops-container) {
+  margin: 0;
+  padding: 0.8rem 1.5rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--glass-border-dark);
+  transition: background-color 0.2s ease;
 }
 
-.monster-description>*:not(.hunt-tips-container, .monster-drops-container):hover {
-    background: var(--main-background-color-dark-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+.monster-description > *:not(.hunt-tips-container, .monster-drops-container):hover {
+  background: var(--second-background-color);
 }
 
+.monster-description > .monster-description-notes {
+  margin: 1rem 1.5rem;
+  padding: 1rem 1.25rem !important;
+  border-bottom: none;
+  background: var(--second-background-color) !important;
+}
+
+/*
+ * Etiqueta de campo: el nombre de la columna del acta. Se compone en slab y
+ * en tono apagado en vez de mayúsculas naranjas, para que el valor —que es
+ * lo que se lee— sea lo que destaque.
+ */
 .monster-info-tags {
-    font-weight: 700;
-    color: var(--monster-accent-color);
-    text-transform: uppercase;
-    font-size: 12px;
-    letter-spacing: 1px;
-    margin-right: 10px;
-    display: inline-block;
-    padding: 2px 8px;
-    background: rgba(255, 107, 53, 0.1);
-    border-radius: 4px;
-    border: 1px solid rgba(255, 107, 53, 0.3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--second-text-color-dark);
+  margin-right: 0.5rem;
 }
 
+/*
+ * Filas de campo en dos columnas: etiqueta con ancho fijo y valor a la
+ * derecha, como los renglones de un impreso. Antes cada fila era etiqueta
+ * + valor en línea, así que los valores arrancaban en puntos distintos y
+ * la columna derecha quedaba dentada.
+ *
+ * Se excluyen los bloques que no son filas: `.collapsible-header` (es flex),
+ * `.hunt-tips-container` (apila párrafo + imagen) y `.monster-drops-container`.
+ */
+.monster-description > p:not(.monster-description-notes),
+.monster-description
+  > div:not(
+    .monster-drops-container,
+    .collapsible-header,
+    .hunt-tips-container
+  ) {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+}
+
+/*
+ * Los valores no se estiran a toda la columna: un `inline-flex` al ser
+ * ítem de rejilla se bloquea y la píldora de peligro (y los contenedores
+ * de elementos/ailments) pasaban a ocupar el ancho entero.
+ */
+.monster-description > p:not(.monster-description-notes) > *,
+.monster-description
+  > div:not(
+    .monster-drops-container,
+    .collapsible-header,
+    .hunt-tips-container
+  )
+  > * {
+  justify-self: start;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .monster-description {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .monster-description-notes {
+  background: var(--second-background-color-light) !important;
+  border-left-color: var(--main-interactive-color);
+}
+
+body.lightTheme .monster-description > *:not(.hunt-tips-container, .monster-drops-container) {
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .monster-description > *:not(.hunt-tips-container, .monster-drops-container):hover {
+  background: var(--main-background-color-light-hover);
+}
+
+body.lightTheme .monster-description > .monster-description-notes {
+  background: var(--second-background-color-light) !important;
+}
+
+body.lightTheme .monster-info-tags {
+  color: var(--second-text-color-light);
+}
+
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .monster-description>*:not(.hunt-tips-container, .monster-drops-container) {
-        margin: 5px 8px;
-        padding: 10px 12px;
-        font-size: 13px;
-    }
+  .monster-description > *:not(.hunt-tips-container, .monster-drops-container) {
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
+  }
 
-    .monster-description-notes {
-        margin: 8px;
-        padding: 12px !important;
-        font-size: 13px;
-    }
+  .monster-description-notes {
+    margin: 0.75rem 1rem;
+    padding: 0.85rem 1rem !important;
+    font-size: 0.9rem;
+  }
 
-    .monster-info-tags {
-        font-size: 11px;
-        padding: 2px 6px;
-        margin-right: 8px;
-    }
+  .monster-info-tags {
+    font-size: 0.9rem;
+    margin-right: 0.4rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .monster-description>*:not(.hunt-tips-container, .monster-drops-container) {
-        margin: 3px 5px;
-        padding: 8px 10px;
-        font-size: 12px;
-    }
+  .monster-description > *:not(.hunt-tips-container, .monster-drops-container) {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.88rem;
+  }
 
-    .monster-description-notes {
-        margin: 5px;
-        padding: 10px !important;
-        font-size: 12px;
-    }
+  .monster-description-notes {
+    margin: 0.6rem 0.75rem;
+    padding: 0.75rem 0.85rem !important;
+    font-size: 0.87rem;
+  }
 
-    .monster-info-tags {
-        font-size: 10px;
-        padding: 1px 4px;
-        margin-right: 5px;
-        display: block;
-        margin-bottom: 5px;
-    }
-}
-
-
-
-/* Light Theme */
-body.lightTheme {
-    .monster-description {
-        background: linear-gradient(135deg, var(--main-background-color-light) 0%, var(--second-background-color-light) 100%);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        color: var(--main-text-color-light);
-    }
-
-    .monster-description-notes {
-        background: var(--glass-background-light);
-        border-left: 4px solid var(--monster-accent-color-light);
-        color: var(--main-text-color-light);
-    }
-
-    .monster-description>*:not(.hunt-tips-container, .monster-drops-container) {
-        background: var(--glass-background-light);
-        border: 1px solid var(--glass-border-light);
-        color: var(--main-text-color-light);
-    }
-
-    .monster-description>*:not(.hunt-tips-container, .monster-drops-container):hover {
-        background: var(--main-background-color-light-hover);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-
-    .monster-info-tags {
-        color: var(--monster-accent-color-light);
-        background: rgba(231, 76, 60, 0.15);
-        border: 1px solid rgba(231, 76, 60, 0.4);
-    }
+  .monster-info-tags {
+    font-size: 0.86rem;
+  }
 }

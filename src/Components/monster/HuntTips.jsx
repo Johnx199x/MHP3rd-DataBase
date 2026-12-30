@@ -23,7 +23,6 @@ export const HuntTips = ({ huntTips }) => {
                 <span className='monster-info-tags'>Break: </span>{breakPart}
                 <br /><br />
                 <span className='monster-info-tags'>Weakness Sign:</span> {weaknessSign}
-                <br /><br />
             </p>
             {imageSrc && (
                 <ImageModal 

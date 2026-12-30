@@ -1,91 +1,130 @@
-/* Las variables globales de sidebar ahora están en src/Styles/App.css */
+/*
+ * Barra lateral — pestañas de índice del libro de registro.
+ *
+ * Se quita el `backdrop-filter` (caro en GPU) y el `transform: translateX`
+ * del hover, que forzaba un repintado de la fila en cada pasada de ratón.
+ * El estado activo se marca con filete ámbar, no con un fondo saturado.
+ */
 .side-menu {
-    grid-area: sideBar;
-    backdrop-filter: blur(2px);
-   
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+  grid-area: sideBar;
+  background: var(--sideBar-background-color-dark);
+  border-right: 1px solid var(--glass-border-dark);
+  overflow-y: auto;
 }
 
 .side-list {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    list-style: none;
-    margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  list-style: none;
+  margin: 0;
+  min-height: 100%;
+  box-sizing: border-box;
 }
 
 .side-list-item {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    font-weight: bold;
-    padding: 1rem 2rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border-left: 3px solid transparent;
-    font-size: 1.1rem;
-    text-decoration: none;
-    color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--second-text-color-dark);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .side-list-item:hover {
-    background: rgba(79, 209, 199, 0.1);
-    border-left-color: #4fd1c7;
-    transform: translateX(5px);
+  background: var(--hover-color-dark);
+  color: var(--main-text-color-dark);
 }
 
-/* Estado activo para el enlace actual */
+/* Estado activo: filete ámbar + texto en color de texto principal. */
 .side-list-item.active {
-    background: rgba(79, 209, 199, 0.2);
-    border-left-color: #4fd1c7;
-    color: #4fd1c6d8;
+  background: var(--hover-color-dark);
+  border-left-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+  font-weight: 600;
 }
 
 .side-list img {
-    width: 20px;
-    height: 20px;
-    object-fit: contain;
-    margin-right: 0.5rem;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
-/* Overlay para cerrar el sidebar en móvil */
+/* "About" queda anclado al fondo de la columna (antes dos <li><br></li>). */
+.side-list-item:last-child {
+  margin-top: auto;
+}
+
+/* --- Tema claro: las hojas de iconos blancas necesitan un soporte oscuro,
+       si no desaparecen sobre el papel. --- */
+body.lightTheme .side-menu {
+  background: var(--sideBar-background-color-light);
+  border-right-color: var(--glass-border-light);
+}
+
+body.lightTheme .side-list-item {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .side-list-item:hover {
+  background: var(--hover-color-light);
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .side-list-item.active {
+  background: var(--hover-color-light);
+  color: var(--main-interactive-color);
+}
+
+body.lightTheme .side-list img {
+  background: #1a1d22;
+  border-radius: 5px;
+  padding: 2px;
+  box-sizing: content-box;
+}
+
+/* --- Móvil: cajón deslizante --- */
 .sidebar-overlay {
-    display: none;
+  display: none;
 }
 
 @media (max-width: 1010px) {
-    /* Contenedor del overlay que ocupa toda la pantalla */
-    .sidebar-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 98;
-    }
-    
-    .sidebar-overlay.show {
-        display: block;
-    }
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 12, 0.6);
+    z-index: 98;
+  }
 
-    .side-menu {
-        transition: transform 0.3s ease-in-out;
-        transform: translateX(-100%);
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100vh;
-        width: 40%;
-        background: var(--sideBar-background-color-light);
-        z-index: 99;
-        border: none;
-        padding: 4rem 0;
-    }
+  .sidebar-overlay.show {
+    display: block;
+  }
 
-    .side-menu.show {
-        transform: translateX(0);
-        transition: transform 0.3s ease-in-out;
-    }
+  .side-menu {
+    position: fixed;
+    inset: 0 auto 0 0;
+    /* min() en vez de 40%: en pantallas estrechas "Locations" no cabía. */
+    width: min(320px, 82vw);
+    z-index: 99;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    border-right: 1px solid var(--glass-border-dark);
+    padding: 4.5rem 0 1rem;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .side-menu.show {
+    transform: translateX(0);
+  }
+
+  body.lightTheme .side-menu {
+    border-right-color: var(--glass-border-light);
+  }
 }

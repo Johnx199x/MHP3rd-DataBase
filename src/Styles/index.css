@@ -1,14 +1,66 @@
+/*
+ * Base tipográfica — "Libro de Registro del Gremio"
+ * -------------------------------------------------
+ * Dos familias con roles claramente distintos:
+ *   - Zilla Slab (display): serifa de bloques. Da la voz de "registro/acta"
+ *     del Gremio y evita la serif de alto contraste típica de las plantillas.
+ *   - Inter (UI/datos): legibilidad en textos densos y cifras.
+ * Se cargan en index.html con preconnect + display=swap.
+ */
+:root {
+  --font-display: 'Zilla Slab', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
 body {
-  color: var(--main-text-color-light);
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.55;
+  /* Por defecto el tema es oscuro; body.lightTheme lo revierte abajo. */
+  color: var(--main-text-color-dark);
+  /* Base de datos: las cifras (tasas de captura, precios, niveles) deben
+     alinearse en columna para poder compararlas de un vistazo. */
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body.lightTheme {
+  color: var(--main-text-color-light);
+}
+
+/* Toda la jerarquía de encabezados habla con la slab. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/*
+ * Un solo sitio para la preferencia de movimiento reducido, en vez de una
+ * copia por componente. Se declara al final para poder ganar especificidad
+ * sobre las transiciones de cada componente.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

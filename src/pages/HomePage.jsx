@@ -1,21 +1,25 @@
 import './HomePage.css'
-import zinogre from '../Assets/img/MHWI-Render_Zinogre.webp?w=600&format=webp'
+import zinogre from '../Assets/img/MHWI-Render_Zinogre.webp'
 import { FeatureCard } from '../Components/ui/FeatureCard'
 import { NavLink } from 'react-router-dom'
 
 export default function HomePage () {
   return (
     <div className='feature-cards'>
+      {/* Sobre la línea de flotación: sin loading="lazy" (retrasaría el LCP)
+          y con fetchpriority alto para que el navegador la priorice.
+          width/height reales (1000x592) reservan espacio y evitan CLS. */}
       <img
         className='home-img'
         src={zinogre}
-        alt='zinogre_img'
-        width='600'
-        height='355'
-        loading='lazy'
+        alt='Zinogre, a fanged wyvern monster from Monster Hunter Portable 3rd'
+        width='1000'
+        height='592'
+        fetchPriority='high'
+        decoding='async'
       />
       
-      <FeatureCard tittle={'Your quick guide to hunting monsters'}>
+      <FeatureCard title={'Your quick guide to hunting monsters'}>
         <p>
           Welcome to the MHP3rd Database! Here you'll find everything you need
           to become the ultimate hunter. Explore detailed information about
@@ -24,7 +28,7 @@ export default function HomePage () {
       </FeatureCard>
 
       <NavLink to="/monsters" className={'nav-link-custom'}>
-        <FeatureCard tittle={'Monsters Section'} icon={'Book-White.webp'}>
+        <FeatureCard title={'Monsters Section'} icon={'Book-White.webp'}>
           <span className='home-tags'>Hunter Notes:</span> Detailed observations
           from experienced hunters.
           <br />
@@ -44,7 +48,7 @@ export default function HomePage () {
       </NavLink>
       
       <NavLink to="/items" className={'nav-link-custom'}>
-        <FeatureCard tittle={'Items Section(In development)'} icon={'Chest.webp'}>
+        <FeatureCard title={'Items Section(In development)'} icon={'Chest.webp'}>
           <span className='home-tags'>Item List:</span> Complete catalog of items
           and their uses.
         </FeatureCard>
@@ -52,7 +56,7 @@ export default function HomePage () {
 
       <NavLink to="/quests" className={'nav-link-custom'}>
         <FeatureCard
-          tittle={'Quests Section(In development)'}
+          title={'Quests Section(In development)'}
           icon={'Ticket-White.webp'}
         >
           <span className='home-tags'>Quest List:</span> All available quests with
@@ -68,7 +72,7 @@ export default function HomePage () {
 
       <NavLink to="/locations" className={'nav-link-custom'}>
         <FeatureCard
-          tittle={' Location Section(In development)'}
+          title={' Location Section(In development)'}
           icon={'Map_Icon.png'}
         >
           <span className='home-tags'>Maps:</span> Detailed maps of all areas.
@@ -84,7 +88,7 @@ export default function HomePage () {
 
       <NavLink to="/about" className={'nav-link-custom'}>
         <FeatureCard
-          tittle={'About Section'}
+          title={'About Section'}
           icon={'Question_Mark_Icon_Orange.png'}
         >
           <span className='home-tags'>Project Description:</span> Why this

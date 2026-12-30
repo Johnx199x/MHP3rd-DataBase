@@ -1,113 +1,58 @@
+/*
+ * Lista de monstruos — placa de espécimen.
+ *
+ * Se elimina:
+ *  - `.monster-list-item-featureCard`: CSS muerto, no existía en ningún JSX.
+ *  - La animación escalonada `fadeInUp` con `nth-child` delays: retrasaba la
+ *    aparición del contenido (era datos que deben leerse ya) y solo afectaba
+ *    a los monstruos, no a las misiones.
+ *  - `min-height: 100vh` y el fondo propio: el scroll lo gestiona
+ *    `.main-container` y el degradado ya vive ahí. Dos fondos = repaint doble.
+ */
 .monster-list {
-    list-style: none;
-    margin: 0;
-    padding: 20px;
-    background: var(--main-background-color-dark);
-    min-height: 100vh;
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem;
 }
 
-.monster-list-item-featureCard {
-    margin: 0 auto 25px auto;
-    max-width: 900px;
-    background: var(--glass-background-dark);
-    border-radius: 20px;
-    border: 1px solid var(--glass-border-dark);
-    backdrop-filter: blur(20px);
-    transition: all 0.4s ease;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+/* Cada ficha es una placa: cabecera + cuerpo dentro de un solo filete. */
+.monster-list > li {
+  margin: 0 auto 1rem;
+  max-width: 900px;
+  background: var(--glass-background-dark);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
 }
 
-.monster-list-item-featureCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
-    border-color: var(--monster-accent-color);
+.monster-list > li:hover {
+  border-color: var(--main-interactive-color);
 }
 
-.monster-list-item-featureCard-desc {
-    width: 100%;
-    padding: 0;
+/* --- Tema claro --- */
+body.lightTheme .monster-list > li {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
 }
 
-.search-item {
-    animation: fadeInUp 0.6s ease forwards;
-    opacity: 0;
-    transform: translateY(30px);
+body.lightTheme .monster-list > li:hover {
+  border-color: var(--main-interactive-color);
 }
 
-.search-item:nth-child(1) {
-    animation-delay: 0.1s;
-}
-
-.search-item:nth-child(2) {
-    animation-delay: 0.2s;
-}
-
-.search-item:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.search-item:nth-child(4) {
-    animation-delay: 0.4s;
-}
-
-.search-item:nth-child(5) {
-    animation-delay: 0.5s;
-}
-
-@keyframes fadeInUp {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Media queries para móvil */
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .monster-list {
-        padding: 10px;
-    }
-
-    .monster-list-item-featureCard {
-        margin: 0 auto 15px auto;
-        border-radius: 15px;
-    }
-
-    .search-item {
-        margin-top: 10px !important;
-    }
+  .monster-list {
+    padding: 0.75rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .monster-list {
-        padding: 5px;
-    }
+  .monster-list {
+    padding: 0.5rem;
+  }
 
-    .monster-list-item-featureCard {
-        margin: 0 auto 10px auto;
-        border-radius: 12px;
-    }
-
-    .search-item {
-        margin-top: 8px !important;
-    }
-}
-
-body.lightTheme {
-    
-    .monster-list {
-        background: linear-gradient(135deg, var(--main-background-color-light) 0%, var(--second-background-color-light) 100%);
-    }
-
-    .monster-list-item-featureCard {
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid var(--glass-border-light);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    }
-
-    .monster-list-item-featureCard:hover {
-        box-shadow: 0 15px 40px rgba(231, 76, 60, 0.2);
-        border-color: var(--monster-accent-color-light);
-    }
-
+  .monster-list > li {
+    border-radius: 12px;
+  }
 }

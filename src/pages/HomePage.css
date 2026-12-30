@@ -1,66 +1,26 @@
-.home-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-}
-
+/* Portada del registro. */
 .home-img {
-    width: 50%;
-    height: auto;
-    aspect-ratio: 16/9;
-    max-width: 600px; 
-}
-
-.home-container p {
-    padding: 0 1rem;
+  width: min(600px, 100%);
+  height: auto;
+  /* Sin `aspect-ratio` fijo: la real es 1000×592 (~1.69), no 16/9.
+     Forzar 16/9 distorsionaba la imagen. Los atributos width/height del JSX
+     reservan el espacio y evitan el salto de layout. */
+  border-radius: 14px;
+  border: 1px solid var(--glass-border-dark);
 }
 
 .home-tags {
-    font-weight: 900;
+  font-weight: 600;
 }
 
-.home-list {
-    list-style: none;
-    text-align: left;
-}
-
-.home-list li {
-    padding: 0.5rem;
-}
-
-.home-tags-section {
-    font-weight: 700;
-    font-size: large;
-}
-
-.nav-link-custom {
-    text-decoration: none;
-    color: inherit;
-    display: contents;
-}
-
-.nav-link-custom:hover,
-.nav-link-custom:focus,
-.nav-link-custom:active,
-.nav-link-custom:visited {
-    text-decoration: none;
-    color: inherit;
-}
-
-.home-container h3,
-.home-tags-section {
-    color: var(--detail-color);
-}
-
-body.lightTheme .home-container h3,
-body.lightTheme .home-tags-section {
-    color: var(--detail-color-light);
+/* --- Tema claro --- */
+body.lightTheme .home-img {
+  border-color: var(--glass-border-light);
 }
 
 @media (max-width: 768px) {
-    .home-img {
-        width: 90%;
-        max-width: 400px;
-    }
+  .home-img {
+    width: 100%;
+    max-width: 480px;
+  }
 }

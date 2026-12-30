@@ -1,42 +1,41 @@
+/* Valoración de peligro — estrellas doradas de valoración. */
 .danger-rating {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 18px;
-}
-.danger-star:hover {
-    transform: scale(1.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 18px;
 }
 
 .danger-star.filled {
-    color: #ffd700;
+  color: var(--monster-gold-color);
 }
 
 .danger-star.empty {
-    color: #bbb;
-    text-shadow: none;
-    filter: none;
-    opacity: 0.5;
+  color: var(--second-text-color-dark);
+  opacity: 0.45;
 }
 
 .danger-rating-container {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255, 215, 0, 0.1);
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 215, 0, 0.3);
-    backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(217, 164, 65, 0.12);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(217, 164, 65, 0.32);
+  /* Sin `backdrop-filter`: forzaba una capa compuesta en cada fila. */
 }
 
 body.lightTheme .danger-star.filled {
-    color: #ff8c00;
-    text-shadow: 0 0 5px rgba(255, 140, 0, 0.4);
+  color: var(--monster-gold-color-light);
 }
 
 body.lightTheme .danger-star.empty {
-    color: #bbb;
-    text-shadow: none;
-    filter: none;
-    opacity: 0.5;
+  color: var(--second-text-color-light);
+  opacity: 0.4;
+}
+
+body.lightTheme .danger-rating-container {
+  background: rgba(138, 100, 16, 0.1);
+  border-color: rgba(138, 100, 16, 0.32);
 }

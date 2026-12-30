@@ -1,211 +1,167 @@
+/*
+ * Cabecera — barra de tinta del registro.
+ * Sin texto degradado: el título se compone en Zilla Slab y hereda el color
+ * del tema desde <body>, así no hace falta duplicarlo por tema.
+ */
 header {
-    overflow: hidden;
-    grid-area: Header;  
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: var(--main-background-header-color);
-    position: static;
-    padding: 0.5rem 0;
+  overflow: hidden;
+  grid-area: Header;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--main-background-header-color);
+  /* Filete inferior: la línea reglada del libro de registro. */
+  border-bottom: 1px solid var(--glass-border-dark);
+  position: static;
+  padding: 0.75rem 1rem;
 }
 
 .header-title {
-    color: var(--main-interactive-color);
-    margin: 0;
-    text-align: center;
-    font-size: clamp(1.2rem, 3vw, 1.8rem);
-    font-weight: 700;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    background: linear-gradient(135deg, #4fd1c7, #ffd700);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  flex: 1;
+  min-width: 0;
+  /* Trunca en lugar de desbordar: los títulos largos no rompen la barra. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-/* Hamburger menu styles */
 
+/* --- Botón hamburguesa --- */
 .panel-btn {
-    margin-left: 0.5rem;
-
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0.5rem;
-    border-radius: 8px;
-    position: relative;
-    z-index: 101;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  position: relative;
+  z-index: 101;
+  flex-shrink: 0;
 }
 
 .panel-btn:hover {
-    background: rgba(79, 209, 199, 0.1);
-}
-
-.panel-btn:focus {
-    outline: 2px solid #4fd1c7;
-    outline-offset: 2px;
+  background: var(--hover-color-dark);
 }
 
 .hamburger-box {
-    width: 24px;
-    height: 24px;
-    display: inline-block;
-    position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  position: relative;
 }
 
 .hamburger-inner {
-    display: block;
-    top: 50%;
-    margin-top: -2px;
-    width: 24px;
-    height: 3px;
-    background-color: var(--main-interactive-color);
-    border-radius: 4px;
-    position: absolute;
+  display: block;
+  top: 50%;
+  margin-top: -2px;
+  width: 24px;
+  height: 3px;
+  background-color: var(--main-interactive-color);
+  border-radius: 4px;
+  position: absolute;
 }
 
 .hamburger-inner::before,
 .hamburger-inner::after {
-    content: '';
-    width: 24px;
-    height: 3px;
-    background-color: var(--main-interactive-color);
-    border-radius: 4px;
-    position: absolute;
+  content: '';
+  width: 24px;
+  height: 3px;
+  background-color: var(--main-interactive-color);
+  border-radius: 4px;
+  position: absolute;
 }
 
 .hamburger-inner::before {
-    top: -8px;
+  top: -8px;
 }
 
 .hamburger-inner::after {
-    bottom: -8px;
+  bottom: -8px;
 }
 
-/* Animación cuando está activo */
 .hamburger--collapse.is-active .hamburger-inner {
-    transform: rotate(45deg);
+  transform: rotate(45deg);
 }
 
 .hamburger--collapse.is-active .hamburger-inner::before {
-    top: 0;
-    transform: rotate(-90deg);
-    opacity: 0;
+  top: 0;
+  transform: rotate(-90deg);
+  opacity: 0;
 }
 
 .hamburger--collapse.is-active .hamburger-inner::after {
-    bottom: 0;
-    transform: rotate(-90deg);
+  bottom: 0;
+  transform: rotate(-90deg);
 }
 
-/* Theme button styles */
+/* --- Botón de tema --- */
 .themeBtn {
-    color: var(--main-interactive-color);
-    border: 2px solid transparent;
-    border-radius: 50%;
-    padding: 0.75rem;
-    font-size: 1.2rem;
-    background: rgba(79, 209, 199, 0.1);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-}
-
-.themeBtn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, transparent, rgba(79, 209, 199, 0.2));
-    opacity: 0;
-    z-index: -1;
+  color: var(--main-interactive-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 50%;
+  padding: 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .themeBtn:hover {
-    border-color: #4fd1c7;
-    background: rgba(79, 209, 199, 0.2);
+  border-color: var(--main-interactive-color);
+  background: var(--hover-color-dark);
 }
 
-.themeBtn:hover::before {
-    opacity: 1;
+/* --- Tema claro --- */
+body.lightTheme header {
+  border-bottom-color: var(--glass-border-light);
 }
 
-.themeBtn:focus {
-    outline: 2px solid #4fd1c7;
-    outline-offset: 2px;
+body.lightTheme .panel-btn:hover,
+body.lightTheme .themeBtn:hover {
+  background: var(--hover-color-light);
 }
 
+body.lightTheme .themeBtn {
+  border-color: var(--glass-border-light);
+}
 
-/* Responsive design */
+/* --- Responsive --- */
 @media (min-width: 1010px) {
-    .panel-btn {
-        display: none;
-    }
-    
-    header {
-        padding: 1rem;
-        padding-left: 2rem;
-    }
-    
- 
+  .panel-btn {
+    display: none;
+  }
+
+  header {
+    padding: 0.9rem 2rem;
+  }
 }
 
 @media (max-width: 1010px) {
-    .panel-btn {
-        z-index: 100;
-    }
-    
-    .header-title {
-        font-size: clamp(1rem, 4vw, 1.4rem);
-    }
-    
-    .themeBtn {
-        padding: 0.5rem;
-        font-size: 1rem;
-    }
+  .themeBtn {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 768px) {
-    header {
-        padding: 0.5rem;
-    }
-    
-    .header-title {
-        font-size: clamp(0.9rem, 5vw, 1.2rem);
-        margin: 0 0.5rem;
-    }
-    
-    .themeBtn {
-        padding: 0.4rem;
-        font-size: 0.9rem;
-    }
+  header {
+    padding: 0.5rem 0.6rem;
+  }
+
+  .header-title {
+    font-size: clamp(0.95rem, 4vw, 1.3rem);
+  }
 }
 
 @media (max-width: 480px) {
-    .header-title {
-        font-size: 1rem;
-        margin: 0 0.25rem;
-    }
-}
-
-/* Dark/Light theme specific styles */
-body.darkTheme .header-title {
-    background: linear-gradient(135deg, #4fd1c7, #ffd700);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-body.lightTheme .header-title {
-    background: linear-gradient(135deg, #2c8a7a, #e6c200);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-        animation: none !important;
-    }
+  .header-title {
+    font-size: 1rem;
+  }
 }

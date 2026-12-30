@@ -1,0 +1,128 @@
+/*
+ * Controles segmentados — "Libro de Registro del Gremio"
+ * ------------------------------------------------------
+ * Small/Large, Village/Guild y los niveles 1★–8★ son el mismo control: una
+ * fila de placas conmutables. Antes la definición vivía duplicada en
+ * MonstersPage.css y QuestStarSelection.css con propiedades en conflicto
+ * (mismo selector, resultado distinto según el orden de carga), y las
+ * opciones del selector de monstruos ni siquiera llevaban la clase de botón,
+ * así que se quedaban como texto plano ilegible. Aquí hay una única copia,
+ * importada desde main.jsx; cada página solo añade lo suyo encima.
+ */
+
+/* --- Fila --- */
+.item-type-select {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Filtro de dos opciones (Small/Large): cada placa ocupa medio ancho. */
+.item-type-select--fill > li {
+  flex: 1 1 0;
+}
+
+/* --- Placa conmutable --- */
+.item-type {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 60px;
+  min-height: 45px;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.item-type:hover {
+  border-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+  background: var(--hover-color-dark);
+}
+
+.item-type-selected,
+.item-type-selected:hover {
+  background: var(--main-interactive-color);
+  border-color: var(--main-interactive-color);
+  /* El ámbar oscuro es oscuro: tinta sobre ámbar (8.5:1). */
+  color: #12161e;
+}
+
+/*
+ * Etiqueta de estado, no de acción ("Search Result:"): sin borde, sin
+ * cursor de puntero y sin estados hover, para no parecer un botón.
+ */
+.item-type-select .item-type-note {
+  padding: 0.5rem 1rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .item-type {
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .item-type:hover {
+  background: var(--hover-color-light);
+  border-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+}
+
+body.lightTheme .item-type-selected,
+body.lightTheme .item-type-selected:hover {
+  background: var(--main-interactive-color);
+  border-color: var(--main-interactive-color);
+  /* En claro el ámbar se oscurece (#8f5a0e): texto claro encima (5.8:1). */
+  color: #ffffff;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .item-type-select {
+    gap: 0.45rem;
+  }
+
+  .item-type {
+    min-width: 50px;
+    min-height: 40px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .item-type-select {
+    gap: 0.4rem;
+    justify-content: space-between;
+  }
+
+  .item-type {
+    min-width: 45px;
+    min-height: 36px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
+    flex: 1;
+    max-width: calc(25% - 0.3rem);
+  }
+
+  .item-type-select--fill > li {
+    max-width: none;
+  }
+}

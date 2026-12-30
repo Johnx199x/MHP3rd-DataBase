@@ -71,7 +71,7 @@ export const HeaderApp = () => {
         </span>
       </button>
       
-      <h2 className="header-title">{getPageTitle}</h2>
+      <h1 className="header-title">{getPageTitle}</h1>
       
       {shouldShowSearch && <SearchInput />}
       

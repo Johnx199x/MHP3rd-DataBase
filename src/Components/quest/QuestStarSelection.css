@@ -1,243 +1,79 @@
-/* Quest Navigation Styles */
+/*
+ * Selector de nivel de misión (1★–8★) — contenedores y detalle de estrella.
+ *
+ * El control en sí (`.item-type-select`, `.item-type`, `.item-type-selected`)
+ * vive ahora en src/Styles/Controls.css, compartido con los filtros de
+ * monstruos y de tipo de misión. Aquí solo queda lo propio de esta página:
+ * la barra que lo contiene, el ancho del conmutador Pueblo/Gremio y la
+ * estrella que corona cada nivel.
+ *
+ * Se eliminaron los degradados y el barrido decorativo `::before` que
+ * recorría cada botón al pasar el ratón (repintaba el pseudo-elemento en
+ * cada frame) y el `backdrop-filter`.
+ */
 .quest-navigation {
-    width: 100%;
-    margin-top: 1rem;
-    padding: 0.5rem;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border-radius: 16px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(79, 209, 199, 0.1);
+  /* Igual margen que `.quests-list` (1rem): las barras de filtro se alinean
+     con las fichas en vez de ir a sangre. Sin `width: 100%`, que sumado al
+     margen desbordaría la caja. */
+  margin: 1rem;
+  padding: 0.75rem;
+  background: var(--second-background-color);
+  border-radius: 14px;
+  border: 1px solid var(--glass-border-dark);
+  box-sizing: border-box;
 }
 
-/* Quest Type Selection (Village/Guild) */
+/* --- Tipo de misión (Pueblo/Guild): el resto del aspecto es `.item-type` --- */
 .quest-Type {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40%;
-    height: 45px;
-    padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, rgba(79, 209, 199, 0.1) 0%, rgba(79, 209, 199, 0.05) 100%);
-    border: 2px solid rgba(79, 209, 199, 0.2);
-    border-radius: 12px;
-    color: #4fd1c7;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    user-select: none;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  width: 40%;
 }
 
-.quest-Type:hover {
-    border-color: #4fd1c7;
-    background: linear-gradient(135deg, rgba(79, 209, 199, 0.2) 0%, rgba(79, 209, 199, 0.1) 100%);
+/* --- Estrella de valoración --- */
+.quest-star::after {
+  content: '★';
+  margin-left: 0.3rem;
+  font-size: 0.9em;
+  color: var(--monster-gold-color);
+  opacity: 0.75;
 }
 
-.item-type-select {
-    width: 95%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    gap: 0.7rem;
+.quest-star:hover::after {
+  opacity: 1;
 }
 
-.item-type {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 60px;
-    height: 45px;
-    padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, rgba(79, 209, 199, 0.1) 0%, rgba(79, 209, 199, 0.05) 100%);
-    border: 2px solid rgba(79, 209, 199, 0.2);
-    border-radius: 12px;
-    color: #4fd1c7;
-    font-weight: 700;
-    font-size: 1rem;
-    cursor: pointer;
-    user-select: none;
-    position: relative;
-    overflow: hidden;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+.quest-star-selected::after,
+.quest-star-selected:hover::after {
+  /* Hereda la tinta: el oro no se leería sobre ámbar. */
+  color: inherit;
+  opacity: 1;
 }
 
-.item-type::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(79, 209, 199, 0.2), transparent);
+/* --- Tema claro --- */
+body.lightTheme .quest-navigation {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
 }
 
-.item-type:hover::before {
-    left: 100%;
-}
-
-.item-type:hover {
-    border-color: #4fd1c7;
-    background: linear-gradient(135deg, rgba(79, 209, 199, 0.2) 0%, rgba(79, 209, 199, 0.1) 100%);
-}
-
-.item-type:active {
-}
-
-.item-type-selected {
-    background: linear-gradient(135deg, #4fd1c7 0%, #20b2aa 100%);
-    border-color: #4fd1c7;
-    color: #ffffff;
-}
-
-.item-type-selected::before {
-    display: none;
-}
-
-.item-type-selected:hover {
-    background: linear-gradient(135deg, #20b2aa 0%, #4fd1c7 100%);
-}
-
-/* Star icon styling */
-.item-type::after {
-    content: '★';
-    margin-left: 0.25rem;
-    font-size: 0.9em;
-    opacity: 0.8;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
-}
-
-.item-type-selected::after {
-    opacity: 1;
-    color: #ffd700;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* Responsive Design */
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .quest-navigation {
-        padding: 0.75rem;
-        margin-bottom: 0.75rem;
-        border-radius: 12px;
-    }
-    
-    .quest-Type {
-        width: 80%;
-        height: 40px;
-        padding: 0.4rem 0.8rem;
-        font-size: 0.9rem;
-        border-radius: 10px;
-    }
-    
-    .item-type-select {
-        gap: 0.5rem;
-    }
-    
-    .item-type {
-        min-width: 50px;
-        height: 40px;
-        padding: 0.4rem 0.8rem;
-        font-size: 0.9rem;
-        border-radius: 10px;
-    }
+  .quest-navigation {
+    padding: 0.6rem;
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+  }
+
+  .quest-Type {
+    width: 80%;
+  }
 }
 
 @media (max-width: 480px) {
-    .quest-navigation {
-        padding: 0.5rem;
-        border-radius: 10px;
-    }
-    
-    .item-type-select {
-        gap: 0.4rem;
-        justify-content: space-between;
-    }
-    
-    .item-type {
-        min-width: 45px;
-        height: 36px;
-        padding: 0.3rem 0.6rem;
-        font-size: 0.85rem;
-        border-radius: 8px;
-        flex: 1;
-        max-width: calc(25% - 0.3rem);
-    }
-    
-    .item-type::after {
-        font-size: 0.8em;
-    }
-}
+  .quest-navigation {
+    padding: 0.5rem;
+    border-radius: 10px;
+  }
 
-/* Light Theme - Quest Type */
-body.lightTheme .quest-Type {
-    background: linear-gradient(135deg, var(--hover-color-light) 0%, rgba(78, 205, 196, 0.1) 100%);
-    border: 2px solid var(--main-interactive-color);
-    color: var(--main-text-color-light);
-    text-shadow: none;
-}
-
-body.lightTheme .quest-Type:hover {
-    border-color: var(--main-interactive-color-dark);
-    background: linear-gradient(135deg, var(--hover-color-light) 0%, rgba(78, 205, 196, 0.15) 100%);
-    color: var(--main-interactive-color-dark);
-}
-
-body.lightTheme .quest-navigation {
-    background: var(--glass-background-light);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border-light);
-}
-
-body.lightTheme .item-type {
-    background: linear-gradient(135deg, var(--hover-color-light) 0%, rgba(78, 205, 196, 0.1) 100%);
-    border: 2px solid var(--main-interactive-color);
-    color: var(--main-text-color-light);
-    text-shadow: none;
-}
-
-body.lightTheme .item-type::before {
-    background: linear-gradient(90deg, transparent, var(--hover-color-light), transparent);
-}
-
-body.lightTheme .item-type:hover {
-    border-color: var(--main-interactive-color-dark);
-    background: linear-gradient(135deg, var(--hover-color-light) 0%, rgba(78, 205, 196, 0.15) 100%);
-    color: var(--main-interactive-color-dark);
-}
-
-body.lightTheme .item-type-selected {
-    background: linear-gradient(135deg, var(--main-interactive-color) 0%, var(--main-interactive-color-dark) 100%);
-    border-color: var(--main-interactive-color-dark);
-    color: #ffffff;
-}
-
-body.lightTheme .item-type-selected:hover {
-    background: linear-gradient(135deg, var(--main-interactive-color-dark) 0%, var(--main-interactive-color) 100%);
-}
-
-body.lightTheme .item-type-selected::after {
-    color: var(--monster-gold-color);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-/* Focus styles for keyboard navigation */
-.item-type:focus-visible {
-    outline: 2px solid #4fd1c7;
-    outline-offset: 2px;
-}
-
-body.lightTheme .item-type:focus-visible {
-    outline: 2px solid var(--main-interactive-color-dark);
-    outline-offset: 2px;
-}
-
-/* Accessibility improvements */
-@media (prefers-reduced-motion: reduce) {
-    .item-type, .item-type::before {
-        transition: none !important;
-    }
+  .quest-star::after {
+    font-size: 0.8em;
+  }
 }

@@ -30,7 +30,7 @@ export const FooterApp = () => {
           <div className="footer-overlay" onClick={() => setShowDetails(false)} />
           <div className="footer-modal">
             <div className="footer-modal-header">
-              <h3>MHP3rd Database</h3>
+              <h2>MHP3rd Database</h2>
               <button 
                 className="footer-modal-close"
                 onClick={() => setShowDetails(false)}

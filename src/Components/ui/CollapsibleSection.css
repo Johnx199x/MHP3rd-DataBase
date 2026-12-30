@@ -1,161 +1,151 @@
-/* Collapsible Header */
+/*
+ * Cabecera plegable — cabecera de "placa de espécimen" para los monstruos
+ * y de "fila de registro" para las misiones.
+ *
+ * Cambios de diseño:
+ *  - Se elimina el texto degradado del título (era el mayor indicador de
+ *    diseño genérico) y se compone en Zilla Slab con el color del tema.
+ *  - Se eliminan `backdrop-filter` y el halo `box-shadow` del hover, ambos
+ *    caros de repintar.
+ *  - El ámbar pasa a marcar el estado abierto; el naranja suelto desaparece.
+ */
 .collapsible-header {
-    display: flex;
-    align-items: center;
-    padding: 1.5rem 2rem;
-    cursor: pointer;
-    border-bottom: 1px solid rgba(79, 209, 199, 0.1);
-    transition: all 0.3s ease;
-    user-select: none;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 1.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--glass-border-dark);
+  background: var(--main-background-color-dark-hover);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  user-select: none;
 }
 
 .collapsible-header:hover {
-    background: rgba(79, 209, 199, 0.05);
-    border-bottom-color: rgba(79, 209, 199, 0.2);
+  background: var(--hover-color-dark);
+  border-bottom-color: var(--main-interactive-color);
 }
 
-/* Collapsible Image */
+/* Icono del espécimen: disco con filete, sin halo. */
 .collapseSection-image {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    margin-right: 1.25rem;
-    border: 3px solid rgba(79, 209, 199, 0.3);
-    padding: 4px;
-    background: rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--glass-border-dark);
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.25);
+  object-fit: contain;
+  transition: border-color 0.2s ease;
 }
 
-.collapsible-header:hover .collapseSection-image {
-    transform: scale(1.05);
-    border-color: #4fd1c7;
-    box-shadow: 0 0 20px rgba(79, 209, 199, 0.4);
+.collapsible-header:hover .collapseSection-image,
+.collapsible-header:focus-visible .collapseSection-image {
+  border-color: var(--main-interactive-color);
 }
 
 .collapseSection-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--main-text-color-dark);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    flex: 1;
-    margin: 0;
-    background: linear-gradient(135deg, #4fd1c7, #ffd700);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    transition: all 0.3s ease;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--main-text-color-dark);
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.25;
 }
 
+/*
+ * Indicador de estado: cerrado = `>` apuntando a la derecha (convención de
+ * árbol: hay contenido oculto hacia dentro), abierto = `▼`. Antes salía
+ * invertido, así que el flecha apuntaba hacia arriba cuando ya estaba
+ * cerrado. El ámbar marca el estado abierto.
+ */
 .collapseSection-arrow {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: #ff6b35;
-    transition: all 0.3s ease;
-    transform: rotate(-90deg);
-    padding: 8px;
-    border-radius: 50%;
-    background: rgba(255, 107, 53, 0.1);
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid rgba(255, 107, 53, 0.2);
-    margin-left: 1rem;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: transform 0.25s ease, color 0.2s ease;
+  transform: rotate(0deg);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .collapseSection-arrow.rotate {
-    transform: rotate(90deg);
-    background: rgba(255, 107, 53, 0.2);
-    border-color: rgba(255, 107, 53, 0.4);
+  transform: rotate(90deg);
+  color: var(--main-interactive-color);
 }
 
-/* Light Theme */
+.collapsible-header:hover .collapseSection-arrow {
+  color: var(--main-interactive-color);
+}
+
+/* --- Tema claro --- */
 body.lightTheme .collapsible-header {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(247, 250, 252, 0.8) 100%);
-    border-bottom-color: rgba(32, 178, 170, 0.15);
+  background: var(--second-background-color-light);
+  border-bottom-color: var(--glass-border-light);
 }
 
 body.lightTheme .collapsible-header:hover {
-    background: rgba(32, 178, 170, 0.08);
+  background: var(--hover-color-light);
 }
 
 body.lightTheme .collapseSection-title {
-    background: linear-gradient(135deg, #2c8a7a, #e6c200);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .collapseSection-arrow {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .collapseSection-arrow.rotate {
+  color: var(--main-interactive-color);
 }
 
 body.lightTheme .collapseSection-image {
-    border-color: rgba(32, 178, 170, 0.4);
+  border-color: var(--glass-border-light);
+  background: rgba(0, 0, 0, 0.08);
 }
 
-body.lightTheme .collapsible-header:hover .collapseSection-image {
-    border-color: #20b2aa;
-    box-shadow: 0 0 20px rgba(32, 178, 170, 0.4);
-}
-
-/* Responsive Design */
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .collapsible-header {
-        padding: 1rem 1.25rem;
-        gap: 0.5rem;
-        min-height: 44px;
-    }
-    
-    .collapseSection-image {
-        width: 45px;
-        height: 45px;
-        margin-right: 0.75rem;
-    }
-    
-    .collapseSection-title {
-        font-size: 1.1rem;
-    }
-    
-    .collapseSection-arrow {
-        width: 32px;
-        height: 32px;
-        font-size: 1rem;
-        margin-left: 0.5rem;
-    }
+  .collapsible-header {
+    padding: 0.9rem 1rem;
+    gap: 0.6rem;
+    min-height: 44px;
+  }
+
+  .collapseSection-image {
+    width: 44px;
+    height: 44px;
+  }
+
+  .collapseSection-title {
+    font-size: 1.05rem;
+  }
+
+  .collapseSection-arrow {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .collapsible-header {
-        padding: 0.75rem 1rem;
-    }
-    
-    .collapseSection-image {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .collapseSection-title {
-        font-size: 1rem;
-    }
-    
-    .collapseSection-arrow {
-        width: 28px;
-        height: 28px;
-        font-size: 0.9rem;
-    }
-}
+  .collapsible-header {
+    padding: 0.75rem 0.85rem;
+  }
 
-/* Focus styles for accessibility */
-.collapsible-header:focus-visible {
-    outline: 2px solid #4fd1c7;
-    outline-offset: 2px;
-}
+  .collapseSection-image {
+    width: 38px;
+    height: 38px;
+  }
 
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    .collapsible-header,
-    .collapseSection-arrow,
-    .collapseSection-image {
-        transition: none;
-    }
+  .collapseSection-title {
+    font-size: 0.98rem;
+  }
 }

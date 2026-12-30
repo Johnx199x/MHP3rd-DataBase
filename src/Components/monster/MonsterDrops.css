@@ -1,195 +1,204 @@
+/*
+ * Tabla de capturas — el dato central de la base de datos.
+ *
+ * Jerarquía de tabla: cabeceras de columna en tono apagado, datos en color
+ * principal. Las cifras heredan `tabular-nums` del `<body>` así que los
+ * porcentajes se alinean en columna y se comparan de un vistazo.
+ * Se quitan `backdrop-filter` y el naranja suelto de cabeceras y scrollbar.
+ */
 .monster-drops {
-    padding: 0;
+  padding: 0;
 }
 
 .monster-drops-container {
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-    overflow-x: auto;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 15px;
-    margin: 15px;
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  overflow-x: auto;
+  background: var(--second-background-color);
+  border-radius: 12px;
+  margin: 1rem 1.5rem;
+  border: 1px solid var(--glass-border-dark);
 }
 
+/*
+ * Un solo marco: el contenedor ya dibuja el recuadro, así que la tabla no
+ * lleva borde ni fondo propio (antes había dos cajas encajadas). La tabla
+ * ocupa todo el ancho disponible y las columnas de porcentaje se alinean a
+ * la derecha, que es como se comparan las cifras.
+ */
 .monster-drops-table {
-    margin: 0;
-    border: none;
-    border-radius: 15px;
-    overflow: hidden;
-    background: var(--glass-background-dark);
-    backdrop-filter: blur(10px);
-    min-width: 400px;
-    border: 1px solid var(--glass-border-dark);
+  margin: 0;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 400px;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .monster-drops-table-caption {
-    font-weight: 700;
-    font-size: 18px;
-    margin: 15px;
-    color: var(--monster-accent-color);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    background: rgba(255, 107, 53, 0.1);
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 107, 53, 0.3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--main-text-color-dark);
+  background: var(--main-background-color-dark-hover);
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid var(--glass-border-dark);
+  caption-side: top;
+  text-align: left;
 }
 
 .monster-drops-table-header {
-    padding: 15px 10px;
-    text-align: center;
-    background: rgba(255, 107, 53, 0.2);
-    color: var(--main-text-color-dark);
-    font-weight: 700;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 2px solid rgba(255, 107, 53, 0.4);
+  padding: 0.7rem 0.65rem;
+  text-align: right;
+  background: var(--main-background-color-dark-hover);
+  color: var(--second-text-color-dark);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--glass-border-dark);
+}
+
+/* La primera columna es el nombre del material: es la que se busca. */
+.monster-drops-table-header:first-child {
+  text-align: left;
 }
 
 .monster-drops-table-item {
-    padding: 12px 10px;
-    text-align: center;
-    color: var(--main-text-color-dark);
-    border-bottom: 1px solid var(--glass-border-dark);
-    font-size: 13px;
+  padding: 0.6rem 0.65rem;
+  text-align: right;
+  color: var(--main-text-color-dark);
+  border-bottom: 1px solid var(--glass-border-dark);
+  font-size: 0.85rem;
+}
+
+.monster-drops-table-row:last-child .monster-drops-table-item {
+  border-bottom: none;
 }
 
 .monster-drops-table-row:hover .monster-drops-table-item {
-    background: var(--glass-background-dark);
+  background: var(--second-background-color);
 }
 
 .monster-drops-table-item:first-child {
-    font-weight: 600;
-    color: var(--monster-gold-color);
-    text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-align: left;
 }
 
-/* Scrollbar personalizado */
+/* --- Scrollbar de la tabla --- */
 .monster-drops-container::-webkit-scrollbar {
-    height: 8px;
+  height: 8px;
 }
 
 .monster-drops-container::-webkit-scrollbar-track {
-    background: var(--glass-border-dark);
-    border-radius: 4px;
+  background: var(--glass-border-dark);
+  border-radius: 4px;
 }
 
 .monster-drops-container::-webkit-scrollbar-thumb {
-    background: rgba(255, 107, 53, 0.6);
-    border-radius: 4px;
+  background: var(--main-interactive-color);
+  border-radius: 4px;
 }
 
-.monster-drops-container::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 107, 53, 0.8);
-}
-
+/* Pista de scroll horizontal; solo mientras la tabla desborda. */
 .monster-drops-container::after {
-    content: "← Desliza para ver más →";
-    display: block;
-    text-align: center;
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.5);
-    margin-top: 5px;
+  content: 'Scroll sideways to see more';
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  color: var(--second-text-color-dark);
+  margin-top: 0.35rem;
 }
 
 @media (min-width: 769px) {
-    .monster-drops-container::after {
-        display: none;
-    }
+  .monster-drops-container::after {
+    display: none;
+  }
 }
 
-/* Media queries para móvil */
+/* --- Tema claro --- */
+body.lightTheme .monster-drops-container {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .monster-drops-table-caption {
+  color: var(--main-text-color-light);
+  background: var(--main-background-color-light-hover);
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .monster-drops-table-header {
+  background: var(--main-background-color-light-hover);
+  color: var(--second-text-color-light);
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .monster-drops-table-item {
+  color: var(--main-text-color-light);
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .monster-drops-table-row:hover .monster-drops-table-item {
+  background: var(--main-background-color-light-hover);
+}
+
+body.lightTheme .monster-drops-container::-webkit-scrollbar-track {
+  background: var(--glass-border-light);
+}
+
+body.lightTheme .monster-drops-container::after {
+  color: var(--second-text-color-light);
+}
+
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .monster-drops-container {
-        padding: 5px;
-        margin: 5px;
-        gap: 10px;
-    }
-    
-    .monster-drops-table {
-        min-width: 280px;
-        font-size: 12px;
-    }
-    
-    .monster-drops-table-header {
-        padding: 8px 5px;
-        font-size: 10px;
-    }
-    
-    .monster-drops-table-item {
-        padding: 8px 5px;
-        font-size: 11px;
-    }
-    
-    .monster-drops-table-caption {
-        font-size: 14px;
-        margin: 10px;
-        padding: 8px 15px;
-    }
+  .monster-drops-container {
+    padding: 0.6rem;
+    margin: 0.6rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .monster-drops-table {
+    min-width: 280px;
+  }
+
+  .monster-drops-table-header {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.7rem;
+  }
+
+  .monster-drops-table-item {
+    padding: 0.5rem 0.3rem;
+    font-size: 0.72rem;
+  }
+
+  .monster-drops-table-caption {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.9rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .monster-drops-table {
-        min-width: 250px;
-        font-size: 11px;
-    }
-    
-    .monster-drops-table-header {
-        padding: 6px 3px;
-        font-size: 9px;
-    }
-    
-    .monster-drops-table-item {
-        padding: 6px 3px;
-        font-size: 10px;
-    }
-}
+  .monster-drops-container {
+    margin: 0.5rem 0.75rem;
+  }
 
-/* Light Theme */
-body.lightTheme {
-    .monster-drops-container {
-        background: rgba(255, 255, 255, 0.9);
-    }
-    
-    .monster-drops-table {
-        background: rgba(255, 255, 255, 0.95);
-        border: 1px solid var(--glass-border-light);
-    }
+  .monster-drops-table {
+    min-width: 250px;
+  }
 
-    .monster-drops-table-caption {
-        color: var(--monster-accent-color-light);
-        background: rgba(231, 76, 60, 0.15);
-        border: 1px solid rgba(231, 76, 60, 0.4);
-    }
+  .monster-drops-table-header {
+    padding: 0.4rem 0.2rem;
+    font-size: 0.64rem;
+  }
 
-    .monster-drops-table-header {
-        background: rgba(231, 76, 60, 0.2);
-        color: var(--main-text-color-light);
-        border-bottom: 2px solid rgba(231, 76, 60, 0.4);
-    }
-
-    .monster-drops-table-item {
-        color: var(--main-text-color-light);
-        border-bottom: 1px solid var(--glass-border-light);
-    }
-
-    .monster-drops-table-row:hover .monster-drops-table-item {
-        background: var(--main-background-color-light-hover);
-    }
-
-    .monster-drops-container::-webkit-scrollbar-track {
-        background: var(--glass-border-light);
-    }
-
-    .monster-drops-container::-webkit-scrollbar-thumb {
-        background: rgba(231, 76, 60, 0.6);
-    }
-
-    .monster-drops-container::-webkit-scrollbar-thumb:hover {
-        background: rgba(231, 76, 60, 0.8);
-    }
+  .monster-drops-table-item {
+    padding: 0.4rem 0.2rem;
+    font-size: 0.68rem;
+  }
 }

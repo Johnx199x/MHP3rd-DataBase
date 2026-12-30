@@ -38,7 +38,7 @@ export default function QuestPage () {
         style={{ display: 'flex', justifyContent: 'center' }}
       >
         <li
-          className={`quest-Type ${
+          className={`quest-Type item-type ${
             selectedType === 'Village' ? 'item-type-selected' : ''
           }`}
           onClick={() => handleTypeChange('Village')}
@@ -46,7 +46,7 @@ export default function QuestPage () {
           Village
         </li>
         <li
-          className={`quest-Type ${
+          className={`quest-Type item-type ${
             selectedType === 'Guild' ? 'item-type-selected' : ''
           }`}
           onClick={() => handleTypeChange('Guild')}
@@ -55,8 +55,8 @@ export default function QuestPage () {
         </li>
       </ul>
     ) : (
-      <ul className='item-type-select quest-navigation '>
-        <li>Search Result:</li>
+      <ul className='item-type-select'>
+        <li className='item-type-note'>Search Result:</li>
       </ul>
     )
   }

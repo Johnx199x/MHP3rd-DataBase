@@ -1,231 +1,279 @@
+/*
+ * Pie de página — colofón del registro.
+ * El ámbar queda reservado para lo interactivo (botones y enlaces); el texto
+ * informativo baja a `--second-text-color-*` para no competir con el contenido.
+ * Antes todo el pie era ámbar y los enlaces usaban teal hardcodeado.
+ */
 footer {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    grid-area: Footer;
-    background-color: var(--main-background-header-color);
-    color: var(--main-interactive-color);
-    border-top: 1px solid rgba(79, 209, 199, 0.2);
-    position: relative;
-    z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  grid-area: Footer;
+  background-color: var(--main-background-header-color);
+  color: var(--second-text-color-dark);
+  border-top: 1px solid var(--glass-border-dark);
+  position: relative;
+  z-index: 1;
 }
 
 .footer-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 1rem;
-    height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
 }
 
 .footer-main {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    flex: 1;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  flex: 1;
+  justify-content: center;
 }
 
 .footer-made-with {
-    font-weight: 500;
+  font-weight: 500;
 }
 
 .footer-separator {
-    color: var(--main-interactive-color);
-    opacity: 0.6;
+  opacity: 0.45;
 }
 
 .footer-year {
-    font-size: 0.75rem;
-    opacity: 0.7;
+  font-size: 0.75rem;
+  opacity: 0.7;
 }
 
 .footer-toggle {
-    background: transparent;
-    border: none;
-    color: var(--main-interactive-color);
-    cursor: pointer;
-    padding: 0.3rem;
-    border-radius: 50%;
-    opacity: 0.7;
+  background: transparent;
+  border: none;
+  color: var(--main-interactive-color);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 50%;
+  opacity: 0.75;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .footer-toggle:hover {
-    opacity: 1;
-    background: rgba(79, 209, 199, 0.1);
+  opacity: 1;
+  background: var(--hover-color-dark);
 }
 
-/* Modal Overlay */
+/* --- Modal de detalles --- */
 .footer-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    animation: fadeIn 0.3s ease-out;
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.6);
+  z-index: 999;
+  animation: fadeIn 0.25s ease-out;
 }
 
-/* Modal */
 .footer-modal {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 500px;
-    background: var(--main-background-header-color);
-    border: 1px solid rgba(79, 209, 199, 0.3);
-    border-bottom: none;
-    border-radius: 12px 12px 0 0;
-    z-index: 1000;
-    animation: slideUp 0.3s ease-out;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  background: var(--main-background-header-color);
+  border: 1px solid var(--glass-border-dark);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  z-index: 1000;
+  animation: slideUp 0.25s ease-out;
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateX(-50%) translateY(100%);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .footer-modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(79, 209, 199, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--glass-border-dark);
 }
 
-.footer-modal-header h3 {
-    color: var(--main-interactive-color);
-    margin: 0;
-    font-size: 1.1rem;
+.footer-modal-header h2 {
+  color: var(--main-text-color-dark);
+  margin: 0;
+  font-size: 1.15rem;
+  font-family: var(--font-display);
 }
 
 .footer-modal-close {
-    background: transparent;
-    border: none;
-    color: var(--main-interactive-color);
-    cursor: pointer;
-    padding: 0.3rem;
-    border-radius: 50%;
-    opacity: 0.7;
+  background: transparent;
+  border: none;
+  color: var(--main-interactive-color);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 50%;
+  opacity: 0.75;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .footer-modal-close:hover {
-    opacity: 1;
-    background: rgba(79, 209, 199, 0.1);
+  opacity: 1;
+  background: var(--hover-color-dark);
 }
 
 .footer-modal-content {
-    padding: 1.5rem;
+  padding: 1.5rem;
 }
 
 .footer-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .footer-links a {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--main-interactive-color);
-    text-decoration: none;
-    padding: 0.8rem;
-    border-radius: 8px;
-    border: 1px solid rgba(79, 209, 199, 0.2);
-    transition: all 0.3s ease;
-    background: rgba(79, 209, 199, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--main-interactive-color);
+  text-decoration: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border-dark);
+  background: var(--second-background-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .footer-links a:hover {
-    background: rgba(79, 209, 199, 0.1);
-    border-color: rgba(79, 209, 199, 0.4);
-    transform: translateY(-2px);
+  background: var(--hover-color-dark);
+  border-color: var(--main-interactive-color);
 }
 
 .footer-links i {
-    font-size: 1.2rem;
-    width: 20px;
-    text-align: center;
+  font-size: 1.2rem;
+  width: 20px;
+  text-align: center;
 }
 
 .footer-info {
-    text-align: center;
-    color: var(--main-interactive-color);
-    opacity: 0.8;
+  text-align: center;
+  opacity: 0.85;
 }
 
 .footer-info p {
-    margin: 0.3rem 0;
-    font-size: 0.9rem;
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
 }
 
 .footer-info p:first-child {
-    font-size: 1rem;
-    opacity: 1;
+  font-size: 1rem;
+  opacity: 1;
+  color: var(--main-text-color-dark);
 }
 
-/* Responsive Design */
+/* --- Tema claro --- */
+body.lightTheme footer {
+  color: var(--second-text-color-light);
+  border-top-color: var(--glass-border-light);
+}
+
+body.lightTheme .footer-toggle:hover,
+body.lightTheme .footer-modal-close:hover {
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .footer-modal {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .footer-modal-header {
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .footer-modal-header h2 {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .footer-links a {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .footer-links a:hover {
+  background: var(--hover-color-light);
+  border-color: var(--main-interactive-color);
+}
+
+body.lightTheme .footer-info p:first-child {
+  color: var(--main-text-color-light);
+}
+
+/* --- Responsive --- */
 @media (max-width: 768px) {
-    .footer-content {
-        padding: 0.4rem 0.8rem;
-    }
-    
-    .footer-main {
-        font-size: 0.75rem;
-        gap: 0.3rem;
-    }
-    
-    .footer-year {
-        font-size: 0.65rem;
-    }
-    
-    .footer-modal {
-        width: 95%;
-    }
-    
-    .footer-modal-content {
-        padding: 1rem;
-    }
-    
-    .footer-links {
-        grid-template-columns: 1fr;
-        gap: 0.8rem;
-    }
+  .footer-content {
+    padding: 0.4rem 0.8rem;
+  }
+
+  .footer-main {
+    font-size: 0.75rem;
+    gap: 0.3rem;
+  }
+
+  .footer-year {
+    font-size: 0.65rem;
+  }
+
+  .footer-modal {
+    width: 95%;
+  }
+
+  .footer-modal-content {
+    padding: 1rem;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .footer-main {
-        flex-direction: column;
-        gap: 0.2rem;
-        font-size: 0.7rem;
-    }
-    
-    .footer-separator {
-        display: none;
-    }
-    
-    .footer-modal-header {
-        padding: 0.8rem 1rem;
-    }
-    
-    .footer-modal-header h3 {
-        font-size: 1rem;
-    }
+  .footer-main {
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.7rem;
+  }
+
+  .footer-separator {
+    display: none;
+  }
+
+  .footer-modal-header {
+    padding: 0.8rem 1rem;
+  }
+
+  .footer-modal-header h2 {
+    font-size: 1rem;
+  }
 }

@@ -69,7 +69,7 @@ export default function AboutPage () {
             <div className='about-section-icon'>
               {CircleInfoIcon}
             </div>
-            <h4>Description</h4>
+            <h2>Description</h2>
           </div>
           <p>
             This page is a comprehensive and up-to-date database for Monster
@@ -86,7 +86,7 @@ export default function AboutPage () {
             <div className='about-section-icon'>
              {LightBulbIcon}
             </div>
-            <h4>Why I Decided to Create It</h4>
+            <h2>Why I Decided to Create It</h2>
           </div>
           <p>
             As a dedicated Monster Hunter fan, I always found it challenging to
@@ -103,7 +103,7 @@ export default function AboutPage () {
             <div className='about-section-icon'>
               {UserIcon}
             </div>
-            <h4>About Me</h4>
+            <h2>About Me</h2>
           </div>
           <p>
             Hi, I'm John, a solo developer and a huge fan of the Monster Hunter
@@ -120,7 +120,7 @@ export default function AboutPage () {
             <div className='about-section-icon'>
              {HeartIcon}
             </div>
-            <h4>Acknowledgments</h4>
+            <h2>Acknowledgments</h2>
           </div>
           <p>
             I want to give special thanks to the following resources for their
@@ -149,7 +149,7 @@ export default function AboutPage () {
             <div className='about-section-icon'>
               {EnvolveOpenIcon}
             </div>
-            <h4>Contact Me</h4>
+            <h2>Contact Me</h2>
           </div>
           <p>
             If you have any questions, suggestions, or just want to share your

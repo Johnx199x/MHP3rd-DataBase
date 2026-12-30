@@ -1,114 +1,173 @@
 
+/*
+ * Sistema de diseño — "Libro de Registro del Gremio"
+ * --------------------------------------------------
+ * Concepto: la app es el registro de cazas del Gremio. Dos temas con la misma
+ * jerarquía semántica:
+ *   - Oscuro (por defecto) = "Caza Nocturna": índigo pizarra + ámbar de
+ *     linterna + sello bermellón.
+ *   - Claro = "Diario de Campo": papel washi + tinta + el mismo sello.
+ *
+ * Las variables sin sufijo se declaran aquí (valores oscuros) y se re-declaran
+ * en `body.lightTheme` más abajo, así un único nombre sirve para ambos temas.
+ * Las variables con sufijo `-light`/`-dark` ya están cableadas por archivo.
+ */
 :root {
-  --main-interactive-color: #4ecdc4; 
-  --main-interactive-color-dark: #20b2aa; 
-  
-  --main-text-color-light: #1a202c; 
-  --second-text-color-light: #4a5568; 
-  --main-text-color-dark: #ffffff; 
-  
-  --main-background-color-light: #e2e8f0; 
-  --second-background-color-light: #f7fafc; 
-  --main-background-color-light-hover: rgba(0, 0, 0, 0.05);
-  
-  --main-background-color-dark: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
-  --main-background-color-dark-hover: rgba(255, 255, 255, 0.08);
-  --main-background-header-color: #1a1a2e;
-  
-  --second-background-color: rgba(255, 255, 255, 0.05); 
-  --alert-color: #990000;
-  
-  --detail-color-dark: #ff6b35; 
-  --detail-color-light: #e74c3c; 
-  
-  --hover-color-light: rgba(32, 178, 170, 0.2); 
-  --hover-color-dark: rgba(78, 205, 196, 0.2);
-  
-  --glass-background-dark: rgba(255, 255, 255, 0.05);
-  --glass-background-light: rgba(0, 0, 0, 0.03);
-  --glass-border-dark: rgba(255, 255, 255, 0.1);
-  --glass-border-light: rgba(0, 0, 0, 0.1);
-  
-  --sideBar-background-color-light: rgba(226, 232, 240, 0.95);
-  --sideBar-background-color-dark: rgba(26, 26, 46, 0.9);
-  
-  --monster-accent-color: #ff6b35;
-  --monster-accent-color-light: #e74c3c;
-  --monster-secondary-color: #4ecdc4;
-  --monster-secondary-color-light: #20b2aa;
-  --monster-gold-color: #ffd700;
-  --monster-gold-color-light: #f39c12;
+  /* --- Superficies oscuras (índigo pizarra, noche de caza) --- */
+  --main-background-color-dark: linear-gradient(165deg, #0f1218 0%, #151b26 100%);
+  --main-background-header-color: #12161e;
+  --main-background-color-dark-hover: #1f2632;
+  --second-background-color: #1a202b;
+  --glass-background-dark: #1a202b;
+  --glass-border-dark: #2a3240;
+  --sideBar-background-color-dark: #12161e;
+
+  /* --- Superficies claras (papel washi del diario de campo) --- */
+  --main-background-color-light: #eceae3;
+  --second-background-color-light: #f7f5f0;
+  --main-background-color-light-hover: rgba(20, 24, 32, 0.05);
+  --glass-background-light: #f7f5f0;
+  --glass-border-light: #d6d1c6;
+  --sideBar-background-color-light: #e4e1d8;
+
+  /* --- Texto: blanco cálido en oscuro, tinta azulada en claro --- */
+  --main-text-color-dark: #e8e6e1;
+  --second-text-color-dark: #9aa3b2;
+  --main-text-color-light: #1a1d22;
+  --second-text-color-light: #5c6270;
+
+  /*
+   * Texto sin sufijo: un único nombre para ambos temas (7.2:1 en oscuro).
+   * Usar el `-dark` en un componente sin override de tema claro es el error
+   * más fácil de cometer aquí, así que este es el que deben usar las reglas
+   * compartidas.
+   */
+  --text-primary: #e8e6e1;
+  --text-secondary: #9aa3b2;
+
+  /* --- Acento primario: ámbar de linterna (interactivo) --- */
+  --main-interactive-color: #e8a33d;
+  --main-interactive-color-dark: #c9862a;
+  --hover-color-dark: rgba(232, 163, 61, 0.14);
+  --hover-color-light: rgba(143, 90, 14, 0.12);
+
+  /* --- Acento de peligro / misión clave: sello bermellón (朱) --- */
+  --detail-color-dark: #e2564a;
+  --detail-color-light: #b8382f;
+
+  /* --- Valoración: oro de las estrellas (separate del sello: las estrellas
+         miden, el sello advierte) --- */
+  --monster-gold-color: #d9a441;
+  --monster-gold-color-light: #8a6410;
 }
 
-.app-container{
-    overflow: hidden;
-    display: grid;
-    height: 100svh;
-    width: 100%;
-    grid-template-rows: 10% 82% 8%;
-    grid-template-areas: 
+/*
+ * Tema claro: se redeclaran solo las variables sin sufijo, que son las que se
+ * usan en reglas base compartidas. Heredan a todo lo que hay dentro de <body>.
+ */
+body.lightTheme {
+  --main-interactive-color: #8f5a0e;
+  --main-interactive-color-dark: #7a4e0b;
+  --second-background-color: #f7f5f0;
+  --main-background-header-color: #f7f5f0;
+  --monster-gold-color: #8a6410;
+  --text-primary: #1a1d22;
+  --text-secondary: #5c6270;
+}
+
+.app-container {
+  overflow: hidden;
+  display: grid;
+  height: 100svh;
+  width: 100%;
+  /* `auto minmax(0,1fr) auto` en vez de porcentajes fijos: el header crece con
+     su contenido y el footer nunca se comprime, sin importar el viewport. */
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
     "Header"
     "MainContent"
     "Footer";
 }
 
-.main-container{
-    grid-area: MainContent;
-    overflow: scroll;
-    scrollbar-width: none;
+.main-container {
+  grid-area: MainContent;
+  overflow: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border-dark) transparent;
+  /* Fondo por defecto (tema oscuro) aquí y no en Theme.css: así no hay
+     destello blanco antes de que JavaScript aplique la clase de tema. */
+  background-image: var(--main-background-color-dark);
 }
 
-h3 {
-    color: var(--alert-color);
+body.lightTheme .main-container {
+  background-image: none;
+  background-color: var(--main-background-color-light);
+  scrollbar-color: var(--glass-border-light) transparent;
 }
 
-@media (min-width:1010px) { 
-    .app-container{
-        width: 100vw;
-        height: 100vh;
-        grid-template-columns: 20% 80%;
-        grid-template-areas: 
-        "Header Header"
-        "sideBar MainContent"
-        "Footer Footer";
-    }
+@media (min-width: 1010px) {
+  .app-container {
+    width: 100vw;
+    height: 100vh;
+    /* minmax evita que la columna de contenido empuje al sidebar fuera de la
+       pantalla en ventanas muy estrechas. */
+    grid-template-columns: minmax(190px, 20%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "Header Header"
+      "sideBar MainContent"
+      "Footer Footer";
+  }
+}
+
+/* Detalle de oficio: la selección de texto usa el ámbar de linterna. */
+::selection {
+  background: var(--main-interactive-color);
+  color: var(--main-background-header-color);
+}
+
+/*
+ * Foco visible global. Antes cada componente definía su propio outline con el
+ * teal hardcodeado; ahora un único sitio garantiza contraste en ambos temas.
+ */
+:focus-visible {
+  outline: 2px solid var(--main-interactive-color);
+  outline-offset: 2px;
 }
 
 .span-element-icon {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 5px;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    font-size: 13px;
-    font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px;
+  padding: 8px 12px;
+  background: var(--second-background-color);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border-dark);
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .span-element-icon:hover {
-    background: rgba(255, 255, 255, 0.1);
+  background: var(--main-background-color-dark-hover);
 }
 
 .span-element-icon img {
-    width: 24px;
-    height: 24px;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .span-element-icon:hover img {
-    transform: scale(1.1);
+  transform: scale(1.1);
 }
 
-/* Light Theme para span-element-icon */
 body.lightTheme .span-element-icon {
-    background: rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(0, 0, 0, 0.15);
-    color: #333333;
+  background: var(--glass-background-light);
+  border: 1px solid var(--glass-border-light);
+  color: var(--main-text-color-light);
 }
 
 body.lightTheme .span-element-icon:hover {
-    background: rgba(0, 0, 0, 0.1);
+  background: var(--main-background-color-light-hover);
 }

@@ -20,7 +20,7 @@ export const MonsterTypeSelector = ({
     return (
       <nav style={{width:"100%"}}>
         <ul className='item-type-select'>
-          <li style={{padding:"0.5rem"}}>Search Result:</li>
+          <li className='item-type-note'>Search Result:</li>
         </ul>
       </nav>
     )
@@ -28,15 +28,19 @@ export const MonsterTypeSelector = ({
 
   return (
     <nav style={{width:"100%"}}>
-      <ul className='item-type-select' >
+      <ul className='item-type-select item-type-select--fill'>
         <li
-          className={monsterType === 'small' ? 'item-type-selected' : ''}
+          className={`item-type ${
+            monsterType === 'small' ? 'item-type-selected' : ''
+          }`}
           onClick={e => handleTypeClick('small', e)}
         >
           Small
         </li>
         <li
-          className={monsterType === 'largue' ? 'item-type-selected' : ''}
+          className={`item-type ${
+            monsterType === 'largue' ? 'item-type-selected' : ''
+          }`}
           onClick={e => handleTypeClick('largue', e)}
         >
           Large

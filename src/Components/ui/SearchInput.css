@@ -1,72 +1,132 @@
+/*
+ * Buscador desplegable de la cabecera.
+ *
+ * Antes el input era `display:none` salvo al pasar el ratón, lo que lo hacía
+ * inalcanzable con el teclado. Ahora el input siempre está en el DOM y el
+ * contenedor se expande con `:hover` Y `:focus-within`, así Tab lo revela.
+ * El recorte lo hace `overflow:hidden`, no `display`.
+ */
 .search-container {
-    margin-right: 1rem;
-    top: 50%;
-    left: 50%;
-    transform: translate(0%, 0%);
-    transition: all 1s;
-    width: 50px;
-    height: 50px;
-    background: white;
-    box-sizing: border-box;
-    border-radius: 25px;
-    border: 4px solid white;
-    padding: 5px;
-    margin-left: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  transition: width 0.25s ease, border-color 0.25s ease;
 }
 
+.search-container:hover,
+.search-container:focus-within {
+  width: min(300px, 50vw);
+  border-color: var(--main-interactive-color);
+}
+
+/* Con texto escrito se queda abierto aunque no haya foco ni hover. */
+.search-container.search-notEmpty {
+  width: min(300px, 50vw);
+}
 
 .search-input {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    ;
-    height: 42.5px;
-    line-height: 30px;
-    outline: 0;
-    border: 0;
-    display: none;
-    font-size: 1em;
-    border-radius: 20px;
-    padding: 0 20px;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.95rem;
+  /* Padding a 0 por defecto: en la píldora de 44px cualquier padding haría
+     que el input sumara ancho y el icono se recortara con `overflow:hidden`.
+     El padding solo aparece cuando el campo está desplegado. */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.search-container:hover .search-input,
+.search-container:focus-within .search-input,
+.search-container.search-notEmpty .search-input {
+  padding: 0 0.5rem 0 1rem;
+}
+
+.search-input::placeholder {
+  color: var(--second-text-color-dark);
+  opacity: 0.85;
+}
+
+/* Quitar la cruz nativa de `type=search` para no duplicarla con el icono. */
+.search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
 }
 
 .search-icon {
-    box-sizing: border-box;
-    padding: 10px;
-    width: 42.5px;
-    height: 42.5px;
-    position: absolute;
-    top: 0;
-    right: 0;
-    border-radius: 50%;
-    color: #8c52ff;
-    text-align: center;
-    font-size: 1.2em;
-    transition: all 1s;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 100%;
+  color: var(--main-interactive-color);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.search-container:hover {
-    width: 300px;
-    cursor: pointer;
+.search-container:hover .search-icon,
+.search-container:focus-within .search-icon {
+  color: var(--main-text-color-dark);
 }
 
-.search-container.search-notEmpty input {
-    display: block;
-}
-
-.search-container.search-notEmpty:hover .fa {
-    background: #8c52ff;
-    color: white;
-}
-
-.search-container:hover input {
-    display: block;
-}
 .search-notEmpty {
-    width: 300px;
-    cursor: pointer;
+  cursor: text;
 }
+
 .hide {
-    display: none;
+  display: none;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .search-container {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .search-input::placeholder {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .search-container:hover .search-icon,
+body.lightTheme .search-container:focus-within .search-icon {
+  color: var(--main-text-color-light);
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+  }
+
+  .search-icon {
+    width: 40px;
+    font-size: 1rem;
+  }
+
+  .search-input {
+    font-size: 16px; /* Evita el zoom automático de iOS al enfocar. */
+  }
+
+  .search-container:hover,
+  .search-container:focus-within,
+  .search-container.search-notEmpty {
+    width: min(220px, 45vw);
+  }
 }

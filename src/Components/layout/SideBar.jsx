@@ -110,9 +110,6 @@ export const SideBar = () => {
             </NavLink>
           </li>
           
-          <li><br /></li>
-          <li><br /></li>
-          
           <li>
             <NavLink 
               to="/about"

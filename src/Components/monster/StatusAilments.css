@@ -1,27 +1,36 @@
+/* Estados alterados que puede infligir el monstruo. */
 .status-ailments-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    margin-top: 0.2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .status-ailment-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: #ffffff;
-    backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--main-text-color-dark);
+  /* Sin `backdrop-filter`: cada chip forzaba su propia capa compuesta. */
 }
 
 .status-ailment-item img {
-    width: 20px;
-    height: 20px;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .status-ailment-item {
+  background: var(--glass-background-light);
+  border-color: var(--glass-border-light);
+  color: var(--main-text-color-light);
 }
