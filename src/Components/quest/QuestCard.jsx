@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./QuestCard.css";
-import { useQuestData } from "../../hooks/useQuestData";
+import useFilteredQuests from "../../hooks/useFilteredQuests";
 import { QuestInfo } from "./QuestInfo";
 import { useSearchContext } from "../../context/SearchContext";
 import { QuestStarSelection } from "./QuestStarSelection";
@@ -9,12 +9,20 @@ import CustomLoader from "../ui/CustomLoader";
 export const QuestCard = ({ questTypeB }) => {
   const { searchValue } = useSearchContext();
   const [misionLevel, setMisionLevel] = useState("1★");
-  const { quest } = useQuestData();
-  const [quests] = quest;
+  const { filteredQuests, loading } = useFilteredQuests(searchValue);
+  const isSearching = searchValue.trim() !== "";
 
-  if (quest.length === 0) {
-        return <CustomLoader />;
-    }
+  if (loading) return <CustomLoader />;
+
+  // Sin búsqueda: solo las misiones de la pestaña y estrella seleccionadas.
+  const visibleQuests = isSearching
+    ? filteredQuests
+    : filteredQuests.filter(
+        (ele) =>
+          ele.difficulty + "★" === misionLevel &&
+          ele.questType === questTypeB
+      );
+
   return (
     <div>
       <nav>
@@ -24,48 +32,38 @@ export const QuestCard = ({ questTypeB }) => {
           setQuestLevel={setMisionLevel}
         />
       </nav>
-      <div className="quest-container">
-        <ul
-          className="quests-list"
-          style={{ listStyle: "none", margin: "0", padding: 0 }}
-        >
-          {quests.map((ele) =>
-            searchValue === "" ? (
-              ele.difficulty + "★" === misionLevel &&
-              ele.questType === questTypeB && (
-                <QuestInfo
-                  key={ele.id}
-                  misionLevel={misionLevel}
-                  name={ele.name}
-                  client={ele.client}
-                  description={ele.description}
-                  reward={ele.reward}
-                  map={ele.map}
-                  isKey={ele.isKey}
-                  questType={ele.questType}
-                  difficulty={ele.difficulty}
-                  objective={ele.objetive}
-                  targett={ele.targets}
-                />
-              )
-            ) : (
-              //Search quest by SearchInput
-              <QuestInfo
-                key={ele.id}
-                misionLevel={misionLevel}
-                name={ele.name}
-                client={ele.client}
-                description={ele.description}
-                reward={ele.reward}
-                map={ele.map}
-                isKey={ele.isKey}
-                questType={ele.questType}
-                difficulty={ele.difficulty}
-                objective={ele.objetive}
-                targett={ele.targets}
-              />
-            )
+
+      {isSearching && (
+        <p className="quest-results-indicator">
+          <span className="results-count">
+            {visibleQuests.length} result
+            {visibleQuests.length === 1 ? "" : "s"} found for "{searchValue}"
+          </span>
+          {visibleQuests.length === 0 && (
+            <span className="no-results">
+              Try adjusting your search terms
+            </span>
           )}
+        </p>
+      )}
+
+      <div className="quest-container">
+        <ul className="quests-list">
+          {visibleQuests.map((ele) => (
+            <QuestInfo
+              key={ele.id}
+              name={ele.name}
+              client={ele.client}
+              description={ele.description}
+              reward={ele.reward}
+              map={ele.map}
+              isKey={ele.isKey}
+              questType={ele.questType}
+              difficulty={ele.difficulty}
+              objective={ele.objective}
+              targets={ele.targets}
+            />
+          ))}
         </ul>
       </div>
     </div>

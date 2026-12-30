@@ -128,6 +128,12 @@
         ],
         "games": [
           {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Akantor_Icon.png",
+            "info": "A wyvern shrouded in mystery and known by many names — \"the black god\" to some, \"the tyrant of fire\" to others, but usually called \"Akantor\" by the Guild. Its giant spines and tusks make for a fearsome sight in the volcanic areas it frequents.",
+            "danger": "5"
+          },
+          {
             "game": "Monster Hunter 4 Ultimate",
             "image": "MH3U-Akantor_Icon.png",
             "info": "A wyvern shrouded in mystery and known by many names -- \"the black god\" to some, \"the tyrant of fire\" to others, but usually called \"Akantor\" by the Guild. Its giant spines and tusks make for a fearsome sight in the volcanic areas it frequents.",
@@ -326,6 +332,12 @@
           "Fire"
         ],
         "games": [
+          {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Amatsu_Icon.png",
+            "info": "A legendary elder dragon spotted on Sacred Pinnacle. An avatar of storms in the folklore of Yukumo Village, Amatsu’s appearance is followed by furious cyclones and horrific rains. Its fearsome power is said to outscale that of natural disasters.",
+            "danger": "8"
+          },
           {
             "game": "Monster Hunter Generations Ultimate",
             "image": "MH3U-Amatsu_Icon.png",
@@ -983,6 +995,12 @@
         ],
         "games": [
           {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Bulldrome_Icon.png",
+            "info": "Bulldrome are the imposing leaders of Bullfango packs, notable for their impressive tusks and fierce protective instinct. When threatened they charge with reckless force, using their tusks to gouge and toss anything that stands in their way.",
+            "danger": "3"
+          },
+          {
             "game": "Monster Hunter Generations Ultimate",
             "image": "MH3U-Bulldrome_Icon.png",
             "info": "Bulldrome are the imposing leaders of Bullfango packs, notable for their impressive tusks and large bodies. More aggressive than a Bullfango, it is known to ram into its foes, and is extremely proficient at tracking them.",
@@ -1086,6 +1104,12 @@
           "Water"
         ],
         "games": [
+          {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Brute_Tigrex_Icon.png",
+            "info": "A subspecies of Tigrex, these beasts are as brutal as they are ravenous. They prefer volcanic regions and are known for their blackish brown scales and a stronger roar. Extremely aggressive, they attack anything that enters their territory.",
+            "danger": "5"
+          },
           {
             "game": "Monster Hunter 4 Ultimate",
             "image": "MH3U-Brute_Tigrex_Icon.png",
@@ -3520,6 +3544,12 @@
         ],
         "games": [
           {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Tigrex_Icon.png",
+            "info": "Flying wyverns whose primitive origins are obvious. Prone to violence, they display incredible ferocity, charging with their powerful legs and tearing at prey with their massive claws and jaws.",
+            "danger": "5"
+          },
+          {
             "game": "Monster Hunter 4 Ultimate",
             "image": "MH3U-Tigrex_Icon.png",
             "info": "Flying wyverns whose primitive origins are obvious. Prone to violence, they display incredible ferocity with their claws, jaws, and developed limbs. They inhabit a wide area, and have been spotted as far off as the Frozen Seaway.",
@@ -3592,6 +3622,12 @@
           "Thunder"
         ],
         "games": [
+          {
+            "game": "Monster Hunter Portable 3rd",
+            "image": "MH3U-Ukanlos_Icon.png",
+            "info": "An enigmatic dragon sighted only deep within the most remote extremes. Its jaws are capable of pulverizing solid rock, and it swims through the frozen earth as easily as a fish through water.",
+            "danger": "6"
+          },
           {
             "game": "Monster Hunter 4 Ultimate",
             "image": "MH3U-Ukanlos_Icon.png",
@@ -3956,7 +3992,7 @@
           "client": "Long-haired Girl", 
           "description": "I'mad! I hate this mushroom diet, I hate it! Please hunter, could you fetch me 10 Unique Mushrooms form the Misty Peaks?", 
           "reward": 300 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -3972,7 +4008,7 @@
           "client": "Shy Brother", 
           "description": "It's my annoying sister's birthday. She wants a necklace made from Kelby Horns as a gift! She's selfish, but I love her. Please, could you bring me 3 Kelby Horns?", 
           "reward": 300 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -3987,7 +4023,7 @@
           "client": "Resting Felyne", 
           "description": "Nya! When I was resting in the Misty Peaks, a Great Jaggi appeared from nowhere, and  tried to eat me. Nyaaa! Hunter, take down that beast for me!", 
           "reward": 300 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4005,7 +4041,7 @@
           "client": "Gatekeeper", 
           "description": "I was picking some mushrooms when suddenly a pack of Bullfango appeared behind me! They ran me down and hurt my back. It's painful! Please go and get revenge for me.", 
           "reward": 300 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4023,7 +4059,7 @@
           "client": "Worried Old Traveller", 
           "description": "I regularly visit the Misty Peaks to collect Royal Honey. Recently I heard a scary sound approaching behind me. I ran and hid! I can't go out again until the culprit has been found.", 
           "reward": 300 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": true,
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4037,7 +4073,7 @@
           "client": "Village Chief", 
           "description": "Arzuros is a common monster to the village. However, it's terrorizing the children. This can't happen any longer! Hunter, please eradicate this threat!", 
           "reward": 1200 ,
-          "map": "Peacks<D>", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4055,7 +4091,7 @@
           "client": "Village Chief", 
           "description": "Materials can be collected from the Misty Peaks. As I worked hard, I can give you the expenses to your trip. If you deliver the paw pass ticket to the supply box, the quest is clear!", 
           "reward": 12 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4101,7 +4137,7 @@
           "client": "Family-minded youth", 
           "description": "From the depths of the forest, the Bulldrome ruins my bamboo plants and it never grows back. Can you confront this monster for me?", 
           "reward": 1200 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4119,7 +4155,7 @@
           "client": "Excited Teacher", 
           "description": "My students want to watch a brave fight between a hunter and a monster. Please show them a wonderful brawl. A Great Jaggi is close by!", 
           "reward": 900 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4137,7 +4173,7 @@
           "client": "Concerned villager", 
           "description": "Do you think Jaggia can increase their population? No way! Our field got damaged recently because of the. They must be killed. Please hunter, do it right now", 
           "reward": 900 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4154,7 +4190,7 @@
           "client": "Loving mother", 
           "description": "Today is the birthday of my daughter. I want to surprise her and prepare her a lot of egg dishes. By the way, she loves Gargwa eggs. Would you mind helping me out?", 
           "reward":  900,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4169,7 +4205,7 @@
           "client": "Good daughter", 
           "description": "The mushroom I was looking for is different form the others. When I asked my mom, she said it can be found in an insect. I feel likde i can't do it. Could you help me  with this?", 
           "reward": 900 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": false, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4316,7 +4352,7 @@
           "client": "Village Chief", 
           "description": "Qurupeco can call another companion. Using its unique dance that somehow inspire the other monsters! Expect that an unusual monster will appear! Be more cautious.", 
           "reward": 1500 ,
-          "map": "Peacks", 
+          "map": "Misty Peaks", 
           "isKey": true, 
           "questType": "Village", 
           "game": "Monster Hunter Portable 3rd", 
@@ -4367,7 +4403,7 @@
     "client": "Investigator", 
     "description": "Speed... The fastest... I wnat them to stop at any rate. Come back safe.", 
     "reward": 900 ,
-    "map": "Peacks", 
+    "map": "Misty Peaks", 
     "isKey": false, 
     "questType": "Village", 
     "game": "Monster Hunter Portable 3rd", 
@@ -4652,7 +4688,7 @@
   "client": "Village Chief", 
   "description": "I want to get the attention of hunters for while. Recently a Rathian appeared in the Misty Peaks, and the security of the village is bothering me. Pleae remove the threat.", 
   "reward": 3000 ,
-  "map": "Peacks", 
+  "map": "Misty Peaks", 
   "isKey": true, 
   "questType": "Village", 
   "game": "Monster Hunter Portable 3rd", 
@@ -4949,7 +4985,7 @@
   "client": "Village Chief", 
   "description": "It seems that Zinogre's victims are increasing day by day, most them are childrens from our village. This kind of information should not be tolerated. Please hunter help the village!", 
   "reward":3600  ,
-  "map": "Peacks", 
+  "map": "Misty Peaks", 
   "isKey": true, 
   "questType": "Village", 
   "game": "Monster Hunter Portable 3rd", 
@@ -4967,7 +5003,7 @@
   "client": "Wounded Man", 
   "description": "I spend my time looking the stars above. Suddenly 2 red stars appeared, and they are moving towards a certain direction. At first they are amazing but when I see its drifted tail. I passed out!", 
   "reward": 3300 ,
-  "map": "Peacks", 
+  "map": "Misty Peaks", 
   "isKey": false, 
   "questType": "Village", 
   "game": "Monster Hunter Portable 3rd", 
@@ -5260,7 +5296,7 @@
   "client": "Village Chief", 
   "description": "A wyvern with a hammer-like tail is threatening the whole area. Make preparations and please face this monster at once!", 
   "reward": 3900 ,
-  "map": "Peacks", 
+  "map": "Misty Peaks", 
   "isKey": true, 
   "questType": "Village", 
   "game": "Monster Hunter Portable 3rd", 
@@ -5443,7 +5479,7 @@
   "client": "Young Warrior", 
   "description": "It will also serve as a testing ground. However this monster are tough, so don't understimate them. Depart now and make a scene!", 
   "reward": 6900 ,
-  "map": "Peacks", 
+  "map": "Misty Peaks", 
   "isKey": false, 
   "questType": "Village", 
   "game": "Monster Hunter Portable 3rd", 
@@ -5517,7 +5553,7 @@
     "client": "Housewife", 
     "description": "I went to the Misty Peaks to harvest my crops and suddenly this Arzuros appeared! Now, my family is starving. Please hunter do me a favour, take it down for me", 
     "reward": 1800 ,
-    "map": "Peacks", 
+    "map": "Misty Peaks", 
     "isKey": false, 
     "questType": "Guild", 
     "game": "Monster Hunter Portable 3rd", 
@@ -5535,7 +5571,7 @@
     "client": "Novice Hunter", 
     "description": "It's the biggest boar I've ever seen in my life! Larfe tusk and running like crazy. If you're a skilled hunter, please show him who's boss!", 
     "reward": 1800 ,
-    "map": "Peacks", 
+    "map": "Misty Peaks", 
     "isKey": false, 
     "questType": "Guild", 
     "game": "Monster Hunter Portable 3rd", 
@@ -5571,7 +5607,7 @@
     "client": "Honey Hunter", 
     "description": "I was searching for honey in the Misty Peaks for the entire morning! It's just so hard to find the Royal kind! Be careful, I heard this area is guarder by a blue monster.", 
     "reward": 900 ,
-    "map": "Peacks", 
+    "map": "Misty Peaks", 
     "isKey": false, 
     "questType": "Guild", 
     "game": "Monster Hunter Portable 3rd", 

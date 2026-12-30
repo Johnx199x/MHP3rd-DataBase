@@ -8,7 +8,13 @@ import { MoonIcon,SunIcon } from '../../Assets/icons/svgIcons'
 
 export const HeaderApp = () => {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'lightTheme'
+    const stored = localStorage.getItem('theme')
+    if (stored === 'lightTheme' || stored === 'darkTheme') return stored
+    // Sin preferencia guardada, sigue la del sistema (antes siempre claro).
+    const prefersDark =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    return prefersDark ? 'darkTheme' : 'lightTheme'
   })
   const [showSideMenu, setShowSideMenu] = useState(false)
   
@@ -16,8 +22,13 @@ export const HeaderApp = () => {
   const location = useLocation()
 
   useEffect(() => {
-    // theme useEffect
+    // theme useEffect: persiste la elección y sincroniza el color de barra
+    // del navegador (meta theme-color) con el tema activo.
     localStorage.setItem('theme', theme)
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) {
+      meta.setAttribute('content', theme === 'lightTheme' ? '#eceae3' : '#12161e')
+    }
   }, [theme])
 
   useEffect(() => {

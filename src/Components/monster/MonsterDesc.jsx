@@ -4,6 +4,7 @@ import { DangerRating } from './DangerRating'
 import { MonsterDrops } from './MonsterDrops'
 import { HuntTips } from './HuntTips'
 import { CollapsibleSection } from '../ui/CollapsibleSection'
+import './MonsterInfo.css'
 
 export const MonstersDescription = props => {
   return (

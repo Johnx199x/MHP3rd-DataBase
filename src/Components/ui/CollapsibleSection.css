@@ -56,6 +56,31 @@
 }
 
 /*
+ * Cuando el título es un enlace a la ficha (`/monsters/:slug`), se subraya al
+ * hacer hover para distinguirlo del resto de la fila, que solo pliega.
+ */
+.collapseSection-title-link {
+  text-decoration: none;
+}
+
+.collapseSection-title-link:hover,
+.collapseSection-title-link:focus-visible {
+  color: var(--main-interactive-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+body.lightTheme .collapseSection-title-link:hover,
+body.lightTheme .collapseSection-title-link:focus-visible {
+  color: var(--main-interactive-color);
+}
+
+/* Wrapper del contenido desplegado: sin estilo propio, solo ancla de aria-controls. */
+.collapsible-content {
+  display: block;
+}
+
+/*
  * Indicador de estado: cerrado = `>` apuntando a la derecha (convención de
  * árbol: hay contenido oculto hacia dentro), abierto = `▼`. Antes salía
  * invertido, así que el flecha apuntaba hacia arriba cuando ya estaba

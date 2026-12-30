@@ -1,24 +1,31 @@
+const OPTIONS = [
+  { value: 'small', label: 'Small' },
+  { value: 'large', label: 'Large' }
+]
+
+/**
+ * Selector Small/Large. Antes mutaba clases del DOM (`classList.add/remove`)
+ * a la vez que React controlaba `className`, y los `<li>` no eran alcanzables
+ * por teclado. Ahora el estado manda: `role="tab"`, `aria-selected` real,
+ * `tabIndex` y Enter/Espacio.
+ */
 export const MonsterTypeSelector = ({
   isSearching,
   monsterType,
   onMonsterTypeChange
 }) => {
-  const handleTypeClick = (type, event) => {
-    onMonsterTypeChange(type)
+  const handleSelect = (type) => onMonsterTypeChange(type)
 
-    const clickedElement = event.target
-    const siblings = Array.from(clickedElement.parentElement.children)
-
-    siblings.forEach(sibling => {
-      sibling.classList.remove('item-type-selected')
-    })
-
-    clickedElement.classList.add('item-type-selected')
+  const handleKeyDown = (type, event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      handleSelect(type)
+    }
   }
 
   if (isSearching) {
     return (
-      <nav style={{width:"100%"}}>
+      <nav className='monster-type-nav' style={{ width: '100%' }}>
         <ul className='item-type-select'>
           <li className='item-type-note'>Search Result:</li>
         </ul>
@@ -27,24 +34,24 @@ export const MonsterTypeSelector = ({
   }
 
   return (
-    <nav style={{width:"100%"}}>
-      <ul className='item-type-select item-type-select--fill'>
-        <li
-          className={`item-type ${
-            monsterType === 'small' ? 'item-type-selected' : ''
-          }`}
-          onClick={e => handleTypeClick('small', e)}
-        >
-          Small
-        </li>
-        <li
-          className={`item-type ${
-            monsterType === 'largue' ? 'item-type-selected' : ''
-          }`}
-          onClick={e => handleTypeClick('largue', e)}
-        >
-          Large
-        </li>
+    <nav className='monster-type-nav' style={{ width: '100%' }}>
+      <ul className='item-type-select item-type-select--fill' role='tablist'>
+        {OPTIONS.map(({ value, label }) => {
+          const isSelected = monsterType === value
+          return (
+            <li
+              key={value}
+              role='tab'
+              aria-selected={isSelected}
+              tabIndex={0}
+              className={`item-type${isSelected ? ' item-type-selected' : ''}`}
+              onClick={() => handleSelect(value)}
+              onKeyDown={(event) => handleKeyDown(value, event)}
+            >
+              {label}
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

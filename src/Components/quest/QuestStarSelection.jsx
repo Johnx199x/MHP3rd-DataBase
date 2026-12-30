@@ -1,4 +1,4 @@
-import {  useRef,useState } from 'react'
+import { useState } from 'react'
 import './QuestStarSelection.css'
 
 export const QuestStarSelection = ({
@@ -6,54 +6,58 @@ export const QuestStarSelection = ({
   searchValue,
   setQuestLevel
 }) => {
-  const selectedRef = useRef(null)
+  const starLevels =
+    questType === 'Village'
+      ? ['1★', '2★', '3★', '4★', '5★', '6★']
+      : ['1★', '2★', '3★', '4★', '5★', '6★', '7★', '8★']
 
-  const getStarLevels = () => {
-    if (questType === 'Village') {
-      return ['1★', '2★', '3★', '4★', '5★', '6★']
-    }
-    return ['1★', '2★', '3★', '4★', '5★', '6★', '7★', '8★']
+  // Número de estrella seleccionada (1..8). Antes se guardaba el texto del
+  // `innerText` y se comparaba con `==`; además `aria-selected` estaba fijado
+  // a `index === 0`, así que solo la primera pestaña se anunciaba activa.
+  const [selectedStar, setSelectedStar] = useState(1)
+
+  const handleStarSelect = (starNumber) => {
+    setSelectedStar(starNumber)
+    setQuestLevel(`${starNumber}★`)
   }
 
-  const starLevels = getStarLevels()
-  const [star,setStar] = useState(1);
-
-
-  const handleStarClick = (starLevel, event) => {
-    setStar(event.currentTarget.innerText)
-    setQuestLevel(starLevel)
-  }
-
-  const handleKeyDown = (starLevel, event) => {
+  const handleKeyDown = (starNumber, event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      handleStarClick(starLevel, event)
+      handleStarSelect(starNumber)
     }
   }
-
 
   if (searchValue !== '') {
     return null
   }
 
   return (
-    <nav className="quest-navigation" role="navigation" aria-label="Quest difficulty selection">
-      <ul className="item-type-select" role="tablist">
-        {starLevels.map((starLevel, index) => (
-          <li
-            key={starLevel}
-            className={`quest-star item-type ${star == index+1 &&'item-type-selected quest-star-selected'}`}
-            onClick={(e) => handleStarClick(starLevel, e)}
-            onKeyDown={(e) => handleKeyDown(starLevel, e)}
-            tabIndex={0}
-            role="tab"
-            aria-selected={index === 0}
-            aria-label={`${starLevel} difficulty quests`}
-            ref={index === 0 ? selectedRef : null}
-          >
-            {starLevel.replace('★', '')}
-          </li>
-        ))}
+    <nav
+      className='quest-navigation'
+      aria-label='Quest difficulty selection'
+    >
+      <ul className='item-type-select' role='tablist'>
+        {starLevels.map((starLevel, index) => {
+          const starNumber = index + 1
+          const isSelected = selectedStar === starNumber
+          return (
+            <li
+              key={starLevel}
+              role='tab'
+              aria-selected={isSelected}
+              aria-label={`${starLevel} difficulty quests`}
+              tabIndex={0}
+              className={`quest-star item-type${
+                isSelected ? ' item-type-selected quest-star-selected' : ''
+              }`}
+              onClick={() => handleStarSelect(starNumber)}
+              onKeyDown={(event) => handleKeyDown(starNumber, event)}
+            >
+              {starLevel.replace('★', '')}
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )

@@ -13,6 +13,7 @@ export const MonsterList = ({ monsters }) => {
                     
                     <MonsterInfo 
                         name={monster.name} 
+                        slug={monster.slug}
                         img={monster.image}
                         type={monster.type}
                         info={monster.info} 
@@ -25,7 +26,7 @@ export const MonsterList = ({ monsters }) => {
                             huntTips: monster.huntTips
                         })}
                         dropsLowRank={monster.dropsLowRank}
-                        dropsHighRAnk={monster.dropsHighRAnk}
+                        dropsHighRank={monster.dropsHighRank}
                     />
                 </li>
 

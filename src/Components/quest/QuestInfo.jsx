@@ -1,4 +1,6 @@
 import { getMonsterImage } from '../../utils/imageHelper'
+import { toSlug, normalizeMonsterName } from '../../utils/slug'
+import { Link } from 'react-router-dom'
 import { CollapsibleSection } from '../ui/CollapsibleSection'
 import { useEffect,useState } from 'react'
 import chest from "../../Assets/icons/Others/Chest.webp"
@@ -11,29 +13,32 @@ export const QuestInfo = ({
   map,
   isKey,
   objective,
-  targett
+  targets
 }) => {
   const [imageSrc, setImageSrc] = useState([]);
 
-useEffect(() => {
-  if (targett && targett.length > 0) {
+  useEffect(() => {
+    if (!targets || targets.length === 0) return
+
+    let cancelled = false
+
     const loadImages = async () => {
       try {
-        const imagePromises = targett.map(ele => 
-          getMonsterImage(`MH3U-${ele}_Icon.png`)
-        );
-        const images = await Promise.all(imagePromises);
-        setImageSrc(images);
+        const images = await Promise.all(
+          targets.map((monster) => getMonsterImage(`MH3U-${monster}_Icon.png`))
+        )
+        if (!cancelled) setImageSrc(images)
       } catch (error) {
-        console.error('Error loading images:', error);
+        console.error('Error loading images:', error)
       }
-    };
-    
-    loadImages();
-  } else {
-    setImageSrc([]);
-  }
-}, [targett]);
+    }
+
+    loadImages()
+
+    return () => {
+      cancelled = true
+    }
+  }, [targets]);
 
   return (
     <li className='search-item quest'>
@@ -43,9 +48,10 @@ useEffect(() => {
             {name}
           </span>
         }
+        label={name}
         imgArr = {imageSrc.length !=0 ? imageSrc : [chest] }
       >
-        <div className={`quest-item-desc}`}>
+        <div className="quest-item-desc">
           <ul className='quest-item-desc-list'>
             <li className='list-item'>
               <span className='item-tag'>Client:</span>
@@ -64,7 +70,7 @@ useEffect(() => {
 
             <li className='list-item'>
               <span className='item-tag'>Map:</span>
-              <span>{map}</span>
+              <span>{map || 'Unknown'}</span>
             </li>
 
             <li className='list-item'>
@@ -72,22 +78,30 @@ useEffect(() => {
               <span>{objective}</span>
             </li>
 
-            {targett && targett.length > 0 && (
+            {targets && targets.length > 0 && (
               <li className='list-item list-item-monster-icon'>
                 <span className='item-tag'>Target Monsters:</span>
                 <div className='monster-icons-container'>
-                  { imageSrc.map((ele, index) => {
-                      let imgSrc = ele;
-                      return (
+                  {imageSrc.map((ele, index) => {
+                    const monster = targets[index]
+                    return (
+                      <Link
+                        key={index}
+                        to={`/monsters/${toSlug(monster)}`}
+                        className='monster-target-link'
+                        title={`Ver ficha de ${normalizeMonsterName(monster)}`}
+                      >
                         <img
-                          key={index}
-                          src={imgSrc}
-                          alt={`target-${index}`}
-                          loading="lazy"
-                          title={targett[index]}
+                          src={ele}
+                          alt={normalizeMonsterName(monster)}
+                          loading='lazy'
                         />
-                      )
-                    })}
+                        <span className='monster-target-name'>
+                          {normalizeMonsterName(monster)}
+                        </span>
+                      </Link>
+                    )
+                  })}
                 </div>
               </li>
             )}

@@ -26,8 +26,8 @@ export const useQuestData = () => {
             questType: ele.questType,
             game: ele.game,
             difficulty: ele.difficulty,
-            objetive: ele.objective,
-            targets: ele.targets || undefined
+            objective: ele.objective,
+            targets: ele.targets || []
           }
           questArr.push(quest)
         })
