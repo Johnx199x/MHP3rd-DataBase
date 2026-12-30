@@ -116,10 +116,13 @@
     border: 2px solid var(--glass-border-dark);
     border-radius: 16px;
     text-decoration: none;
+    transition: all 0.3s;
 }
 
 .about-contact-link:hover {
     border-color: var(--main-interactive-color);
+    transform: translateY(-5px);
+
 }
 
 .about-contact-icon {
