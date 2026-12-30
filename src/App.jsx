@@ -14,6 +14,7 @@ const HomePage = lazy(() => import("./pages/HomePage"))
 const MonstersPage = lazy(() => import("./pages/MonstersPage"))
 const MonsterDetailPage = lazy(() => import("./pages/MonsterDetailPage"))
 const QuestPage = lazy(() => import("./pages/QuestPage"))
+const QuestDetailPage = lazy(() => import("./pages/QuestDetailPage"))
 const ItemsPage = lazy(() => import("./pages/ItemsPage"))
 const UbicationsPage = lazy(() => import("./pages/UbicationsPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
@@ -29,9 +30,9 @@ function DocumentMeta() {
     // Normaliza barra final: "/monsters/" y "/monsters" deben dar los mismos
     // metadatos, o la ruta con barra caería al fallback de home.
     const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
-    // Las rutas dinámicas (/monsters/:slug) las resuelve la propia página,
-    // porque dependen de los datos del monstruo.
-    if (/^\/monsters\/.+/.test(key)) return
+    // Las rutas dinámicas (/monsters/:slug, /quests/:slug) las resuelve la
+    // propia página, porque dependen de los datos de la entidad.
+    if (/^\/(monsters|quests)\/.+/.test(key)) return
     applyPageMeta(PAGE_META[key] || PAGE_META["*"])
   }, [pathname])
 
@@ -53,6 +54,7 @@ function App() {
                 <Route path="/monsters" element={<MonstersPage />} />
                 <Route path="/monsters/:slug" element={<MonsterDetailPage />} />
                 <Route path="/quests" element={<QuestPage />} />
+                <Route path="/quests/:slug" element={<QuestDetailPage />} />
                 <Route path="/items" element={<ItemsPage />} />
                 <Route path="/locations" element={<UbicationsPage />} />
                 <Route path="/about" element={<AboutPage />} />

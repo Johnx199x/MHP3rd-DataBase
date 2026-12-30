@@ -26,6 +26,21 @@ export const toSlug = (name = '') =>
 /** `Great_Jaggi` -> `great-jaggi` */
 export const nameToSlug = (name = '') => toSlug(name)
 
+/**
+ * `Heavy Metal` (Guild, 3★) -> `heavy-metal-guild-3`
+ *
+ * Los nombres de misión se repiten entre aldea y gremio (y entre estrellas),
+ * así que el tipo y la dificultad forman parte del slug para que sea único.
+ */
+export const toQuestSlug = (quest = {}) =>
+  [
+    toSlug(quest.name),
+    toSlug(quest.questType || 'quest'),
+    toSlug(String(quest.difficulty ?? ''))
+  ]
+    .filter(Boolean)
+    .join('-')
+
 /** `great-jaggi` -> `Great Jaggi` (sin base de datos) */
 export const slugToName = (slug = '') =>
   slug

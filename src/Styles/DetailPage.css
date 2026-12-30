@@ -1,0 +1,104 @@
+/*
+ * Páginas de detalle (monstruo y misión) — ficha ampliada del registro.
+ *
+ * Comparten la misma "placa": migas, cabecera con icono/sello, nombre en slab
+ * y metadatos apagados. Cada página solo añade lo específico de su entidad.
+ */
+.detail-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+/* --- Migas --- */
+.detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.detail-breadcrumb a {
+  color: var(--main-interactive-color);
+  text-decoration: none;
+}
+
+.detail-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.detail-breadcrumb [aria-current='page'] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* --- Placa de cabecera --- */
+.detail-plate {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--main-background-header-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 16px;
+  margin-bottom: 1.25rem;
+}
+
+.detail-head {
+  min-width: 0;
+}
+
+.detail-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.5rem;
+  color: var(--main-text-color-dark);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.detail-sep {
+  opacity: 0.5;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .detail-plate {
+  background: var(--main-background-header-color);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .detail-name {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .detail-meta {
+  color: var(--text-secondary);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .detail-page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .detail-plate {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+}

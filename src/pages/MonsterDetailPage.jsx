@@ -43,30 +43,30 @@ export default function MonsterDetailPage () {
   }
 
   return (
-    <div className='monster-detail'>
+    <div className='detail-page'>
       <PageMeta meta={meta} />
 
-      <nav className='monster-breadcrumb' aria-label='Breadcrumb'>
+      <nav className='detail-breadcrumb' aria-label='Breadcrumb'>
         <Link to='/monsters'>Monsters</Link>
         <span aria-hidden='true'>/</span>
         <span aria-current='page'>{monster.name}</span>
       </nav>
 
-      <header className='monster-detail-plate'>
+      <header className='detail-plate'>
         <img
           className='monster-detail-icon'
           src={monster.image}
           alt={`${monster.name} icon`}
           loading='lazy'
         />
-        <div className='monster-detail-head'>
+        <div className='detail-head'>
           {/* `h1` vive en el header global: aquí es `h2` (jerarquía). */}
-          <h2 className='monster-detail-name'>{monster.name}</h2>
-          <p className='monster-detail-meta'>
+          <h2 className='detail-name'>{monster.name}</h2>
+          <p className='detail-meta'>
             <span>{monster.type}</span>
-            <span className='monster-detail-sep' aria-hidden='true'>·</span>
+            <span className='detail-sep' aria-hidden='true'>·</span>
             <span>{monster.isLarge ? 'Large monster' : 'Small monster'}</span>
-            <span className='monster-detail-sep' aria-hidden='true'>·</span>
+            <span className='detail-sep' aria-hidden='true'>·</span>
             <DangerRating danger={monster.danger} />
           </p>
         </div>

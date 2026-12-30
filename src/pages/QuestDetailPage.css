@@ -1,0 +1,58 @@
+/* Ficha individual de misión — solo lo específico; la placa y migas
+ * compartidas viven en src/Styles/DetailPage.css. */
+.quest-detail-icon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid var(--glass-border-dark);
+  border-radius: 12px;
+}
+
+body.lightTheme .quest-detail-icon {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: var(--glass-border-light);
+}
+
+.quest-detail-key {
+  padding: 0.12em 0.55em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--detail-color-dark);
+  background: rgba(226, 86, 74, 0.14);
+  border: 1.5px solid var(--detail-color-dark);
+  border-radius: 3px;
+  transform: rotate(-3deg);
+}
+
+body.lightTheme .quest-detail-key {
+  color: var(--detail-color-light);
+  background: rgba(184, 56, 47, 0.1);
+  border-color: var(--detail-color-light);
+}
+
+/* El cuerpo de la ficha usa la misma tarjeta que la fila desplegable. */
+.quest-detail-body {
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.quest-detail-body .quest-item-desc {
+  border-radius: 0;
+}
+
+body.lightTheme .quest-detail-body {
+  border-color: var(--glass-border-light);
+}
+
+@media (max-width: 768px) {
+  .quest-detail-icon {
+    width: 60px;
+    height: 60px;
+  }
+}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import data from '../Assets/data.json'
+import { toQuestSlug } from '../utils/slug'
 
 export const useQuestData = () => {
   const [questState, setQuestState] = useState([])
@@ -17,6 +18,7 @@ export const useQuestData = () => {
         data.quests.forEach((ele) => {
           let quest = {
             id: ele._id.$oid,
+            slug: toQuestSlug(ele),
             client: ele.client,
             name: ele.name,
             description: ele.description,

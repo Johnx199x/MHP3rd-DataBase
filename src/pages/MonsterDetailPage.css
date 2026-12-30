@@ -1,53 +1,5 @@
-/*
- * Ficha individual de monstruo — la "placa" del espécimen.
- *
- * La cabecera repite el tratamiento de las tarjetas de la lista (icono en
- * marco, nombre en slab, metadatos apagados) pero a mayor tamaño, para que la
- * página de detalle se lea como la ficha ampliada del registro.
- */
-.monster-detail {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
-}
-
-/* --- Migas --- */
-.monster-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-bottom: 1.25rem;
-}
-
-.monster-breadcrumb a {
-  color: var(--main-interactive-color);
-  text-decoration: none;
-}
-
-.monster-breadcrumb a:hover {
-  text-decoration: underline;
-}
-
-.monster-breadcrumb [aria-current='page'] {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-/* --- Placa de cabecera --- */
-.monster-detail-plate {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  background: var(--main-background-header-color);
-  border: 1px solid var(--glass-border-dark);
-  border-radius: 16px;
-  margin-bottom: 1.25rem;
-}
-
+/* Ficha individual de monstruo — solo lo específico del icono. La placa,
+ * migas y metadatos compartidos viven en src/Styles/DetailPage.css. */
 .monster-detail-icon {
   width: 96px;
   height: 96px;
@@ -59,66 +11,12 @@
   border-radius: 12px;
 }
 
-.monster-detail-head {
-  min-width: 0;
-}
-
-.monster-detail-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin: 0 0 0.5rem;
-  color: var(--main-text-color-dark);
-}
-
-.monster-detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-}
-
-.monster-detail-sep {
-  opacity: 0.5;
-}
-
-/* --- Tema claro --- */
-body.lightTheme .monster-detail-plate {
-  background: var(--main-background-header-color);
-  border-color: var(--glass-border-light);
-}
-
 body.lightTheme .monster-detail-icon {
   background: rgba(0, 0, 0, 0.06);
   border-color: var(--glass-border-light);
 }
 
-body.lightTheme .monster-detail-name {
-  color: var(--main-text-color-light);
-}
-
-body.lightTheme .monster-detail-meta {
-  color: var(--text-secondary);
-}
-
-/* --- Responsive --- */
 @media (max-width: 768px) {
-  .monster-detail {
-    padding: 1rem 0.75rem 2rem;
-  }
-
-  .monster-detail-plate {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: 1.25rem;
-  }
-
   .monster-detail-icon {
     width: 80px;
     height: 80px;

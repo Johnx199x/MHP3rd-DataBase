@@ -52,6 +52,7 @@ export const QuestCard = ({ questTypeB }) => {
           {visibleQuests.map((ele) => (
             <QuestInfo
               key={ele.id}
+              slug={ele.slug}
               name={ele.name}
               client={ele.client}
               description={ele.description}
