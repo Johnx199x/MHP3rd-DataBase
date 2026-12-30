@@ -1,25 +1,23 @@
 import { useState, useEffect } from 'react'
-import { supabase } from '../services/supaBaseClient'
+import data from '../Assets/data.json'
 
 export const useQuestData = () => {
   const [questState, setQuestState] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     const fetchQuests = async () => {
       try {
-        const { data, error } = await supabase
-          .from('tb_Quest') // Nombre de la tabla
-          .select('id, quest_data')
-        if (error) throw error
+        setLoading(true)
+        setError(null)
+
+        await new Promise(resolve => setTimeout(resolve, 100))
 
         const questArr = []
 
-        data.forEach(row => {
-          const ele = row.quest_data
-          const eleId = row.id
-
+        data.quests.forEach((ele) => {
           let quest = {
-            idEl: eleId, // ID de la fila en la base de datos
             id: ele._id.$oid,
             client: ele.client,
             name: ele.name,
@@ -38,14 +36,19 @@ export const useQuestData = () => {
 
         setQuestState(questArr)
       } catch (error) {
-        console.error('Error fetching quests:', error)
-        throw error
+        console.error('Error loading quests:', error)
+        setError(error.message)
+      } finally {
+        setLoading(false)
       }
     }
 
     fetchQuests()
   }, [])
+
   return {
-    quest: [questState, setQuestState]
+    quest: [questState, setQuestState],
+    loading,
+    error
   }
 }

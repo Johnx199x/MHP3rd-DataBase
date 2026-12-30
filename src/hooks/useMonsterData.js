@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react'
-import { supabase } from '../services/supaBaseClient'
+import data from '../Assets/data.json'
 
 export const useMonsterData = () => {
-
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-    const [allMonsters,setAllMonsters] = useState([])
+  const [allMonsters, setAllMonsters] = useState([])
 
   useEffect(() => {
     const fetchMonsters = async () => {
@@ -13,21 +12,14 @@ export const useMonsterData = () => {
         setLoading(true)
         setError(null)
 
-        const { data, error } = await supabase
-          .from('tb_Monster')
-          .select('id, monster_data')
-
-        if (error) throw error
+        await new Promise(resolve => setTimeout(resolve, 100))
 
         const allMonster = []
 
-        data.forEach(row => {
-          const ele = row.monster_data
-          const eleId = row.id
+        data.monsters.forEach((ele) => {
           const image = ele.games[0]?.image || 'MH3U-Question_Mark_Icon.png'
 
           let monster = {
-            idEl: eleId,
             id: ele._id.$oid,
             name: ele.name,
             type: ele.type,
@@ -47,20 +39,23 @@ export const useMonsterData = () => {
               ]
             }),
             dropsLowRank: ele.drops.lowRank,
-            dropsHighRAnk: ele.drops.highRank
+            dropsHighRank: ele.drops.highRank
           }
-          allMonster.push(monster);
+          allMonster.push(monster)
         })
-        setAllMonsters(allMonster);
+        
+        setAllMonsters(allMonster)
       } catch (error) {
-        console.error('Error fetching monsters:', error)
+        console.error('Error loading monsters:', error)
         setError(error.message)
       } finally {
         setLoading(false)
       }
     }
+    
     fetchMonsters()
   }, [])
+
   return {
     allMonsters,
     loading,
