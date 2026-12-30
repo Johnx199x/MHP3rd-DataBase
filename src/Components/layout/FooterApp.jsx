@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CircleInfoIcon, GitHubIcon,TelegramIcon,LinkedInIcon,GmailIcon } from '../../Assets/icons/svgIcons'
 import "./FooterApp.css"
 
 export const FooterApp = () => {
@@ -19,7 +20,7 @@ export const FooterApp = () => {
             onClick={() => setShowDetails(!showDetails)}
             aria-label="Show details"
           >
-            <i className="fa-solid fa-info-circle"></i>
+            {CircleInfoIcon}
           </button>
         </div>
       </footer>
@@ -34,26 +35,26 @@ export const FooterApp = () => {
                 className="footer-modal-close"
                 onClick={() => setShowDetails(false)}
               >
-                <i className="fa-solid fa-times"></i>
+                X
               </button>
             </div>
-            
+           
             <div className="footer-modal-content">
               <div className="footer-links">
                 <a href="https://github.com/johnx199x" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-github"></i>
+                  {GitHubIcon}
                   <span>GitHub</span>
                 </a>
                 <a href="mailto:jeremydev666@gmail.com">
-                  <i className="fa-solid fa-envelope"></i>
+                  {GmailIcon}
                   <span>Contact</span>
                 </a>
                 <a href="https://www.linkedin.com/in/jonathan-cruz-martin-741a30268/" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-linkedin"></i>
+                  {LinkedInIcon}
                   <span>LinkedIn</span>
                 </a>
                 <a href="https://t.me/Johnx199x" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-telegram"></i>
+                  {TelegramIcon}
                   <span>Telegram</span>
                 </a>
               </div>

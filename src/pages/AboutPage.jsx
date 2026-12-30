@@ -1,5 +1,5 @@
 import './AboutPage.css'
-
+import {CircleInfoIcon, HeartIcon,LightBulbIcon, UserIcon, GmailIcon,LinkedInIcon,TelegramIcon,GitHubIcon, EnvolveOpenIcon } from '../Assets/icons/svgIcons'
 export default function AboutPage () {
   const creditLinks = [
     {
@@ -37,25 +37,25 @@ export default function AboutPage () {
     {
       platform: 'github',
       url: 'https://github.com/johnx199x',
-      icon: 'fa-brands fa-github',
+      icon: GitHubIcon,
       title: 'GitHub'
     },
     {
       platform: 'email',
       url: 'mailto:jeremydev666@gmail.com',
-      icon: 'fa-solid fa-envelope',
+      icon: GmailIcon,
       title: 'Gmail'
     },
     {
       platform: 'linkedin',
       url: 'https://www.linkedin.com/in/jonathan-cruz-martin-741a30268/',
-      icon: 'fa-brands fa-linkedin',
+      icon: LinkedInIcon,
       title: 'LinkedIn'
     },
     {
       platform: 'telegram',
       url: 'https://t.me/Johnx199x',
-      icon: 'fa-brands fa-telegram',
+      icon: TelegramIcon,
       title: 'Telegram'
     }
   ]
@@ -67,7 +67,7 @@ export default function AboutPage () {
         <section className='about-section'>
           <div className='about-section-header'>
             <div className='about-section-icon'>
-              <i className='fa-solid fa-info-circle'></i>
+              {CircleInfoIcon}
             </div>
             <h4>Description</h4>
           </div>
@@ -84,7 +84,7 @@ export default function AboutPage () {
         <section className='about-section'>
           <div className='about-section-header'>
             <div className='about-section-icon'>
-              <i className='fa-solid fa-lightbulb'></i>
+             {LightBulbIcon}
             </div>
             <h4>Why I Decided to Create It</h4>
           </div>
@@ -101,7 +101,7 @@ export default function AboutPage () {
         <section className='about-section'>
           <div className='about-section-header'>
             <div className='about-section-icon'>
-              <i className='fa-solid fa-user'></i>
+              {UserIcon}
             </div>
             <h4>About Me</h4>
           </div>
@@ -118,7 +118,7 @@ export default function AboutPage () {
         <section className='about-section'>
           <div className='about-section-header'>
             <div className='about-section-icon'>
-              <i className='fa-solid fa-heart'></i>
+             {HeartIcon}
             </div>
             <h4>Acknowledgments</h4>
           </div>
@@ -147,7 +147,7 @@ export default function AboutPage () {
         <section className='about-section'>
           <div className='about-section-header'>
             <div className='about-section-icon'>
-              <i className='fa-solid fa-envelope-open'></i>
+              {EnvolveOpenIcon}
             </div>
             <h4>Contact Me</h4>
           </div>
@@ -169,7 +169,7 @@ export default function AboutPage () {
                 data-platform={contact.platform}
                 aria-label={`Contact via ${contact.title}`}
               >
-                <i className={`${contact.icon} about-contact-icon`}></i>
+                <span className= "about-contact-icon" >{contact.icon}</span>
               </a>
             ))}
           </div>

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import './SideBar.css'
 
+import { HomeIcon } from '../../Assets/icons/svgIcons'
 import MonsterIcon from '../../Assets/icons/Others/Book-White.webp'
 import QuestIcon from '../../Assets/icons/Others/Ticket-White.webp'
 import UbiIcon from '../../Assets/icons/Others/Map_Icon.png'
@@ -47,11 +48,9 @@ export const SideBar = () => {
               onClick={handleClick}
               className={({isActive}) => `side-list-item ${isActive ? 'active' : ''}`}
             >
-              <i
-                className='fa-solid fa-house'
-                style={{ marginRight: '0.5rem' }}
-              ></i>
-              Home
+              
+              {HomeIcon}
+              <span style={{marginLeft:"0.5rem"}}>Home</span>
             </NavLink>
           </li>
           

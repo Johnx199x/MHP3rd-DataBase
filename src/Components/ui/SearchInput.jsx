@@ -3,6 +3,7 @@ import { useSearchContext } from '../../context/SearchContext';
 import "./SearchInput.css"
 import debounce from "just-debounce-it";
 import { useCallback } from "react";
+import { SearchIcon } from '../../Assets/icons/svgIcons';
 
 export const SearchInput = () => {
     
@@ -37,8 +38,8 @@ export const SearchInput = () => {
             placeholder={location.pathname.includes("/monsters")?`Arzuros,Tigrex, Zinogre...`: "Quest name"}
             onChange={handleChange}
             
-            />
-            <i className="fa fa-search"></i>
+            /><span className='search-icon'>{SearchIcon}</span>
+            
             </form>
         )
         

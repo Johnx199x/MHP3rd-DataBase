@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import './HeaderApp.css'
 import { SearchInput } from '../ui/SearchInput'
 import { ThemeContext } from '../../context/ThemeContext'
+import { MoonIcon,SunIcon } from '../../Assets/icons/svgIcons'
 
 export const HeaderApp = () => {
   const [theme, setTheme] = useState(() => {
@@ -35,13 +36,6 @@ export const HeaderApp = () => {
     )
   }, [])
 
-  const themeIcon = useMemo(() => {
-    return theme === 'lightTheme' ? (
-      <i className='fa-solid fa-moon' aria-label='Modo oscuro'></i>
-    ) : (
-      <i className='fa-regular fa-sun' aria-label='Modo claro'></i>
-    )
-  }, [theme])
 
   const shouldShowSearch = useMemo(() => {
     const searchRoutes = ['/monsters', '/quests']
@@ -87,7 +81,7 @@ export const HeaderApp = () => {
         onClick={handleThemeToggle}
         aria-label={theme === 'lightTheme' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
       >
-        {themeIcon}
+        {theme === "lightTheme" ? MoonIcon : SunIcon}
       </button>
       
       <ThemeContext theme={theme} />
