@@ -1,9 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CircleInfoIcon, GitHubIcon,TelegramIcon,LinkedInIcon,GmailIcon } from '../../Assets/icons/svgIcons'
 import "./FooterApp.css"
 
 export const FooterApp = () => {
   const [showDetails, setShowDetails] = useState(false)
+
+  useEffect(() => {
+    if (!showDetails) return
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setShowDetails(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [showDetails])
 
   return (
     <>
@@ -18,7 +27,8 @@ export const FooterApp = () => {
           <button 
             className="footer-toggle"
             onClick={() => setShowDetails(!showDetails)}
-            aria-label="Show details"
+            aria-label="Show site details and contact links"
+            aria-expanded={showDetails}
           >
             {CircleInfoIcon}
           </button>
@@ -28,12 +38,19 @@ export const FooterApp = () => {
       {showDetails && (
         <>
           <div className="footer-overlay" onClick={() => setShowDetails(false)} />
-          <div className="footer-modal">
+          <div
+            className="footer-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="footer-modal-title"
+          >
             <div className="footer-modal-header">
-              <h2>MHP3rd Database</h2>
-              <button 
+              <h2 id="footer-modal-title">MHP3rd Database</h2>
+              <button
+                type="button"
                 className="footer-modal-close"
                 onClick={() => setShowDetails(false)}
+                aria-label="Close details"
               >
                 X
               </button>

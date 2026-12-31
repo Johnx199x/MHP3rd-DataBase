@@ -135,6 +135,25 @@ body.lightTheme .main-container {
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.55rem 0.9rem;
+  background: var(--main-interactive-color);
+  color: #12161e;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .span-element-icon {
   display: inline-flex;
   align-items: center;

@@ -54,6 +54,7 @@ export const CollapsibleSection = ({
             src={imageSrc}
             alt={`${altLabel} icon`}
             loading='lazy'
+            decoding='async'
           />
         )}
         {imgArr &&
@@ -64,6 +65,7 @@ export const CollapsibleSection = ({
               src={ele}
               alt={`${altLabel} target ${index + 1}`}
               loading='lazy'
+              decoding='async'
             />
           ))}
 
