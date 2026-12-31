@@ -18,6 +18,14 @@ if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', path + window.location.search)
 }
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Sin service worker la app sigue funcionando online.
+    })
+  })
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
