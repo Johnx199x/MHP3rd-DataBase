@@ -71,5 +71,5 @@ export default function useFilteredQuests(searchValue, options = {}) {
     return filtered
   }, [quests, searchValue, map, keyOnly, sort, loading, error])
 
-  return { filteredQuests, maps, loading, error }
+  return { filteredQuests, maps, totalQuests: quests.length, loading, error }
 }

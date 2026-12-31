@@ -4,7 +4,7 @@
  * del tema desde <body>, así no hace falta duplicarlo por tema.
  */
 header {
-  overflow: hidden;
+  overflow: visible;
   grid-area: Header;
   display: flex;
   justify-content: space-between;
@@ -13,7 +13,8 @@ header {
   background-color: var(--main-background-header-color);
   /* Filete inferior: la línea reglada del libro de registro. */
   border-bottom: 1px solid var(--glass-border-dark);
-  position: static;
+  position: relative;
+  z-index: 30;
   padding: 0.75rem 1rem;
 }
 

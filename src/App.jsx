@@ -5,6 +5,7 @@ import { HeaderApp } from "./Components/layout/HeaderApp"
 import { FooterApp } from "./Components/layout/FooterApp"
 import { SideBar } from "./Components/layout/SideBar"
 import { SearchProvider } from "./context/SearchContext"
+import { QuestTrackerProvider } from "./context/QuestTrackerContext"
 import CustomLoader from "./Components/ui/CustomLoader"
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { Analytics } from "@vercel/analytics/react"
@@ -18,6 +19,7 @@ const QuestDetailPage = lazy(() => import("./pages/QuestDetailPage"))
 const ItemsPage = lazy(() => import("./pages/ItemsPage"))
 const UbicationsPage = lazy(() => import("./pages/UbicationsPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
+const SearchPage = lazy(() => import("./pages/SearchPage"))
 
 /**
  * Mantiene <title>, la meta description y el canonical sincronizados con la
@@ -31,8 +33,9 @@ function DocumentMeta() {
     // metadatos, o la ruta con barra caería al fallback de home.
     const key = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
     // Las rutas dinámicas (/monsters/:slug, /quests/:slug) las resuelve la
-    // propia página, porque dependen de los datos de la entidad.
-    if (/^\/(monsters|quests)\/.+/.test(key)) return
+    // propia página, porque dependen de los datos de la entidad. /search
+    // también (su título incluye la consulta).
+    if (/^\/(monsters|quests)\/.+/.test(key) || key === '/search') return
     applyPageMeta(PAGE_META[key] || PAGE_META["*"])
   }, [pathname])
 
@@ -45,25 +48,28 @@ function App() {
    <BrowserRouter>
       <div className="app-container">
         <SearchProvider>
-          <HeaderApp />
-          <SideBar />
-           <div className='main-container'>
-            <Suspense fallback={<CustomLoader />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/monsters" element={<MonstersPage />} />
-                <Route path="/monsters/:slug" element={<MonsterDetailPage />} />
-                <Route path="/quests" element={<QuestPage />} />
-                <Route path="/quests/:slug" element={<QuestDetailPage />} />
-                <Route path="/items" element={<ItemsPage />} />
-                <Route path="/locations" element={<UbicationsPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
-            </Suspense>
-          </div>
-          
-           <FooterApp />
+          <QuestTrackerProvider>
+            <HeaderApp />
+            <SideBar />
+             <div className='main-container'>
+              <Suspense fallback={<CustomLoader />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/monsters" element={<MonstersPage />} />
+                  <Route path="/monsters/:slug" element={<MonsterDetailPage />} />
+                  <Route path="/quests" element={<QuestPage />} />
+                  <Route path="/quests/:slug" element={<QuestDetailPage />} />
+                  <Route path="/items" element={<ItemsPage />} />
+                  <Route path="/locations" element={<UbicationsPage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/search" element={<SearchPage />} />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </Suspense>
+            </div>
+            
+            <FooterApp />
+          </QuestTrackerProvider>
         </SearchProvider>
 
         <Analytics />

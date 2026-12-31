@@ -6,12 +6,18 @@
  * contenedor se expande con `:hover` Y `:focus-within`, así Tab lo revela.
  * El recorte lo hace `overflow:hidden`, no `display`.
  */
+.search-root {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 .search-container {
   position: relative;
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  margin-left: auto;
+  margin-left: 0;
   width: 44px;
   height: 44px;
   overflow: hidden;
@@ -74,10 +80,116 @@
   flex-shrink: 0;
   width: 44px;
   height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--main-interactive-color);
   font-size: 1.1rem;
   cursor: pointer;
   transition: color 0.2s ease;
+}
+
+/* --- Desplegable de resultados globales --- */
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(420px, 85vw);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: 0.5rem;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  z-index: 250;
+}
+
+.search-suggestions-empty {
+  margin: 0;
+  padding: 0.9rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--second-text-color-dark);
+  text-align: center;
+}
+
+.search-suggestion-group + .search-suggestion-group {
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--glass-border-dark);
+}
+
+.search-suggestion-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.45rem 0.65rem 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--second-text-color-dark);
+}
+
+.search-suggestion-heading span {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+}
+
+.search-suggestion-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.search-suggestion {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  color: var(--main-text-color-dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus-visible {
+  background: var(--hover-color-dark);
+}
+
+.search-suggestion-name {
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-suggestion-meta {
+  flex-shrink: 0;
+  font-size: 0.76rem;
+  color: var(--second-text-color-dark);
+  white-space: nowrap;
+}
+
+.search-all-link {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0.65rem;
+  border-top: 1px solid var(--glass-border-dark);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+  text-decoration: none;
+}
+
+.search-all-link:hover {
+  text-decoration: underline;
 }
 
 .search-container:hover .search-icon,
@@ -101,6 +213,31 @@ body.lightTheme .search-container {
 
 body.lightTheme .search-input::placeholder {
   color: var(--second-text-color-light);
+}
+
+body.lightTheme .search-suggestions {
+  border-color: var(--glass-border-light);
+  box-shadow: 0 14px 34px rgba(20, 24, 32, 0.16);
+}
+
+body.lightTheme .search-suggestion {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .search-suggestion:hover,
+body.lightTheme .search-suggestion:focus-visible {
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .search-suggestion-meta,
+body.lightTheme .search-suggestion-heading,
+body.lightTheme .search-suggestions-empty {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .search-suggestion-group + .search-suggestion-group,
+body.lightTheme .search-all-link {
+  border-top-color: var(--glass-border-light);
 }
 
 body.lightTheme .search-container:hover .search-icon,

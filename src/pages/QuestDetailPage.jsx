@@ -86,6 +86,7 @@ export default function QuestDetailPage() {
 
       <div className='quest-detail-body'>
         <QuestDetails
+          questId={current.id}
           client={current.client}
           description={current.description}
           reward={current.reward}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useItemData } from '../hooks/useItemData'
 import { CollapsibleSection } from '../Components/ui/CollapsibleSection'
 import { toSlug } from '../utils/slug'
@@ -20,7 +20,10 @@ const SORT_OPTIONS = [
 
 export default function ItemsPage() {
   const { allItems } = useItemData()
-  const [query, setQuery] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const query = searchParams.get('q') || ''
+  const setQuery = (value) =>
+    setSearchParams(value ? { q: value } : {}, { replace: true })
   const [rank, setRank] = useState('all')
   const [sort, setSort] = useState('name')
 

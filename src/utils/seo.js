@@ -54,6 +54,13 @@ export const PAGE_META = {
       'who built it and how to get in touch.',
     path: '/about'
   },
+  '/search': {
+    title: `Search — ${SITE_NAME}`,
+    description:
+      'Search across every monster, quest and item in the Monster Hunter Portable 3rd ' +
+      'database.',
+    path: '/search'
+  },
   // Ruta desconocida -> home, para que el fallback no deje metadatos vacíos.
   '*': {
     title: `${SITE_NAME} — Monster Hunter Portable 3rd: Monsters, Quests & Loot`,

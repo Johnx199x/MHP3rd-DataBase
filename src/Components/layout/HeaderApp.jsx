@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom'
 import './HeaderApp.css'
 import { SearchInput } from '../ui/SearchInput'
 import { ThemeContext } from '../../context/ThemeContext'
+import { useSearchContext } from '../../context/SearchContext'
 import { MoonIcon,SunIcon } from '../../Assets/icons/svgIcons'
 
 export const HeaderApp = () => {
@@ -17,9 +18,18 @@ export const HeaderApp = () => {
     return prefersDark ? 'darkTheme' : 'lightTheme'
   })
   const [showSideMenu, setShowSideMenu] = useState(false)
-  
+  const { setSearchValue } = useSearchContext()
+
   // Usar useLocation para obtener la ruta actual
   const location = useLocation()
+
+  useEffect(() => {
+    // Al cambiar de sección se limpia la búsqueda de la página anterior; en
+    // `/search` el texto vive en la query string y no se toca.
+    if (location.pathname !== '/search') {
+      setSearchValue('')
+    }
+  }, [location.pathname, setSearchValue])
 
   useEffect(() => {
     // theme useEffect: persiste la elección y sincroniza el color de barra
@@ -48,21 +58,20 @@ export const HeaderApp = () => {
   }, [])
 
 
-  const shouldShowSearch = useMemo(() => {
-    const searchRoutes = ['/monsters', '/quests']
-    return searchRoutes.includes(location.pathname)
-  }, [location.pathname])
-
   const getPageTitle = useMemo(() => {
     const titles = {
       '/': 'MHP3RD Data-Base',
       '/monsters': 'Monsters Database',
-      '/quests': 'Quest Database', 
+      '/quests': 'Quest Database',
       '/items': 'Items Database',
       '/locations': 'Locations Database',
-      '/about': 'About Project'
+      '/about': 'About Project',
+      '/search': 'Search Database'
     }
-    return titles[location.pathname] || 'MHP3RD Data-Base'
+    if (titles[location.pathname]) return titles[location.pathname]
+    if (location.pathname.startsWith('/monsters/')) return 'Monsters Database'
+    if (location.pathname.startsWith('/quests/')) return 'Quest Database'
+    return 'MHP3RD Data-Base'
   }, [location.pathname])
 
   return (
@@ -84,7 +93,7 @@ export const HeaderApp = () => {
       
       <h1 className="header-title">{getPageTitle}</h1>
       
-      {shouldShowSearch && <SearchInput />}
+      <SearchInput />
       
       <button
         name='Theme button'

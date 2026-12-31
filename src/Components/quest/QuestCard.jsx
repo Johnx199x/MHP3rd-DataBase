@@ -6,6 +6,7 @@ import { useSearchContext } from "../../context/SearchContext";
 import { QuestStarSelection } from "./QuestStarSelection";
 import CustomLoader from "../ui/CustomLoader";
 import { formatMapName } from "../../utils/quests";
+import { useQuestTracker } from "../../context/QuestTrackerContext";
 
 const SORT_OPTIONS = [
   { value: "default", label: "Default order" },
@@ -15,16 +16,20 @@ const SORT_OPTIONS = [
 
 export const QuestCard = ({ questTypeB }) => {
   const { searchValue, setSearchValue } = useSearchContext();
+  const { completedCount, clearCompleted } = useQuestTracker();
   const [misionLevel, setMisionLevel] = useState("1★");
   const [mapFilter, setMapFilter] = useState("all");
   const [keyOnly, setKeyOnly] = useState(false);
   const [sort, setSort] = useState("default");
 
-  const { filteredQuests, maps, loading } = useFilteredQuests(searchValue, {
-    map: mapFilter,
-    keyOnly,
-    sort
-  });
+  const { filteredQuests, maps, totalQuests, loading } = useFilteredQuests(
+    searchValue,
+    {
+      map: mapFilter,
+      keyOnly,
+      sort
+    }
+  );
   const trimmedSearch = searchValue.trim();
   const isSearching = trimmedSearch !== "";
   const hasActiveFilters =
@@ -57,6 +62,51 @@ export const QuestCard = ({ questTypeB }) => {
           setQuestLevel={setMisionLevel}
         />
       </nav>
+
+      <div className="quest-tracker-summary">
+        <div className="quest-tracker-info">
+          <span className="quest-tracker-label">Quest log</span>
+          <span className="quest-tracker-count">
+            {completedCount} / {totalQuests} completed
+          </span>
+        </div>
+        <div
+          className="quest-tracker-bar"
+          role="progressbar"
+          aria-label="Quest completion progress"
+          aria-valuemin={0}
+          aria-valuemax={totalQuests}
+          aria-valuenow={Math.min(completedCount, totalQuests)}
+        >
+          <span
+            className="quest-tracker-fill"
+            style={{
+              width: `${
+                totalQuests
+                  ? Math.min(100, Math.round((completedCount / totalQuests) * 100))
+                  : 0
+              }%`
+            }}
+          />
+        </div>
+        {completedCount > 0 && (
+          <button
+            type="button"
+            className="filter-clear quest-tracker-reset"
+            onClick={() => {
+              if (
+                window.confirm(
+                  "Clear all completed quests from your quest log?"
+                )
+              ) {
+                clearCompleted();
+              }
+            }}
+          >
+            Reset
+          </button>
+        )}
+      </div>
 
       <div className="quest-filter-bar">
         <div className="filter-bar" role="group" aria-label="Quest filters">
@@ -134,6 +184,7 @@ export const QuestCard = ({ questTypeB }) => {
             {visibleQuests.map((ele) => (
               <QuestInfo
                 key={ele.id}
+                id={ele.id}
                 slug={ele.slug}
                 name={ele.name}
                 client={ele.client}

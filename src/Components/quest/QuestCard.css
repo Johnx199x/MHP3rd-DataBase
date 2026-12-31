@@ -6,6 +6,58 @@
  * en degradado; ahora el nombre va en el color del tema y la información
  * ("esta misión es obligatoria para avanzar") vive en el sello.
  */
+/* --- Registro de misiones completadas --- */
+.quest-tracker-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+}
+
+.quest-tracker-info {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.quest-tracker-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--main-text-color-dark);
+}
+
+.quest-tracker-count {
+  color: var(--second-text-color-dark);
+}
+
+.quest-tracker-bar {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quest-tracker-fill {
+  display: block;
+  height: 100%;
+  background: var(--main-interactive-color);
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+.quest-tracker-reset {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+}
+
 .quest-filter-bar {
   max-width: 900px;
   margin: 0 auto;
@@ -96,6 +148,16 @@
   transform: rotate(-5deg);
   vertical-align: middle;
   white-space: nowrap;
+}
+
+/* Marca de misión completada junto al nombre. */
+.quest-done-mark {
+  color: var(--main-interactive-color);
+  font-weight: 700;
+}
+
+.quest.quest-completed {
+  border-color: var(--main-interactive-color);
 }
 
 /* --- Detalle de la misión --- */
@@ -234,6 +296,57 @@ body.lightTheme .list-item:hover {
 
 body.lightTheme .item-tag {
   color: var(--second-text-color-light);
+}
+
+body.lightTheme .quest-tracker-label {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .quest-tracker-count {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .quest-tracker-bar {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+/* --- Botón de misión completada --- */
+.quest-tracker-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.quest-tracker-toggle {
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+  background: transparent;
+  border: 1px solid var(--main-interactive-color);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.quest-tracker-toggle:hover {
+  background: var(--hover-color-dark);
+}
+
+.quest-tracker-toggle.is-completed {
+  color: #12161e;
+  background: var(--main-interactive-color);
+  border-color: var(--main-interactive-color);
+}
+
+body.lightTheme .quest-tracker-toggle:hover {
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .quest-tracker-toggle.is-completed {
+  color: #ffffff;
 }
 
 body.lightTheme .list-item-monster-icon {

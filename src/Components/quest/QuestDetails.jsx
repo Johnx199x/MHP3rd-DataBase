@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { toSlug, normalizeMonsterName } from '../../utils/slug'
 import { formatMapName } from '../../utils/quests'
+import { useQuestTracker } from '../../context/QuestTrackerContext'
 
 /**
  * Cuerpo de una misión (cliente, descripción, recompensa, mapa, objetivo y
@@ -8,6 +9,7 @@ import { formatMapName } from '../../utils/quests'
  * individual `/quests/:slug`.
  */
 export const QuestDetails = ({
+  questId,
   client,
   description,
   reward,
@@ -16,6 +18,9 @@ export const QuestDetails = ({
   targets,
   images = []
 }) => {
+  const { isCompleted, toggleQuest } = useQuestTracker()
+  const completed = questId ? isCompleted(questId) : false
+
   return (
     <div className='quest-item-desc'>
       <ul className='quest-item-desc-list'>
@@ -72,6 +77,19 @@ export const QuestDetails = ({
           </li>
         )}
       </ul>
+
+      {questId && (
+        <div className='quest-tracker-actions'>
+          <button
+            type='button'
+            className={`quest-tracker-toggle${completed ? ' is-completed' : ''}`}
+            aria-pressed={completed}
+            onClick={() => toggleQuest(questId)}
+          >
+            {completed ? '✓ Completed — click to undo' : 'Mark as completed'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

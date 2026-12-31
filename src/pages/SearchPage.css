@@ -1,0 +1,184 @@
+/* Resultados de búsqueda global — índice del registro. */
+.search-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+.search-page-empty,
+.search-page-empty-message {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--second-text-color-dark);
+}
+
+.search-page-empty h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  color: var(--main-text-color-dark);
+}
+
+.search-page-empty p {
+  margin: 0 auto 1rem;
+  max-width: 42ch;
+}
+
+.search-page-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.search-page-shortcuts a {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--main-interactive-color);
+  border-radius: 8px;
+  color: var(--main-interactive-color);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.search-page-shortcuts a:hover {
+  background: var(--hover-color-dark);
+}
+
+.search-page-summary {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.search-result-section + .search-result-section {
+  margin-top: 1.25rem;
+}
+
+.search-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--glass-border-dark);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--main-text-color-dark);
+}
+
+.search-result-heading span {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+}
+
+.search-result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.search-result-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--glass-background-dark);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 10px;
+  color: var(--main-text-color-dark);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-result-link:hover,
+.search-result-link:focus-visible {
+  border-color: var(--main-interactive-color);
+  background: var(--main-background-color-dark-hover);
+}
+
+.search-result-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+}
+
+.search-result-key {
+  padding: 0.1em 0.45em;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--detail-color-dark);
+  background: rgba(226, 86, 74, 0.14);
+  border: 1.5px solid var(--detail-color-dark);
+  border-radius: 3px;
+  transform: rotate(-4deg);
+}
+
+.search-result-meta {
+  font-size: 0.82rem;
+  color: var(--second-text-color-dark);
+}
+
+/* --- Tema claro --- */
+body.lightTheme .search-page-empty,
+body.lightTheme .search-page-empty-message,
+body.lightTheme .search-page-summary,
+body.lightTheme .search-result-meta {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .search-page-empty h2,
+body.lightTheme .search-result-heading,
+body.lightTheme .search-result-link {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .search-page-shortcuts a:hover {
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .search-result-heading {
+  border-bottom-color: var(--glass-border-light);
+}
+
+body.lightTheme .search-result-link {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .search-result-link:hover,
+body.lightTheme .search-result-link:focus-visible {
+  background: var(--main-background-color-light-hover);
+}
+
+body.lightTheme .search-result-key {
+  color: var(--detail-color-light);
+  background: rgba(184, 56, 47, 0.1);
+  border-color: var(--detail-color-light);
+}
+
+@media (max-width: 768px) {
+  .search-page {
+    padding: 0.75rem 0.75rem 2rem;
+  }
+
+  .search-result-link {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
