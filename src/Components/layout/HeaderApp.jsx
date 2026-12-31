@@ -66,7 +66,9 @@ export const HeaderApp = () => {
       '/items': 'Items Database',
       '/locations': 'Locations Database',
       '/about': 'About Project',
-      '/search': 'Search Database'
+      '/search': 'Search Database',
+      '/compare': 'Compare Monsters',
+      '/favorites': 'Favorites'
     }
     if (titles[location.pathname]) return titles[location.pathname]
     if (location.pathname.startsWith('/monsters/')) return 'Monsters Database'
@@ -84,6 +86,7 @@ export const HeaderApp = () => {
         type='button'
         onClick={() => setShowSideMenu(!showSideMenu)}
         aria-label='Open nav menu'
+        aria-controls='side-menu'
         aria-expanded={showSideMenu}
       >
         <span className='hamburger-box'>

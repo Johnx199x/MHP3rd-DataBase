@@ -7,6 +7,8 @@
  * con lo que el buscador está viendo.
  */
 
+import { formatMapName } from './quests.js'
+
 const SITE_URL = 'https://mhp3rd-database.vercel.app'
 const SITE_NAME = 'MHP3rd Database'
 
@@ -61,6 +63,20 @@ export const PAGE_META = {
       'database.',
     path: '/search'
   },
+  '/compare': {
+    title: `Compare monsters — ${SITE_NAME}`,
+    description:
+      'Compare two monsters from Monster Hunter Portable 3rd side by side: ' +
+      'weaknesses, elements, ailments, danger and drop rates.',
+    path: '/compare'
+  },
+  '/favorites': {
+    title: `Favorites — ${SITE_NAME}`,
+    description:
+      'Your saved monsters and quests from Monster Hunter Portable 3rd, ' +
+      'stored locally in this browser.',
+    path: '/favorites'
+  },
   // Ruta desconocida -> home, para que el fallback no deje metadatos vacíos.
   '*': {
     title: `${SITE_NAME} — Monster Hunter Portable 3rd: Monsters, Quests & Loot`,
@@ -69,6 +85,124 @@ export const PAGE_META = {
       'elements, drop rates and hunt tips, plus all 129 Village and Guild quests.',
     path: '/'
   }
+}
+
+/**
+ * Construye un `BreadcrumbList` de schema.org para las migas de una ficha.
+ * `trail` es una lista de `{ name, path }` desde la raíz hasta la entidad.
+ */
+export function buildBreadcrumbJsonLd(trail, siteUrl = SITE_URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${siteUrl}${item.path}`
+    }))
+  }
+}
+
+function buildEntityMeta({
+  title,
+  description,
+  path,
+  breadcrumb,
+  entity,
+  siteUrl
+}) {
+  const url = `${siteUrl}${path}`
+  return {
+    title,
+    description,
+    path,
+    jsonLd: [
+      buildBreadcrumbJsonLd(
+        [
+          breadcrumb,
+          { name: entity.name, path }
+        ],
+        siteUrl
+      ),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: `${siteUrl}/`
+        },
+        mainEntity: {
+          '@type': 'Thing',
+          name: entity.name,
+          description: entity.description
+        }
+      }
+    ]
+  }
+}
+
+/** Metadatos + datos estructurados de la ficha de un monstruo. */
+export function buildMonsterMeta(monster, siteUrl = SITE_URL) {
+  const elementText = monster.element?.length
+    ? monster.element.join(', ').toLowerCase()
+    : 'no element'
+  const description =
+    `${monster.name} (${monster.type}) in Monster Hunter Portable 3rd: ` +
+    `danger rating, ${elementText}, weaknesses, ailments, breakable parts, ` +
+    `drop rates and hunt tips.`
+  return buildEntityMeta({
+    title: `${monster.name} — ${SITE_NAME}`,
+    description,
+    path: `/monsters/${monster.slug}`,
+    breadcrumb: { name: 'Monsters', path: '/monsters' },
+    entity: {
+      name: monster.name,
+      description: monster.info || description
+    },
+    siteUrl
+  })
+}
+
+/** Metadatos + datos estructurados de la ficha de una misión. */
+export function buildQuestMeta(quest, siteUrl = SITE_URL) {
+  const rewardText = quest.reward
+    ? `${quest.reward.toLocaleString()}z`
+    : 'No reward'
+  const description =
+    `${quest.name}: ${quest.questType} ${quest.difficulty}★ quest in Monster ` +
+    `Hunter Portable 3rd. Objective: ${quest.objective}. ` +
+    `Client: ${quest.client}. Reward: ${rewardText}. ` +
+    `Location: ${formatMapName(quest.map)}.`
+  return buildEntityMeta({
+    title: `${quest.name} (${quest.questType} ${quest.difficulty}★) — ${SITE_NAME}`,
+    description,
+    path: `/quests/${quest.slug}`,
+    breadcrumb: { name: 'Quests', path: '/quests' },
+    entity: {
+      name: quest.name,
+      description: quest.objective || description
+    },
+    siteUrl
+  })
+}
+
+function applyJsonLd(list) {
+  document.head
+    .querySelectorAll('script[data-route-jsonld]')
+    .forEach((el) => el.remove())
+  if (!Array.isArray(list) || list.length === 0) return
+  list.forEach((data) => {
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.setAttribute('data-route-jsonld', '')
+    script.textContent = JSON.stringify(data)
+    document.head.appendChild(script)
+  })
 }
 
 function upsertMeta(selector, create, apply) {
@@ -182,4 +316,6 @@ export function applyPageMeta(meta) {
     },
     el => el.setAttribute('content', meta.description)
   )
+
+  applyJsonLd(meta.jsonLd)
 }

@@ -4,12 +4,13 @@ import { useQuestData } from '../hooks/useQuestData'
 import useTargetImages from '../hooks/useTargetImages'
 import { QuestDetails } from '../Components/quest/QuestDetails'
 import { PageMeta } from '../Components/ui/PageMeta'
+import { buildQuestMeta } from '../utils/seo'
+import { useFavorites } from '../context/FavoritesContext'
+import { HeartIcon } from '../Assets/icons/svgIcons'
 import CustomLoader from '../Components/ui/CustomLoader'
 import { formatMapName } from '../utils/quests'
 import chest from '../Assets/icons/Others/Chest.webp'
 import './QuestDetailPage.css'
-
-const SITE_NAME = 'MHP3rd Database'
 
 /**
  * Ficha individual de una misión: `/quests/heavy-metal-guild-3`.
@@ -20,6 +21,7 @@ const SITE_NAME = 'MHP3rd Database'
 export default function QuestDetailPage() {
   const { slug } = useParams()
   const { quest, loading, error } = useQuestData()
+  const { isQuestFavorite, toggleQuest } = useFavorites()
   const [quests] = quest
 
   const current = useMemo(
@@ -29,24 +31,14 @@ export default function QuestDetailPage() {
 
   // Los hooks no pueden ir después de un return condicional.
   const targetImages = useTargetImages(current?.targets)
+  const meta = useMemo(
+    () => (current ? buildQuestMeta(current) : null),
+    [current]
+  )
 
   if (loading) return <CustomLoader />
   if (error) return <div>Error: {error}</div>
   if (!current) return <Navigate to='/quests' replace />
-
-  const rewardText = current.reward
-    ? `${current.reward.toLocaleString()}z`
-    : 'No reward'
-
-  const meta = {
-    title: `${current.name} (${current.questType} ${current.difficulty}★) — ${SITE_NAME}`,
-    description:
-      `${current.name}: ${current.questType} ${current.difficulty}★ quest in Monster ` +
-      `Hunter Portable 3rd. Objective: ${current.objective}. ` +
-      `Client: ${current.client}. Reward: ${rewardText}. ` +
-      `Location: ${formatMapName(current.map)}.`,
-    path: `/quests/${current.slug}`
-  }
 
   return (
     <div className='detail-page quest-detail'>
@@ -81,6 +73,21 @@ export default function QuestDetailPage() {
               </>
             )}
           </p>
+          <button
+            type='button'
+            className={`favorite-toggle${
+              isQuestFavorite(current.id) ? ' is-active' : ''
+            }`}
+            aria-pressed={isQuestFavorite(current.id)}
+            onClick={() => toggleQuest(current.id)}
+          >
+            {HeartIcon}
+            <span>
+              {isQuestFavorite(current.id)
+                ? 'Saved to favorites'
+                : 'Save favorite'}
+            </span>
+          </button>
         </div>
       </header>
 

@@ -24,6 +24,8 @@ const staticRoutes = [
   { path: '/quests', priority: '0.8', changefreq: 'weekly' },
   { path: '/items', priority: '0.4', changefreq: 'monthly' },
   { path: '/locations', priority: '0.4', changefreq: 'monthly' },
+  { path: '/compare', priority: '0.4', changefreq: 'monthly' },
+  { path: '/favorites', priority: '0.3', changefreq: 'monthly' },
   { path: '/about', priority: '0.5', changefreq: 'monthly' }
 ]
 

@@ -26,6 +26,16 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://mhp3rd-database.vercel.app/compare</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://mhp3rd-database.vercel.app/favorites</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://mhp3rd-database.vercel.app/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

@@ -1,8 +1,12 @@
-import { useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
 import './SideBar.css'
 
-import { HomeIcon } from '../../Assets/icons/svgIcons'
+import {
+  HomeIcon,
+  HeartIcon,
+  LightBulbIcon
+} from '../../Assets/icons/svgIcons'
 import MonsterIcon from '../../Assets/icons/Others/Book-White.webp'
 import QuestIcon from '../../Assets/icons/Others/Ticket-White.webp'
 import UbiIcon from '../../Assets/icons/Others/Map_Icon.png'
@@ -13,7 +17,7 @@ export const SideBar = () => {
   const $sideMenu = useRef(null)
   const $overlay = useRef(null)
 
-  const handleClick = () => {
+  const handleClick = useCallback(() => {
     if ($sideMenu.current?.classList.contains('show')) {
       $sideMenu.current.classList.remove('show')
     }
@@ -25,7 +29,15 @@ export const SideBar = () => {
     if (document.querySelector('.panel-btn')?.classList.contains('is-active')) {
       document.querySelector('.panel-btn').classList.remove('is-active')
     }
-  }
+  }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') handleClick()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [handleClick])
 
   const handleOverlayClick = () => {
     handleClick()
@@ -40,7 +52,12 @@ export const SideBar = () => {
         onClick={handleOverlayClick}
       />
       
-      <div className='side-menu' ref={$sideMenu}>
+      <nav
+        id='side-menu'
+        className='side-menu'
+        aria-label='Main navigation'
+        ref={$sideMenu}
+      >
         <ul className='side-list'>
           <li>
             <NavLink 
@@ -111,6 +128,32 @@ export const SideBar = () => {
           </li>
           
           <li>
+            <NavLink
+              to="/compare"
+              onClick={handleClick}
+              className={({isActive}) => `side-list-item ${isActive ? 'active' : ''}`}
+            >
+              <span className='side-svg-icon' aria-hidden='true'>
+                {LightBulbIcon}
+              </span>
+              Compare
+            </NavLink>
+          </li>
+
+          <li>
+            <NavLink
+              to="/favorites"
+              onClick={handleClick}
+              className={({isActive}) => `side-list-item ${isActive ? 'active' : ''}`}
+            >
+              <span className='side-svg-icon' aria-hidden='true'>
+                {HeartIcon}
+              </span>
+              Favorites
+            </NavLink>
+          </li>
+
+          <li>
             <NavLink 
               to="/about"
               onClick={handleClick}
@@ -124,7 +167,7 @@ export const SideBar = () => {
             </NavLink>
           </li>
         </ul>
-      </div>
+      </nav>
     </>
   )
 }

@@ -5,10 +5,11 @@ import { getMonsterImage } from '../utils/imageHelper'
 import { MonstersDescription } from '../Components/monster/MonsterDesc'
 import { DangerRating } from '../Components/monster/DangerRating'
 import { PageMeta } from '../Components/ui/PageMeta'
+import { buildMonsterMeta } from '../utils/seo'
+import { useFavorites } from '../context/FavoritesContext'
+import { HeartIcon } from '../Assets/icons/svgIcons'
 import CustomLoader from '../Components/ui/CustomLoader'
 import './MonsterDetailPage.css'
-
-const SITE_NAME = 'MHP3rd Database'
 
 /**
  * Ficha individual de un monstruo: `/monsters/agnaktor`.
@@ -20,10 +21,15 @@ const SITE_NAME = 'MHP3rd Database'
 export default function MonsterDetailPage () {
   const { slug } = useParams()
   const { allMonsters, loading, error } = useMonsterData()
+  const { isMonsterFavorite, toggleMonster } = useFavorites()
 
   const monster = useMemo(
     () => allMonsters.find((m) => m.slug === slug),
     [allMonsters, slug]
+  )
+  const meta = useMemo(
+    () => (monster ? buildMonsterMeta(monster) : null),
+    [monster]
   )
   const [iconSrc, setIconSrc] = useState(null)
 
@@ -41,19 +47,6 @@ export default function MonsterDetailPage () {
   if (loading) return <CustomLoader />
   if (error) return <div>Error: {error}</div>
   if (!monster) return <Navigate to='/monsters' replace />
-
-  const elementText = monster.element?.length
-    ? monster.element.join(', ').toLowerCase()
-    : 'no element'
-
-  const meta = {
-    title: `${monster.name} — ${SITE_NAME}`,
-    description:
-      `${monster.name} (${monster.type}) in Monster Hunter Portable 3rd: ` +
-      `danger rating, ${elementText}, weaknesses, ailments, breakable parts, ` +
-      `drop rates and hunt tips.`,
-    path: `/monsters/${monster.slug}`
-  }
 
   return (
     <div className='detail-page'>
@@ -85,6 +78,21 @@ export default function MonsterDetailPage () {
             <span className='detail-sep' aria-hidden='true'>·</span>
             <DangerRating danger={monster.danger} />
           </p>
+          <button
+            type='button'
+            className={`favorite-toggle${
+              isMonsterFavorite(monster.slug) ? ' is-active' : ''
+            }`}
+            aria-pressed={isMonsterFavorite(monster.slug)}
+            onClick={() => toggleMonster(monster.slug)}
+          >
+            {HeartIcon}
+            <span>
+              {isMonsterFavorite(monster.slug)
+                ? 'Saved to favorites'
+                : 'Save favorite'}
+            </span>
+          </button>
         </div>
       </header>
 

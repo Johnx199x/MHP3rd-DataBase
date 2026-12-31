@@ -1,0 +1,130 @@
+.compare-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+.compare-intro {
+  margin: 0 auto 1.25rem;
+  max-width: 60ch;
+  text-align: center;
+  color: var(--second-text-color-dark);
+  font-size: 0.95rem;
+}
+
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.compare-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--second-text-color-dark);
+  min-width: min(260px, 100%);
+}
+
+.compare-select select {
+  min-height: 42px;
+  padding: 0.4rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--main-text-color-dark);
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 8px;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 12px;
+  background: var(--second-background-color);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.compare-caption {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid var(--glass-border-dark);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  color: var(--second-text-color-dark);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compare-table thead a {
+  color: var(--main-interactive-color);
+  text-decoration: none;
+}
+
+.compare-table thead a:hover {
+  text-decoration: underline;
+}
+
+.compare-table tbody th {
+  width: 22%;
+  color: var(--second-text-color-dark);
+  font-weight: 600;
+}
+
+.compare-empty {
+  text-align: center;
+  color: var(--second-text-color-dark);
+}
+
+body.lightTheme .compare-intro,
+body.lightTheme .compare-select,
+body.lightTheme .compare-empty,
+body.lightTheme .compare-table thead th,
+body.lightTheme .compare-table tbody th {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .compare-select select {
+  color: var(--main-text-color-light);
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .compare-table-wrap {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .compare-table th,
+body.lightTheme .compare-table td {
+  border-top-color: var(--glass-border-light);
+}
+
+@media (max-width: 768px) {
+  .compare-page {
+    padding: 0.75rem 0.75rem 2rem;
+  }
+}

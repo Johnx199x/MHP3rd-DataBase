@@ -75,6 +75,53 @@
   opacity: 0.5;
 }
 
+.favorite-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding: 0.4rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 999px;
+  color: var(--second-text-color-dark);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.favorite-toggle:hover,
+.favorite-toggle:focus-visible {
+  border-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+  background: var(--hover-color-dark);
+}
+
+.favorite-toggle.is-active {
+  border-color: var(--detail-color-dark);
+  color: var(--detail-color-dark);
+}
+
+body.lightTheme .favorite-toggle {
+  border-color: var(--glass-border-light);
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .favorite-toggle:hover,
+body.lightTheme .favorite-toggle:focus-visible {
+  border-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .favorite-toggle.is-active {
+  border-color: var(--detail-color-light);
+  color: var(--detail-color-light);
+}
+
 /* --- Tema claro --- */
 body.lightTheme .detail-plate {
   background: var(--main-background-header-color);

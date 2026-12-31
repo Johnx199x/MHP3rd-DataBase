@@ -49,6 +49,16 @@
   font-weight: 600;
 }
 
+.side-svg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--main-interactive-color);
+}
+
 .side-list img {
   width: 20px;
   height: 20px;
@@ -82,7 +92,17 @@ body.lightTheme .side-list-item.active {
   color: var(--main-interactive-color);
 }
 
-body.lightTheme .side-list img {
+body.lightTheme .side-svg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--main-interactive-color);
+}
+
+.side-list img {
   background: #1a1d22;
   border-radius: 5px;
   padding: 2px;

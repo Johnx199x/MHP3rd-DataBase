@@ -6,6 +6,7 @@ import { FooterApp } from "./Components/layout/FooterApp"
 import { SideBar } from "./Components/layout/SideBar"
 import { SearchProvider } from "./context/SearchContext"
 import { QuestTrackerProvider } from "./context/QuestTrackerContext"
+import { FavoritesProvider } from "./context/FavoritesContext"
 import CustomLoader from "./Components/ui/CustomLoader"
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { Analytics } from "@vercel/analytics/react"
@@ -20,6 +21,8 @@ const ItemsPage = lazy(() => import("./pages/ItemsPage"))
 const LocationsPage = lazy(() => import("./pages/LocationsPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
 const SearchPage = lazy(() => import("./pages/SearchPage"))
+const ComparePage = lazy(() => import("./pages/ComparePage"))
+const FavoritesPage = lazy(() => import("./pages/FavoritesPage"))
 
 /**
  * Mantiene <title>, la meta description y el canonical sincronizados con la
@@ -46,12 +49,16 @@ function App() {
 
   return (
    <BrowserRouter>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <div className="app-container">
         <SearchProvider>
           <QuestTrackerProvider>
+            <FavoritesProvider>
             <HeaderApp />
             <SideBar />
-             <div className='main-container'>
+             <main id='main-content' className='main-container' tabIndex={-1}>
               <Suspense fallback={<CustomLoader />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
@@ -63,12 +70,15 @@ function App() {
                   <Route path="/locations" element={<LocationsPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/search" element={<SearchPage />} />
+                  <Route path="/compare" element={<ComparePage />} />
+                  <Route path="/favorites" element={<FavoritesPage />} />
                   <Route path="*" element={<HomePage />} />
                 </Routes>
               </Suspense>
-            </div>
+            </main>
             
             <FooterApp />
+            </FavoritesProvider>
           </QuestTrackerProvider>
         </SearchProvider>
 
