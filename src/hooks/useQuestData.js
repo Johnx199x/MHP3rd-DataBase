@@ -17,7 +17,7 @@ export const useQuestData = () => {
 
         data.quests.forEach((ele) => {
           let quest = {
-            id: ele._id.$oid,
+            id: ele.id,
             slug: toQuestSlug(ele),
             client: ele.client,
             name: ele.name,
@@ -26,7 +26,6 @@ export const useQuestData = () => {
             map: ele.map,
             isKey: ele.isKey,
             questType: ele.questType,
-            game: ele.game,
             difficulty: ele.difficulty,
             objective: ele.objective,
             targets: ele.targets || []

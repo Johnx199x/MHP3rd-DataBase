@@ -2,17 +2,14 @@ import { useState, useEffect } from 'react'
 import data from '../Assets/data.json'
 import { toSlug } from '../utils/slug'
 
-const MHP3RD = 'Monster Hunter Portable 3rd'
 const FALLBACK_ICON = 'MH3U-Question_Mark_Icon.png'
 
 /**
- * Prefiere la entrada de MHP3rd dentro de `games` (es la base de datos de la
- * que habla la app). Antes se leía `games[0]` a ciegas, así que Akantor,
- * Amatsu, Bulldrome, Brute Tigrex, Tigrex y Ukanlos —que solo traen datos de
- * otros juegos— mostraban la ficha equivocada.
+ * `data.json` guarda solo la entrada de MHP3rd por monstruo en `game`
+ * (image, info, danger). El campo se normaliza en el hook para no exponer la
+ * estructura cruda del JSON a los componentes.
  */
-const pickGame = (games = []) =>
-  games.find((g) => g.game === MHP3RD) || games[0] || {}
+const pickGame = (game = {}) => game || {}
 
 export const useMonsterData = () => {
   const [loading, setLoading] = useState(true)
@@ -26,10 +23,10 @@ export const useMonsterData = () => {
         setError(null)
 
         const allMonster = data.monsters.map((ele) => {
-          const game = pickGame(ele.games)
+          const game = pickGame(ele.game)
 
           return {
-            id: ele._id.$oid,
+            id: ele.id,
             name: ele.name,
             slug: toSlug(ele.name),
             type: ele.type,

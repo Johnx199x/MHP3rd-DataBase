@@ -5,23 +5,20 @@ import { useSearchContext } from '../context/SearchContext'
 export default function QuestPage () {
   /*{
 
-            "_id": {
-                "$oid": "" 
-            },
+            "id": "",
             "name": "",
-            "client": "", 
-            "description": "", 
+            "client": "",
+            "description": "",
             "reward":  ,
-            "map": "", 
-            "isKey": true, 
-            "questType": "Village", 
-            "game": "Monster Hunter Portable 3rd", 
-            "difficulty": "", 
-            "objective": "", 
+            "map": "",
+            "isKey": true,
+            "questType": "Village",
+            "difficulty": "",
+            "objective": "",
             "targets": [
                 ""
             ]
-        }, 
+        },
         */
   const [selectedType, setSelectedType] = useState('Village')
 

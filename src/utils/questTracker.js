@@ -1,8 +1,8 @@
 /**
  * Persistencia del registro de misiones completadas.
  *
- * Los ids son los `_id.$oid` de `data.json` (cadenas numéricas). Se guardan en
- * localStorage; cualquier valor corrupto se trata como registro vacío.
+ * Los ids son los `id` de `data.json` (cadenas). Se guardan en localStorage;
+ * cualquier valor corrupto se trata como registro vacío.
  */
 export const QUEST_TRACKER_STORAGE_KEY = 'mhp3rd:completed-quests'
 
