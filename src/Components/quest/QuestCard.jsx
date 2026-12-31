@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./QuestCard.css";
 import useFilteredQuests from "../../hooks/useFilteredQuests";
 import { QuestInfo } from "./QuestInfo";
@@ -16,22 +17,38 @@ const SORT_OPTIONS = [
 
 export const QuestCard = ({ questTypeB }) => {
   const { searchValue, setSearchValue } = useSearchContext();
-  const { completedCount, clearCompleted } = useQuestTracker();
+  const { completedCount, isCompleted, clearCompleted } = useQuestTracker();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const mapFilter = searchParams.get("map") || "all";
   const [misionLevel, setMisionLevel] = useState("1★");
-  const [mapFilter, setMapFilter] = useState("all");
+  const [targetFilter, setTargetFilter] = useState("all");
   const [keyOnly, setKeyOnly] = useState(false);
+  const [hideCompleted, setHideCompleted] = useState(false);
   const [sort, setSort] = useState("default");
 
-  const { filteredQuests, maps, levelsByType, totalQuests, loading } =
+  const updateMapFilter = (value) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === "all") next.delete("map");
+    else next.set("map", value);
+    setSearchParams(next, { replace: true });
+  };
+
+  const { filteredQuests, maps, targets, levelsByType, totalQuests, loading } =
     useFilteredQuests(searchValue, {
       map: mapFilter,
+      target: targetFilter,
       keyOnly,
       sort
     });
   const trimmedSearch = searchValue.trim();
   const isSearching = trimmedSearch !== "";
   const hasActiveFilters =
-    isSearching || mapFilter !== "all" || keyOnly || sort !== "default";
+    isSearching ||
+    mapFilter !== "all" ||
+    targetFilter !== "all" ||
+    keyOnly ||
+    hideCompleted ||
+    sort !== "default";
 
   if (loading) return <CustomLoader />;
 
@@ -41,18 +58,23 @@ export const QuestCard = ({ questTypeB }) => {
     : starLevels[0] || misionLevel;
 
   // Sin búsqueda: solo las misiones de la pestaña y estrella seleccionadas.
-  const visibleQuests = isSearching
+  const matchingQuests = isSearching
     ? filteredQuests
     : filteredQuests.filter(
         (ele) =>
           ele.difficulty + "★" === activeLevel &&
           ele.questType === questTypeB
       );
+  const visibleQuests = hideCompleted
+    ? matchingQuests.filter((ele) => !isCompleted(ele.id))
+    : matchingQuests;
 
   const clearFilters = () => {
     setSearchValue("");
-    setMapFilter("all");
+    updateMapFilter("all");
+    setTargetFilter("all");
     setKeyOnly(false);
+    setHideCompleted(false);
     setSort("default");
   };
 
@@ -118,12 +140,27 @@ export const QuestCard = ({ questTypeB }) => {
             <span>Location</span>
             <select
               value={mapFilter}
-              onChange={(event) => setMapFilter(event.target.value)}
+              onChange={(event) => updateMapFilter(event.target.value)}
             >
               <option value="all">All locations</option>
               {maps.map((mapValue) => (
                 <option key={mapValue} value={mapValue}>
                   {formatMapName(mapValue)}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="filter-field">
+            <span>Target</span>
+            <select
+              value={targetFilter}
+              onChange={(event) => setTargetFilter(event.target.value)}
+            >
+              <option value="all">Any monster</option>
+              {targets.map((targetValue) => (
+                <option key={targetValue} value={targetValue}>
+                  {targetValue}
                 </option>
               ))}
             </select>
@@ -150,6 +187,15 @@ export const QuestCard = ({ questTypeB }) => {
             onClick={() => setKeyOnly(!keyOnly)}
           >
             Key quests only
+          </button>
+
+          <button
+            type="button"
+            className={`item-type filter-toggle${hideCompleted ? " item-type-selected" : ""}`}
+            aria-pressed={hideCompleted}
+            onClick={() => setHideCompleted(!hideCompleted)}
+          >
+            Hide completed
           </button>
 
           {hasActiveFilters && (

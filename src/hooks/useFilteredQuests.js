@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useQuestData } from './useQuestData'
 import { formatMapName } from '../utils/quests'
+import { normalizeMonsterName } from '../utils/slug'
 
 /**
  * Filtra y ordena las misiones por el texto del buscador y por los filtros
@@ -16,6 +17,7 @@ import { formatMapName } from '../utils/quests'
 export default function useFilteredQuests(searchValue, options = {}) {
   const {
     map = 'all',
+    target = 'all',
     keyOnly = false,
     sort = 'default'
   } = options
@@ -25,6 +27,21 @@ export default function useFilteredQuests(searchValue, options = {}) {
   const maps = useMemo(() => {
     const values = new Set(quests.map((item) => item.map || 'unknown'))
     return [...values].sort((a, b) => formatMapName(a).localeCompare(formatMapName(b)))
+  }, [quests])
+
+  // Monstruos objetivo disponibles, normalizados para que "Great_Jaggi" y
+  // "Great Jaggi" sean la misma opción.
+  const targets = useMemo(() => {
+    const values = new Map()
+    quests.forEach((item) => {
+      ;(item.targets || []).forEach((target) => {
+        const name = normalizeMonsterName(target)
+        if (!name) return
+        const key = name.toLowerCase()
+        if (!values.has(key)) values.set(key, name)
+      })
+    })
+    return [...values.values()].sort((a, b) => a.localeCompare(b))
   }, [quests])
 
   // Niveles de dificultad que existen de verdad en data.json para cada tipo
@@ -62,6 +79,13 @@ export default function useFilteredQuests(searchValue, options = {}) {
 
       if (keyOnly && !item.isKey) return false
 
+      if (target !== 'all') {
+        const matchesTarget = (item.targets || []).some(
+          (value) => normalizeMonsterName(value).toLowerCase() === target.toLowerCase()
+        )
+        if (!matchesTarget) return false
+      }
+
       if (tokens.length === 0) return true
 
       const haystack = [
@@ -89,11 +113,12 @@ export default function useFilteredQuests(searchValue, options = {}) {
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name))
     }
     return filtered
-  }, [quests, searchValue, map, keyOnly, sort, loading, error])
+  }, [quests, searchValue, map, target, keyOnly, sort, loading, error])
 
   return {
     filteredQuests,
     maps,
+    targets,
     levelsByType,
     totalQuests: quests.length,
     loading,
