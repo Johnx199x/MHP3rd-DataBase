@@ -48,31 +48,38 @@ export default function HomePage () {
       </NavLink>
       
       <NavLink to="/items" className={'nav-link-custom'}>
-        <FeatureCard title={'Items Section(In development)'} icon={'Chest.webp'}>
-          <span className='home-tags'>Item List:</span> Complete catalog of items
-          and their uses.
+        <FeatureCard title={'Items Section'} icon={'Chest.webp'}>
+          <span className='home-tags'>Item List:</span> Every material carved or
+          rewarded by monsters.
+          <br />
+          <span className='home-tags'>Sources:</span> Which monster drops it, in
+          which rank and at what rate.
+          <br />
+          <span className='home-tags'>Filters:</span> Search by name, rank or
+          source monster.
         </FeatureCard>
       </NavLink>
 
       <NavLink to="/quests" className={'nav-link-custom'}>
-        <FeatureCard
-          title={'Quests Section(In development)'}
-          icon={'Ticket-White.webp'}
-        >
-          <span className='home-tags'>Quest List:</span> All available quests with
-          objectives. <br />
+        <FeatureCard title={'Quests Section'} icon={'Ticket-White.webp'}>
+          <span className='home-tags'>Quest List:</span> All 129 Village and
+          Guild quests with objectives.
+          <br />
           <span className='home-tags'>Rewards:</span> What you can earn from each
           quest.
           <br />
-          <span className='home-tags'>Difficulty Levels:</span> From beginner to
-          advanced challenges.
+          <span className='home-tags'>Filters:</span> Location, key quests and
+          sorting by reward or name.
+          <br />
+          <span className='home-tags'>Quest Log:</span> Mark quests completed
+          and track your progress.
           <br />
         </FeatureCard>
       </NavLink>
 
       <NavLink to="/locations" className={'nav-link-custom'}>
         <FeatureCard
-          title={' Location Section(In development)'}
+          title={'Location Section (In development)'}
           icon={'Map_Icon.png'}
         >
           <span className='home-tags'>Maps:</span> Detailed maps of all areas.

@@ -18,8 +18,8 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#1a1a2e",
-  "background_color": "#e2e8f0",
+  "theme_color": "#12161e",
+  "background_color": "#eceae3",
   "display": "standalone",
   "lang": "en"
 }

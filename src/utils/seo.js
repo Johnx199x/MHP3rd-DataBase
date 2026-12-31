@@ -15,8 +15,8 @@ export const PAGE_META = {
     title: `${SITE_NAME} — Monster Hunter Portable 3rd: Monsters, Quests & Loot`,
     description:
       'Fan database for Monster Hunter Portable 3rd: 60 monsters with weaknesses, ' +
-      'elements, drop rates and hunt tips, plus all 129 village quests with rewards ' +
-      'and key quest markers.',
+      'elements, drop rates and hunt tips, plus all 129 Village and Guild quests ' +
+      'with rewards and key quest markers.',
     path: '/'
   },
   '/monsters': {
@@ -29,15 +29,15 @@ export const PAGE_META = {
   '/quests': {
     title: `Quests — ${SITE_NAME}`,
     description:
-      'All 129 village quests in Monster Hunter Portable 3rd, with objectives, rewards, ' +
-      'difficulty and key quest identification.',
+      'All 129 Village and Guild quests in Monster Hunter Portable 3rd, with objectives, ' +
+      'rewards, locations, difficulty and key quest identification.',
     path: '/quests'
   },
   '/items': {
     title: `Items — ${SITE_NAME}`,
     description:
-      'Item catalog for Monster Hunter Portable 3rd. In development — check back for ' +
-      'materials, crafting recipes and uses.',
+      'Material catalog for Monster Hunter Portable 3rd: every monster drop and carve, ' +
+      'grouped by source monster, rank and drop rate.',
     path: '/items'
   },
   '/locations': {
@@ -66,7 +66,7 @@ export const PAGE_META = {
     title: `${SITE_NAME} — Monster Hunter Portable 3rd: Monsters, Quests & Loot`,
     description:
       'Fan database for Monster Hunter Portable 3rd: 60 monsters with weaknesses, ' +
-      'elements, drop rates and hunt tips, plus all 129 village quests.',
+      'elements, drop rates and hunt tips, plus all 129 Village and Guild quests.',
     path: '/'
   }
 }
