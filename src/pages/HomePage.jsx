@@ -78,17 +78,15 @@ export default function HomePage () {
       </NavLink>
 
       <NavLink to="/locations" className={'nav-link-custom'}>
-        <FeatureCard
-          title={'Location Section (In development)'}
-          icon={'Map_Icon.png'}
-        >
-          <span className='home-tags'>Maps:</span> Detailed maps of all areas.
+        <FeatureCard title={'Location Section'} icon={'Map_Icon.png'}>
+          <span className='home-tags'>Hunting Grounds:</span> Every map derived
+          from the quest database.
           <br />
-          <span className='home-tags'>Gathering Spots:</span> Key locations for
-          resources.
+          <span className='home-tags'>Quests:</span> Which quests take place in
+          each location.
           <br />
-          <span className='home-tags'>Monster Habitats:</span> Where to find each
-          monster.
+          <span className='home-tags'>Target Monsters:</span> Which monsters you
+          hunt in every area.
           <br />
         </FeatureCard>
       </NavLink>

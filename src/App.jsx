@@ -17,7 +17,7 @@ const MonsterDetailPage = lazy(() => import("./pages/MonsterDetailPage"))
 const QuestPage = lazy(() => import("./pages/QuestPage"))
 const QuestDetailPage = lazy(() => import("./pages/QuestDetailPage"))
 const ItemsPage = lazy(() => import("./pages/ItemsPage"))
-const UbicationsPage = lazy(() => import("./pages/UbicationsPage"))
+const LocationsPage = lazy(() => import("./pages/LocationsPage"))
 const AboutPage = lazy(() => import("./pages/AboutPage"))
 const SearchPage = lazy(() => import("./pages/SearchPage"))
 
@@ -60,7 +60,7 @@ function App() {
                   <Route path="/quests" element={<QuestPage />} />
                   <Route path="/quests/:slug" element={<QuestDetailPage />} />
                   <Route path="/items" element={<ItemsPage />} />
-                  <Route path="/locations" element={<UbicationsPage />} />
+                  <Route path="/locations" element={<LocationsPage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/search" element={<SearchPage />} />
                   <Route path="*" element={<HomePage />} />

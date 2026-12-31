@@ -43,8 +43,8 @@ export const PAGE_META = {
   '/locations': {
     title: `Locations — ${SITE_NAME}`,
     description:
-      'Maps, gathering spots and monster habitats in Monster Hunter Portable 3rd. ' +
-      'In development.',
+      'Hunting grounds in Monster Hunter Portable 3rd derived from quest data: ' +
+      'every location with its quests and target monsters.',
     path: '/locations'
   },
   '/about': {

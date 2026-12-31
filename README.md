@@ -11,6 +11,8 @@ materials and hunting data in a fast, static React app.
   location, difficulty, key quest markers and target monsters.
 - **Items**: material catalog built from monster drop tables, with sources grouped
   by monster, rank and drop rate.
+- **Locations**: hunting grounds derived from quest data, grouped by map with the
+  quests and target monsters found in each area.
 - **Search**: global header search across monsters, quests and items, with grouped
   suggestions and a full `/search` results page.
 - **Filters and sorting**: filter monsters by type/weakness and sort by name,
@@ -37,7 +39,7 @@ materials and hunting data in a fast, static React app.
 
 ## Planned Features
 
-- Locations and area maps
+- Detailed area maps and gathering spots
 - Equipment and weapon trees
 - Crafting recipes
 

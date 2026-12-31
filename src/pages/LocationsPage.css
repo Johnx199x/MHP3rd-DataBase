@@ -1,0 +1,312 @@
+/* Ubicaciones derivadas de las misiones — índice de mapas del registro. */
+.locations-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+.locations-intro {
+  margin: 0 auto 1.5rem;
+  max-width: 62ch;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--second-text-color-dark);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.location-card {
+  position: relative;
+  padding: 1.1rem 1.15rem;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.location-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 14px 0 0 14px;
+  background: var(--main-interactive-color);
+  opacity: 0.75;
+}
+
+.location-card:hover,
+.location-card:focus-within {
+  border-color: var(--main-interactive-color);
+}
+
+.location-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--glass-border-dark);
+}
+
+.location-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.location-index {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--main-interactive-color);
+}
+
+.location-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--main-text-color-dark);
+}
+
+.location-count {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--second-text-color-dark);
+  white-space: nowrap;
+}
+
+.location-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--second-text-color-dark);
+}
+
+.location-monsters {
+  margin-bottom: 0.9rem;
+}
+
+.location-monster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.location-monster-link {
+  display: inline-block;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--main-text-color-dark);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.location-monster-link:hover,
+.location-monster-link:focus-visible {
+  border-color: var(--main-interactive-color);
+  color: var(--main-interactive-color);
+  background: var(--hover-color-dark);
+}
+
+/* --- Lista de misiones plegable --- */
+.location-quests {
+  border-top: 1px solid var(--glass-border-dark);
+  padding-top: 0.65rem;
+}
+
+.location-quests-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  min-height: 32px;
+}
+
+.location-quests-summary::-webkit-details-marker {
+  display: none;
+}
+
+.location-quests-summary .location-label {
+  margin: 0;
+}
+
+.location-quests-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--main-background-color-dark-hover);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--main-interactive-color);
+}
+
+.location-quests-chevron {
+  margin-left: auto;
+  color: var(--second-text-color-dark);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.location-quests[open] .location-quests-chevron {
+  transform: rotate(180deg);
+  color: var(--main-interactive-color);
+}
+
+.location-quests-summary:hover .location-label,
+.location-quests-summary:focus-visible .location-label {
+  color: var(--main-interactive-color);
+}
+
+.location-quests-summary:focus-visible {
+  outline: 2px solid var(--main-interactive-color);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.location-quest-list {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.location-quest-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  color: var(--main-text-color-dark);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: background-color 0.2s ease;
+}
+
+.location-quest-link:hover,
+.location-quest-link:focus-visible {
+  background: var(--hover-color-dark);
+}
+
+.location-quest-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.location-quest-key {
+  padding: 0.08em 0.4em;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--detail-color-dark);
+  border: 1.5px solid var(--detail-color-dark);
+  border-radius: 3px;
+}
+
+.location-quest-meta {
+  font-size: 0.74rem;
+  color: var(--second-text-color-dark);
+  white-space: nowrap;
+}
+
+/* --- Tema claro --- */
+body.lightTheme .locations-intro,
+body.lightTheme .location-label,
+body.lightTheme .location-count,
+body.lightTheme .location-quest-meta,
+body.lightTheme .location-quests-chevron {
+  color: var(--second-text-color-light);
+}
+
+body.lightTheme .location-card {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .location-card:hover,
+body.lightTheme .location-card:focus-within {
+  border-color: var(--main-interactive-color);
+}
+
+body.lightTheme .location-card-head,
+body.lightTheme .location-quests {
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .location-name,
+body.lightTheme .location-quest-link {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .location-count,
+body.lightTheme .location-monster-link {
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .location-monster-link {
+  color: var(--main-text-color-light);
+}
+
+body.lightTheme .location-monster-link:hover,
+body.lightTheme .location-monster-link:focus-visible {
+  color: var(--main-interactive-color);
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .location-quests-count {
+  background: var(--main-background-color-light-hover);
+}
+
+body.lightTheme .location-quest-link:hover,
+body.lightTheme .location-quest-link:focus-visible {
+  background: var(--hover-color-light);
+}
+
+body.lightTheme .location-quest-key {
+  color: var(--detail-color-light);
+  border-color: var(--detail-color-light);
+}
+
+@media (max-width: 768px) {
+  .locations-page {
+    padding: 0.75rem 0.75rem 2rem;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+}
