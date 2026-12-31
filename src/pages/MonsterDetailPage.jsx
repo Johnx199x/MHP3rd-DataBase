@@ -1,6 +1,7 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { useMonsterData } from '../hooks/useMonsterData'
+import { getMonsterImage } from '../utils/imageHelper'
 import { MonstersDescription } from '../Components/monster/MonsterDesc'
 import { DangerRating } from '../Components/monster/DangerRating'
 import { PageMeta } from '../Components/ui/PageMeta'
@@ -24,6 +25,18 @@ export default function MonsterDetailPage () {
     () => allMonsters.find((m) => m.slug === slug),
     [allMonsters, slug]
   )
+  const [iconSrc, setIconSrc] = useState(null)
+
+  useEffect(() => {
+    if (!monster?.image) return
+    let active = true
+    getMonsterImage(monster.image).then((src) => {
+      if (active) setIconSrc(src)
+    })
+    return () => {
+      active = false
+    }
+  }, [monster?.image])
 
   if (loading) return <CustomLoader />
   if (error) return <div>Error: {error}</div>
@@ -53,12 +66,15 @@ export default function MonsterDetailPage () {
       </nav>
 
       <header className='detail-plate'>
-        <img
-          className='monster-detail-icon'
-          src={monster.image}
-          alt={`${monster.name} icon`}
-          loading='lazy'
-        />
+        {iconSrc && (
+          <img
+            className='monster-detail-icon'
+            src={iconSrc}
+            alt={`${monster.name} icon`}
+            width='96'
+            height='96'
+          />
+        )}
         <div className='detail-head'>
           {/* `h1` vive en el header global: aquí es `h2` (jerarquía). */}
           <h2 className='detail-name'>{monster.name}</h2>
