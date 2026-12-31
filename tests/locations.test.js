@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildLocationGroups } from '../src/utils/locations.js'
+import {
+  buildLocationGroups,
+  filterLocationGroups
+} from '../src/utils/locations.js'
 
 const monsters = [
   { name: 'Great Jaggi', slug: 'great-jaggi' },
@@ -69,4 +72,27 @@ test('buildLocationGroups deja el mapa desconocido al final', () => {
 test('buildLocationGroups tolera listas vacías', () => {
   assert.deepEqual(buildLocationGroups(), [])
   assert.deepEqual(buildLocationGroups([], monsters), [])
+})
+
+test('filterLocationGroups filtra por mapa, monstruo y misión', () => {
+  const groups = buildLocationGroups(quests, monsters)
+
+  assert.deepEqual(
+    filterLocationGroups(groups, 'sandy').map((group) => group.key),
+    ['Plains']
+  )
+
+  const byMonster = filterLocationGroups(groups, 'arzuros')
+  assert.equal(byMonster.length, 1)
+  assert.deepEqual(
+    byMonster[0].monsters.map((monster) => monster.slug),
+    ['arzuros']
+  )
+  assert.deepEqual(
+    byMonster[0].quests.map((quest) => quest.slug),
+    ['arzuros-rush']
+  )
+
+  assert.deepEqual(filterLocationGroups(groups, 'nargacuga'), [])
+  assert.equal(filterLocationGroups(groups, '   '), groups)
 })

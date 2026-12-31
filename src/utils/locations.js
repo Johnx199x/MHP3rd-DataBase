@@ -61,3 +61,47 @@ export function buildLocationGroups(quests = [], monsters = []) {
     return a.name.localeCompare(b.name)
   })
 }
+
+/**
+ * Filtra los grupos de `/locations` por texto (mapa, monstruo o misión).
+ *
+ * Varios términos separados por espacios deben coincidir todos (AND). Si el
+ * texto coincide con el nombre del mapa, se conserva el grupo completo; si
+ * no, se recortan las misiones y monstruos que coinciden.
+ */
+export function filterLocationGroups(groups = [], query = '') {
+  const tokens = (query || '').trim().toLowerCase().split(/\s+/).filter(Boolean)
+  if (tokens.length === 0) return groups
+
+  const matchesAll = (text) => {
+    const haystack = (text || '').toLowerCase()
+    return tokens.every((token) => haystack.includes(token))
+  }
+
+  return groups
+    .map((group) => {
+      const groupMatches = matchesAll(`${group.name} ${group.key}`)
+      if (groupMatches) return group
+
+      const quests = group.quests.filter((quest) =>
+        matchesAll(
+          [
+            quest.name,
+            quest.client,
+            quest.objective,
+            quest.description,
+            ...(quest.targets || [])
+          ]
+            .filter(Boolean)
+            .join(' ')
+        )
+      )
+      const monsters = group.monsters.filter((monster) =>
+        matchesAll(monster.name)
+      )
+
+      if (quests.length === 0 && monsters.length === 0) return null
+      return { ...group, quests, monsters }
+    })
+    .filter(Boolean)
+}

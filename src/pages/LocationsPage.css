@@ -263,7 +263,8 @@ body.lightTheme .location-card:focus-within {
 }
 
 body.lightTheme .location-card-head,
-body.lightTheme .location-quests {
+body.lightTheme .location-quests,
+body.lightTheme .location-browse-link {
   border-color: var(--glass-border-light);
 }
 
@@ -309,4 +310,103 @@ body.lightTheme .location-quest-key {
   .location-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* --- Buscador de ubicaciones --- */
+.locations-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.locations-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0.85rem;
+  background: var(--second-background-color);
+  border: 1px solid var(--glass-border-dark);
+  border-radius: 10px;
+  transition: border-color 0.2s ease;
+}
+
+.locations-search-wrap:focus-within {
+  border-color: var(--main-interactive-color);
+}
+
+.locations-search-icon {
+  display: flex;
+  align-items: center;
+  color: var(--main-interactive-color);
+  flex-shrink: 0;
+}
+
+.locations-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.locations-search-input::placeholder {
+  color: var(--second-text-color-dark);
+  opacity: 0.85;
+}
+
+.locations-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.locations-results-indicator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--second-text-color-dark);
+}
+
+.locations-empty {
+  margin: 2rem auto;
+  max-width: 46ch;
+  text-align: center;
+  color: var(--second-text-color-dark);
+}
+
+.location-browse-link {
+  display: block;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--glass-border-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--main-interactive-color);
+  text-decoration: none;
+}
+
+.location-browse-link:hover,
+.location-browse-link:focus-visible {
+  text-decoration: underline;
+}
+
+body.lightTheme .locations-search-wrap {
+  background: var(--second-background-color-light);
+  border-color: var(--glass-border-light);
+}
+
+body.lightTheme .locations-search-input::placeholder,
+body.lightTheme .locations-results-indicator,
+body.lightTheme .locations-empty {
+  color: var(--second-text-color-light);
 }
