@@ -3,6 +3,11 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { useSearchContext } from '../../context/SearchContext'
 import { useSearchIndex } from '../../hooks/useSearchIndex'
 import { formatMapName } from '../../utils/quests'
+import {
+  clearRecentSearches,
+  loadRecentSearches,
+  saveRecentSearch
+} from '../../utils/searchHistory'
 import { SearchIcon } from '../../Assets/icons/svgIcons'
 import './SearchInput.css'
 
@@ -32,6 +37,9 @@ export const SearchInput = () => {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [showSuggestions, setShowSuggestions] = useState(false)
+  const [recentSearches, setRecentSearches] = useState(() =>
+    loadRecentSearches()
+  )
   const rootRef = useRef(null)
 
   const isSearchPage = location.pathname === '/search'
@@ -61,15 +69,41 @@ export const SearchInput = () => {
     setShowSuggestions(true)
   }
 
+  const rememberQuery = (query) => {
+    const value = query.trim()
+    if (!value) return
+    setRecentSearches(saveRecentSearch(value))
+  }
+
+  const openSearch = (term) => {
+    const value = term.trim()
+    if (!value) return
+    rememberQuery(value)
+    setSearchValue(value)
+    if (isSearchPage) {
+      setSearchParams({ q: value }, { replace: true })
+    } else {
+      navigate(`/search?q=${encodeURIComponent(value)}`)
+    }
+    setShowSuggestions(false)
+  }
+
   const handleSubmit = (event) => {
     event.preventDefault()
-    if (!trimmed) return
-    setSearchValue(trimmed)
-    if (isSearchPage) {
-      setSearchParams({ q: trimmed }, { replace: true })
-    } else {
-      navigate(`/search?q=${encodeURIComponent(trimmed)}`)
-    }
+    openSearch(trimmed)
+  }
+
+  const handleRecentClick = (term) => {
+    openSearch(term)
+  }
+
+  const handleClearRecent = () => {
+    clearRecentSearches()
+    setRecentSearches([])
+  }
+
+  const handleSuggestionClick = () => {
+    rememberQuery(trimmed)
     setShowSuggestions(false)
   }
 
@@ -78,7 +112,7 @@ export const SearchInput = () => {
   }
 
   const openSuggestions = () => {
-    if (trimmed) setShowSuggestions(true)
+    if (trimmed || recentSearches.length > 0) setShowSuggestions(true)
   }
 
   const monsterHits = results.monsters.slice(0, SUGGESTION_LIMIT)
@@ -98,7 +132,9 @@ export const SearchInput = () => {
           className='search-input'
           placeholder={placeholder}
           aria-label={placeholder}
-          aria-expanded={showSuggestions && trimmed !== ''}
+          aria-expanded={
+            showSuggestions && (trimmed !== '' || recentSearches.length > 0)
+          }
           aria-controls='search-suggestions'
           autoComplete='off'
           value={value}
@@ -117,13 +153,42 @@ export const SearchInput = () => {
         </button>
       </form>
 
-      {showSuggestions && trimmed !== '' && (
+      {showSuggestions && (trimmed !== '' || recentSearches.length > 0) && (
         <div
           id='search-suggestions'
           className='search-suggestions'
           aria-label='Search suggestions'
         >
-          {loading && results.total === 0 ? (
+          {trimmed === '' ? (
+            <section className='search-suggestion-group'>
+              <div className='search-recent-heading'>
+                <h2 className='search-suggestion-heading'>Recent searches</h2>
+                <button
+                  type='button'
+                  className='search-recent-clear'
+                  onClick={handleClearRecent}
+                >
+                  Clear
+                </button>
+              </div>
+              <ul>
+                {recentSearches.map((term) => (
+                  <li key={term}>
+                    <button
+                      type='button'
+                      className='search-suggestion search-recent-item'
+                      onClick={() => handleRecentClick(term)}
+                    >
+                      <span className='search-suggestion-name'>{term}</span>
+                      <span className='search-suggestion-meta'>
+                        Search again
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : loading && results.total === 0 ? (
             <p className='search-suggestions-empty'>Searching...</p>
           ) : results.total === 0 ? (
             <p className='search-suggestions-empty'>
@@ -142,7 +207,7 @@ export const SearchInput = () => {
                         <Link
                           className='search-suggestion'
                           to={`/monsters/${monster.slug}`}
-                          onClick={() => setShowSuggestions(false)}
+                          onClick={handleSuggestionClick}
                         >
                           <span className='search-suggestion-name'>
                             {monster.name}
@@ -168,7 +233,7 @@ export const SearchInput = () => {
                         <Link
                           className='search-suggestion'
                           to={`/quests/${quest.slug}`}
-                          onClick={() => setShowSuggestions(false)}
+                          onClick={handleSuggestionClick}
                         >
                           <span className='search-suggestion-name'>
                             {quest.name}
@@ -195,7 +260,7 @@ export const SearchInput = () => {
                         <Link
                           className='search-suggestion'
                           to={`/items?q=${encodeURIComponent(item.name)}`}
-                          onClick={() => setShowSuggestions(false)}
+                          onClick={handleSuggestionClick}
                         >
                           <span className='search-suggestion-name'>
                             {item.name}
@@ -214,7 +279,10 @@ export const SearchInput = () => {
               <Link
                 className='search-all-link'
                 to={`/search?q=${encodeURIComponent(trimmed)}`}
-                onClick={() => setShowSuggestions(false)}
+                onClick={() => {
+                  rememberQuery(trimmed)
+                  setShowSuggestions(false)
+                }}
               >
                 See all {results.total} result
                 {results.total === 1 ? '' : 's'} for &ldquo;{trimmed}&rdquo;
