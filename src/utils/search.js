@@ -1,4 +1,4 @@
-import { formatMapName } from './quests'
+import { formatMapName } from './quests.js'
 
 /**
  * Búsqueda global sobre monstruos, misiones y materiales.

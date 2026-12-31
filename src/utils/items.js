@@ -3,7 +3,7 @@
  *
  * Cada fila de `monster.drops.{lowRank,highRank}` es
  * `[item, ...valores]` y las columnas dependen del tipo de monstruo:
- *  - pequeño: `[item, Monster Reward]`
+ *  - pequeño: `[item, Monster Reward]` o `[item, tasa, fuente]` (BodyCarves, Dead, ...)
  *  - Jhen Mohran: `[item, Body Carves (x8), Wound Reward, Inside Mouth Carves]`
  *  - grande: `[item, Body Carves, Capture Reward, Wound Rewards, Shiny Drops,
  *             Tail Carves?, Head Carves?]`
@@ -35,7 +35,11 @@ const RANK_LABELS = {
 }
 
 function columnsFor(monster, row) {
-  if (!monster.isLarge) return SMALL_COLUMNS
+  if (!monster.isLarge) {
+    // Los monstruos pequeños guardan la fuente en la tercera columna
+    // (`[item, tasa, 'BodyCarves' | 'Dead' | ...]`).
+    return [row[2] || SMALL_COLUMNS[0]]
+  }
   if (monster.name === 'Jhen Mohran' || row.length === 4) return JHEN_COLUMNS
   return LARGE_COLUMNS
 }

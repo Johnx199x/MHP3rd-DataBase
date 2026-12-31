@@ -37,19 +37,25 @@ export const MonsterDrops = ({ drops, dropsRank, monsterName, isLarge }) => {
                     <tr>
                         <th className='monster-drops-table-header'>Item name</th>
                         <th className='monster-drops-table-header'>Monster Reward</th>
+                        <th className='monster-drops-table-header'>Source</th>
                     </tr>
                 )}
             </thead>
             <tbody>
                 {drops.map((element, index) => ( 
                     <tr key={index} className='monster-drops-table-row'>
-                        {element.map((item, itemIndex) => (
+                        {[
+                            ...element,
+                            ...(!isLarge && element.length < 3 ? ['—'] : [])
+                        ].map((item, itemIndex) => (
                             <td className="monster-drops-table-item" key={itemIndex}>
-                                {itemIndex === 0 || item === "-" 
-                                    ? item 
-                                    : item === 0 // if item have 0% change for "-" 
-                                        ? "-" 
-                                        : `${item}%`
+                                {!isLarge && itemIndex === 2
+                                    ? item
+                                    : itemIndex === 0 || item === "-" 
+                                        ? item 
+                                        : item === 0 // if item have 0% change for "-" 
+                                            ? "-" 
+                                            : `${item}%`
                                 }
                             </td>
                         ))}

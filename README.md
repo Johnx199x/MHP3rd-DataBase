@@ -1,6 +1,26 @@
 # Monster Hunter Portable 3rd Database
 
-A comprehensive database application for Monster Hunter Portable 3rd (MHP3rd) providing detailed information about monsters, quests, and hunting data.
+A fan-built database for Monster Hunter Portable 3rd (MHP3rd): monsters, quests,
+materials and hunting data in a fast, static React app.
+
+## Features
+
+- **Monsters**: all 60 monsters with hunter notes, type, danger rating, elements,
+  ailments, weaknesses, breakable parts, hunt tips and Low/High Rank drop tables.
+- **Quests**: all 129 Village and Guild quests with client, objective, reward,
+  location, difficulty, key quest markers and target monsters.
+- **Items**: material catalog built from monster drop tables, with sources grouped
+  by monster, rank and drop rate.
+- **Search**: global header search across monsters, quests and items, with grouped
+  suggestions and a full `/search` results page.
+- **Filters and sorting**: filter monsters by type/weakness and sort by name,
+  danger or type; filter quests by location, key quests and sort by reward or name.
+- **Quest log**: mark quests as completed; progress is stored in `localStorage` and
+  summarised on `/quests`.
+- **Deep links and SEO**: shareable URLs for every monster (`/monsters/:slug`) and
+  quest (`/quests/:slug`), per-route metadata, Open Graph/Twitter tags and a
+  sitemap generated at build time.
+- **Themes**: dark and light themes, defaulting to the system preference.
 
 ## Data Sources
 
@@ -15,31 +35,25 @@ A comprehensive database application for Monster Hunter Portable 3rd (MHP3rd) pr
 
 **Quest Data:** Original content created based on in-game data
 
-## Description
-
-This is a developing database application for Monster Hunter Portable 3rd (MHP3rd). The main focus is to provide detailed information about monsters, quests, and hunting mechanics to help players in their hunting adventures.
-
-## Project Status
-
-### 🚧 In Development 🚧
-
-The application currently contains data related to MHP3rd monsters and Village quests. Additional features and content are being actively developed.
-
-## Current Features
-
-- **Monster Database**: Comprehensive information about all MHP3rd monsters
-- **Monster Search**: Find monsters by name with quick search functionality
-- **Combat Data**: Detailed weaknesses, resistances, and combat mechanics
-- **Loot System**: Complete monster loot tables with drop rates
-- **Quest Information**: All Village quests including key quest identification
-
 ## Planned Features
 
-- Guild quests database
-- Equipment and weapon information
-- Materials and crafting recipes
-- Advanced filtering and sorting options
-- Mobile-responsive improvements
+- Locations and area maps
+- Equipment and weapon trees
+- Crafting recipes
+
+## Development
+
+Requires Node >=26 <27 and pnpm.
+
+```bash
+pnpm dev       # Vite dev server
+pnpm build     # generate sitemap.xml and build dist/
+pnpm lint      # ESLint
+pnpm test      # node --test tests/
+pnpm preview   # serve dist/
+```
+
+CI runs lint, tests and build on every push and pull request.
 
 ## Issues & Feedback
 
