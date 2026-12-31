@@ -138,7 +138,7 @@ Needs Node >=24 (the Node 26 requirement above satisfies it). Use
 
 ## Housekeeping
 
-- **Do not run `git commit` unless the user explicitly asks for it.** Leave changes uncommitted by default.
+- **Do not run `git commit` unless the user explicitly asks for it or you ask him and him aprove** Leave changes uncommitted by default.
 - `.DS_Store`, `dist/`, `.vercel/`, `.env` are gitignored — never commit them.
 - Branch `master`, remote `github.com/Johnx199x/mh3rd-db`.
 - Comments and README are partly in Spanish; that is normal for this repo.
