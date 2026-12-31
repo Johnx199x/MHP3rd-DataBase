@@ -1,5 +1,6 @@
 import './MonstersPage.css'
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import { MonsterTypeSelector } from '../Components/monster/MonsterTypeSelector'
 import { MonsterList } from '../Components/monster/MonsterList'
@@ -16,10 +17,21 @@ const SORT_OPTIONS = [
 export default function MonstersPage () {
   const { searchValue, setSearchValue } = useSearchContext()
 
+  const [searchParams, setSearchParams] = useSearchParams()
   const [monsterType, setMonsterType] = useState('small')
-  const [typeFilter, setTypeFilter] = useState('all')
-  const [weaknessFilter, setWeaknessFilter] = useState('all')
-  const [sort, setSort] = useState('name')
+  const typeFilter = searchParams.get('type') || 'all'
+  const weaknessFilter = searchParams.get('weakness') || 'all'
+  const sort = searchParams.get('sort') || 'name'
+
+  const updateFilter = (key, value, fallback) => {
+    const next = new URLSearchParams(searchParams)
+    if (value === fallback) next.delete(key)
+    else next.set(key, value)
+    setSearchParams(next, { replace: true })
+  }
+  const setTypeFilter = (value) => updateFilter('type', value, 'all')
+  const setWeaknessFilter = (value) => updateFilter('weakness', value, 'all')
+  const setSort = (value) => updateFilter('sort', value, 'name')
 
   const { filteredMonsters, filterOptions, error, loading } = useFilteredMonsters(
     searchValue,
@@ -36,9 +48,7 @@ export default function MonstersPage () {
 
   const clearFilters = () => {
     setSearchValue('')
-    setTypeFilter('all')
-    setWeaknessFilter('all')
-    setSort('name')
+    setSearchParams({}, { replace: true })
   }
 
   return (
