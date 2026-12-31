@@ -20,10 +20,11 @@ pnpm preview   # serve dist/
 ## Tests
 
 `tests/*.test.js` uses the Node built-in test runner (`node --test tests/`), no extra
-dependency. Covers `slug.js`, `quests.js`, `items.js`, `search.js`, `questTracker.js`
-and data invariants (`tests/data.test.js`: 60 monsters, 129 quests, unique ids/slugs,
-valid targets and map keys). Keep utils free of browser-only imports so they stay
-testable in Node; `questTracker.js` accepts an injected storage object for tests.
+dependency. Covers `slug.js`, `quests.js`, `items.js`, `search.js`, `questTracker.js`,
+`locations.js` and data invariants (`tests/data.test.js`: 60 monsters, 129 quests,
+unique ids/slugs, valid targets and map keys). Keep utils free of browser-only imports
+so they stay testable in Node; `questTracker.js` accepts an injected storage object for
+tests.
 
 ## Architecture
 
@@ -42,6 +43,7 @@ src/main.jsx → src/App.jsx (BrowserRouter, lazy routes)
   src/utils/items.js             item catalog derived from drop tables
   src/utils/search.js            cross-entity search + ranking
   src/utils/questTracker.js      localStorage persistence for completed quests
+  src/utils/locations.js         groups quests/monsters by map for /locations
   src/pages/*.jsx                one file per route
   src/Components/{layout,monster,quest,ui}/
   src/context/SearchContext.jsx  search state shared by header + pages
@@ -136,6 +138,7 @@ Needs Node >=24 (the Node 26 requirement above satisfies it). Use
 
 ## Housekeeping
 
+- **Do not run `git commit` unless the user explicitly asks for it.** Leave changes uncommitted by default.
 - `.DS_Store`, `dist/`, `.vercel/`, `.env` are gitignored — never commit them.
 - Branch `master`, remote `github.com/Johnx199x/mh3rd-db`.
 - Comments and README are partly in Spanish; that is normal for this repo.
