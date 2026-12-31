@@ -1,10 +1,14 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useSearchIndex } from '../hooks/useSearchIndex'
 import { PageMeta } from '../Components/ui/PageMeta'
 import { formatMapName } from '../utils/quests'
 import CustomLoader from '../Components/ui/CustomLoader'
+import { Pagination } from '../Components/ui/Pagination'
+import { paginate } from '../utils/pagination'
 import './SearchPage.css'
+
+const PAGE_SIZE = 12
 
 const SITE_NAME = 'MHP3rd Database'
 
@@ -12,6 +16,20 @@ export default function SearchPage() {
   const [searchParams] = useSearchParams()
   const query = (searchParams.get('q') || '').trim()
   const { results, loading } = useSearchIndex(query)
+  const [pages, setPages] = useState({ monsters: 1, quests: 1, items: 1 })
+  const [lastQuery, setLastQuery] = useState(query)
+
+  if (lastQuery !== query) {
+    setLastQuery(query)
+    setPages({ monsters: 1, quests: 1, items: 1 })
+  }
+
+  const setSectionPage = (section) => (page) => {
+    setPages((prev) => ({ ...prev, [section]: page }))
+  }
+  const monsterPage = paginate(results.monsters, pages.monsters, PAGE_SIZE)
+  const questPage = paginate(results.quests, pages.quests, PAGE_SIZE)
+  const itemPage = paginate(results.items, pages.items, PAGE_SIZE)
 
   const meta = useMemo(
     () => ({
@@ -66,7 +84,7 @@ export default function SearchPage() {
                 Monsters <span>{results.monsters.length}</span>
               </h2>
               <ul className='search-result-list'>
-                {results.monsters.map((monster) => (
+                {monsterPage.items.map((monster) => (
                   <li key={monster.id}>
                     <Link
                       className='search-result-link'
@@ -80,6 +98,11 @@ export default function SearchPage() {
                   </li>
                 ))}
               </ul>
+              <Pagination
+                {...monsterPage}
+                onPageChange={setSectionPage('monsters')}
+                label='Monster search results pagination'
+              />
             </section>
           )}
 
@@ -89,7 +112,7 @@ export default function SearchPage() {
                 Quests <span>{results.quests.length}</span>
               </h2>
               <ul className='search-result-list'>
-                {results.quests.map((quest) => (
+                {questPage.items.map((quest) => (
                   <li key={quest.id}>
                     <Link
                       className='search-result-link'
@@ -109,6 +132,11 @@ export default function SearchPage() {
                   </li>
                 ))}
               </ul>
+              <Pagination
+                {...questPage}
+                onPageChange={setSectionPage('quests')}
+                label='Quest search results pagination'
+              />
             </section>
           )}
 
@@ -118,7 +146,7 @@ export default function SearchPage() {
                 Items <span>{results.items.length}</span>
               </h2>
               <ul className='search-result-list'>
-                {results.items.map((item) => (
+                {itemPage.items.map((item) => (
                   <li key={item.name}>
                     <Link
                       className='search-result-link'
@@ -134,6 +162,11 @@ export default function SearchPage() {
                   </li>
                 ))}
               </ul>
+              <Pagination
+                {...itemPage}
+                onPageChange={setSectionPage('items')}
+                label='Item search results pagination'
+              />
             </section>
           )}
         </>

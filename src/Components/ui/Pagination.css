@@ -1,0 +1,26 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.pagination-status {
+  font-size: 0.85rem;
+  color: var(--second-text-color-dark);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination-btn:disabled:hover {
+  background: transparent;
+}
+
+body.lightTheme .pagination-status {
+  color: var(--second-text-color-light);
+}

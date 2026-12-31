@@ -4,7 +4,11 @@ import { useItemData } from '../hooks/useItemData'
 import { CollapsibleSection } from '../Components/ui/CollapsibleSection'
 import { toSlug } from '../utils/slug'
 import { SearchIcon } from '../Assets/icons/svgIcons'
+import { Pagination } from '../Components/ui/Pagination'
+import { paginate } from '../utils/pagination'
 import './ItemsPage.css'
+
+const PAGE_SIZE = 24
 
 const RANK_FILTERS = [
   { value: 'all', label: 'All ranks' },
@@ -22,8 +26,18 @@ export default function ItemsPage() {
   const { allItems } = useItemData()
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('q') || ''
-  const setQuery = (value) =>
-    setSearchParams(value ? { q: value } : {}, { replace: true })
+  const rawPage = Number(searchParams.get('page')) || 1
+  const setQuery = (value) => {
+    const next = new URLSearchParams()
+    if (value) next.set('q', value)
+    setSearchParams(next, { replace: true })
+  }
+  const setPage = (value) => {
+    const next = new URLSearchParams(searchParams)
+    if (value <= 1) next.delete('page')
+    else next.set('page', String(value))
+    setSearchParams(next, { replace: true })
+  }
   const [rank, setRank] = useState('all')
   const [sort, setSort] = useState('name')
 
@@ -65,6 +79,12 @@ export default function ItemsPage() {
     })
   }, [allItems, query, rank, sort])
 
+  const pagination = useMemo(
+    () => paginate(items, rawPage, PAGE_SIZE),
+    [items, rawPage]
+  )
+  const visibleItems = pagination.items
+
   const hasActiveFilters = query.trim() !== '' || rank !== 'all' || sort !== 'name'
 
   return (
@@ -98,7 +118,10 @@ export default function ItemsPage() {
                   type='button'
                   className={`item-type${isActive ? ' item-type-selected' : ''}`}
                   aria-pressed={isActive}
-                  onClick={() => setRank(option.value)}
+                  onClick={() => {
+                    setRank(option.value)
+                    setPage(1)
+                  }}
                 >
                   {option.label}
                 </button>
@@ -110,7 +133,10 @@ export default function ItemsPage() {
             <span>Sort:</span>
             <select
               value={sort}
-              onChange={(event) => setSort(event.target.value)}
+              onChange={(event) => {
+                setSort(event.target.value)
+                setPage(1)
+              }}
               aria-label='Sort items'
             >
               {SORT_OPTIONS.map((option) => (
@@ -125,6 +151,9 @@ export default function ItemsPage() {
         <p className='items-results-indicator' role='status'>
           <span className='results-count'>
             {items.length} item{items.length === 1 ? '' : 's'} found
+            {pagination.totalPages > 1
+              ? ` · showing ${pagination.startIndex}–${pagination.endIndex}`
+              : ''}
             {query.trim() !== '' ? ` for "${query.trim()}"` : ''}
           </span>
           {items.length === 0 && (
@@ -149,7 +178,7 @@ export default function ItemsPage() {
       </section>
 
       <ul className='items-list'>
-        {items.map((item) => (
+        {visibleItems.map((item) => (
           <li key={item.name} className='items-list-item'>
             <CollapsibleSection
               title={
@@ -219,6 +248,12 @@ export default function ItemsPage() {
           </li>
         ))}
       </ul>
+
+      <Pagination
+        {...pagination}
+        onPageChange={setPage}
+        label='Items pagination'
+      />
     </div>
   )
 }
