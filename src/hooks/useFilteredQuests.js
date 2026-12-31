@@ -27,6 +27,26 @@ export default function useFilteredQuests(searchValue, options = {}) {
     return [...values].sort((a, b) => formatMapName(a).localeCompare(formatMapName(b)))
   }, [quests])
 
+  // Niveles de dificultad que existen de verdad en data.json para cada tipo
+  // (Guild solo tiene 1★–3★; antes la UI ofrecía hasta 8★ vacías).
+  const levelsByType = useMemo(() => {
+    const byType = {}
+    quests.forEach((item) => {
+      if (!item.questType) return
+      const difficulty = Number(item.difficulty)
+      if (Number.isNaN(difficulty)) return
+      if (!byType[item.questType]) byType[item.questType] = new Set()
+      byType[item.questType].add(difficulty)
+    })
+    const result = {}
+    Object.entries(byType).forEach(([type, values]) => {
+      result[type] = [...values]
+        .sort((a, b) => a - b)
+        .map((value) => `${value}★`)
+    })
+    return result
+  }, [quests])
+
   const filteredQuests = useMemo(() => {
     if (loading || error || !quests.length) return []
 
@@ -71,5 +91,12 @@ export default function useFilteredQuests(searchValue, options = {}) {
     return filtered
   }, [quests, searchValue, map, keyOnly, sort, loading, error])
 
-  return { filteredQuests, maps, totalQuests: quests.length, loading, error }
+  return {
+    filteredQuests,
+    maps,
+    levelsByType,
+    totalQuests: quests.length,
+    loading,
+    error
+  }
 }

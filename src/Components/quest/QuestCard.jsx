@@ -22,14 +22,12 @@ export const QuestCard = ({ questTypeB }) => {
   const [keyOnly, setKeyOnly] = useState(false);
   const [sort, setSort] = useState("default");
 
-  const { filteredQuests, maps, totalQuests, loading } = useFilteredQuests(
-    searchValue,
-    {
+  const { filteredQuests, maps, levelsByType, totalQuests, loading } =
+    useFilteredQuests(searchValue, {
       map: mapFilter,
       keyOnly,
       sort
-    }
-  );
+    });
   const trimmedSearch = searchValue.trim();
   const isSearching = trimmedSearch !== "";
   const hasActiveFilters =
@@ -37,12 +35,17 @@ export const QuestCard = ({ questTypeB }) => {
 
   if (loading) return <CustomLoader />;
 
+  const starLevels = levelsByType[questTypeB] || [];
+  const activeLevel = starLevels.includes(misionLevel)
+    ? misionLevel
+    : starLevels[0] || misionLevel;
+
   // Sin búsqueda: solo las misiones de la pestaña y estrella seleccionadas.
   const visibleQuests = isSearching
     ? filteredQuests
     : filteredQuests.filter(
         (ele) =>
-          ele.difficulty + "★" === misionLevel &&
+          ele.difficulty + "★" === activeLevel &&
           ele.questType === questTypeB
       );
 
@@ -57,7 +60,8 @@ export const QuestCard = ({ questTypeB }) => {
     <div>
       <nav>
         <QuestStarSelection
-          questType={questTypeB}
+          starLevels={starLevels}
+          questLevel={activeLevel}
           searchValue={searchValue}
           setQuestLevel={setMisionLevel}
         />

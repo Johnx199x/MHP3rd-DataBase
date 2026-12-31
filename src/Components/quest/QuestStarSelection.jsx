@@ -1,34 +1,23 @@
-import { useState } from 'react'
 import './QuestStarSelection.css'
 
 export const QuestStarSelection = ({
-  questType,
+  starLevels = [],
+  questLevel,
   searchValue,
   setQuestLevel
 }) => {
-  const starLevels =
-    questType === 'Village'
-      ? ['1★', '2★', '3★', '4★', '5★', '6★']
-      : ['1★', '2★', '3★', '4★', '5★', '6★', '7★', '8★']
-
-  // Número de estrella seleccionada (1..8). Antes se guardaba el texto del
-  // `innerText` y se comparaba con `==`; además `aria-selected` estaba fijado
-  // a `index === 0`, así que solo la primera pestaña se anunciaba activa.
-  const [selectedStar, setSelectedStar] = useState(1)
-
-  const handleStarSelect = (starNumber) => {
-    setSelectedStar(starNumber)
-    setQuestLevel(`${starNumber}★`)
+  const handleStarSelect = (starLevel) => {
+    setQuestLevel(starLevel)
   }
 
-  const handleKeyDown = (starNumber, event) => {
+  const handleKeyDown = (starLevel, event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
-      handleStarSelect(starNumber)
+      handleStarSelect(starLevel)
     }
   }
 
-  if (searchValue !== '') {
+  if (searchValue !== '' || starLevels.length === 0) {
     return null
   }
 
@@ -38,9 +27,8 @@ export const QuestStarSelection = ({
       aria-label='Quest difficulty selection'
     >
       <ul className='item-type-select' role='tablist'>
-        {starLevels.map((starLevel, index) => {
-          const starNumber = index + 1
-          const isSelected = selectedStar === starNumber
+        {starLevels.map((starLevel) => {
+          const isSelected = questLevel === starLevel
           return (
             <li
               key={starLevel}
@@ -51,8 +39,8 @@ export const QuestStarSelection = ({
               className={`quest-star item-type${
                 isSelected ? ' item-type-selected quest-star-selected' : ''
               }`}
-              onClick={() => handleStarSelect(starNumber)}
-              onKeyDown={(event) => handleKeyDown(starNumber, event)}
+              onClick={() => handleStarSelect(starLevel)}
+              onKeyDown={(event) => handleKeyDown(starLevel, event)}
             >
               {starLevel.replace('★', '')}
             </li>
