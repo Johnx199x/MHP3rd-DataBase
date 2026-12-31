@@ -25,7 +25,7 @@ export const MonsterTypeSelector = ({
 
   if (isSearching) {
     return (
-      <nav className='monster-type-nav' style={{ width: '100%' }}>
+      <nav className='monster-type-nav' aria-label='Monster size'>
         <ul className='item-type-select'>
           <li className='item-type-note'>Search Result:</li>
         </ul>
@@ -34,7 +34,7 @@ export const MonsterTypeSelector = ({
   }
 
   return (
-    <nav className='monster-type-nav' style={{ width: '100%' }}>
+    <nav className='monster-type-nav' aria-label='Monster size'>
       <ul className='item-type-select item-type-select--fill' role='tablist'>
         {OPTIONS.map(({ value, label }) => {
           const isSelected = monsterType === value

@@ -6,6 +6,36 @@
  * en degradado; ahora el nombre va en el color del tema y la información
  * ("esta misión es obligatoria para avanzar") vive en el sello.
  */
+.quest-filter-bar {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0;
+}
+
+.quest-results-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 12px 1rem;
+  text-align: center;
+}
+
+.quest-results-indicator .results-count {
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.quests-empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
 .quest-container {
   padding: 1rem;
   max-width: 1200px;

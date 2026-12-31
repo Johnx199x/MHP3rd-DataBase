@@ -5,6 +5,7 @@ import useTargetImages from '../hooks/useTargetImages'
 import { QuestDetails } from '../Components/quest/QuestDetails'
 import { PageMeta } from '../Components/ui/PageMeta'
 import CustomLoader from '../Components/ui/CustomLoader'
+import { formatMapName } from '../utils/quests'
 import chest from '../Assets/icons/Others/Chest.webp'
 import './QuestDetailPage.css'
 
@@ -43,7 +44,7 @@ export default function QuestDetailPage() {
       `${current.name}: ${current.questType} ${current.difficulty}★ quest in Monster ` +
       `Hunter Portable 3rd. Objective: ${current.objective}. ` +
       `Client: ${current.client}. Reward: ${rewardText}. ` +
-      `Location: ${current.map || 'unknown'}.`,
+      `Location: ${formatMapName(current.map)}.`,
     path: `/quests/${current.slug}`
   }
 
@@ -72,7 +73,7 @@ export default function QuestDetailPage() {
             <span className='detail-sep' aria-hidden='true'>·</span>
             <span>{current.difficulty}★</span>
             <span className='detail-sep' aria-hidden='true'>·</span>
-            <span>{current.map || 'Unknown location'}</span>
+            <span>{formatMapName(current.map)}</span>
             {current.isKey && (
               <>
                 <span className='detail-sep' aria-hidden='true'>·</span>

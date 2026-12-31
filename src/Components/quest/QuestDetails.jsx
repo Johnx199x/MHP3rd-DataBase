@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { toSlug, normalizeMonsterName } from '../../utils/slug'
+import { formatMapName } from '../../utils/quests'
 
 /**
  * Cuerpo de una misión (cliente, descripción, recompensa, mapa, objetivo y
@@ -35,7 +36,7 @@ export const QuestDetails = ({
 
         <li className='list-item'>
           <span className='item-tag'>Map:</span>
-          <span>{map || 'Unknown'}</span>
+          <span>{formatMapName(map)}</span>
         </li>
 
         <li className='list-item'>

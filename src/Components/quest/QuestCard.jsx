@@ -5,12 +5,30 @@ import { QuestInfo } from "./QuestInfo";
 import { useSearchContext } from "../../context/SearchContext";
 import { QuestStarSelection } from "./QuestStarSelection";
 import CustomLoader from "../ui/CustomLoader";
+import { formatMapName } from "../../utils/quests";
+
+const SORT_OPTIONS = [
+  { value: "default", label: "Default order" },
+  { value: "reward", label: "Reward (high–low)" },
+  { value: "name", label: "Name (A–Z)" }
+];
 
 export const QuestCard = ({ questTypeB }) => {
-  const { searchValue } = useSearchContext();
+  const { searchValue, setSearchValue } = useSearchContext();
   const [misionLevel, setMisionLevel] = useState("1★");
-  const { filteredQuests, loading } = useFilteredQuests(searchValue);
-  const isSearching = searchValue.trim() !== "";
+  const [mapFilter, setMapFilter] = useState("all");
+  const [keyOnly, setKeyOnly] = useState(false);
+  const [sort, setSort] = useState("default");
+
+  const { filteredQuests, maps, loading } = useFilteredQuests(searchValue, {
+    map: mapFilter,
+    keyOnly,
+    sort
+  });
+  const trimmedSearch = searchValue.trim();
+  const isSearching = trimmedSearch !== "";
+  const hasActiveFilters =
+    isSearching || mapFilter !== "all" || keyOnly || sort !== "default";
 
   if (loading) return <CustomLoader />;
 
@@ -23,6 +41,13 @@ export const QuestCard = ({ questTypeB }) => {
           ele.questType === questTypeB
       );
 
+  const clearFilters = () => {
+    setSearchValue("");
+    setMapFilter("all");
+    setKeyOnly(false);
+    setSort("default");
+  };
+
   return (
     <div>
       <nav>
@@ -33,39 +58,97 @@ export const QuestCard = ({ questTypeB }) => {
         />
       </nav>
 
-      {isSearching && (
-        <p className="quest-results-indicator">
+      <div className="quest-filter-bar">
+        <div className="filter-bar" role="group" aria-label="Quest filters">
+          <label className="filter-field">
+            <span>Location</span>
+            <select
+              value={mapFilter}
+              onChange={(event) => setMapFilter(event.target.value)}
+            >
+              <option value="all">All locations</option>
+              {maps.map((mapValue) => (
+                <option key={mapValue} value={mapValue}>
+                  {formatMapName(mapValue)}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="filter-field">
+            <span>Sort</span>
+            <select
+              value={sort}
+              onChange={(event) => setSort(event.target.value)}
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <button
+            type="button"
+            className={`item-type filter-toggle${keyOnly ? " item-type-selected" : ""}`}
+            aria-pressed={keyOnly}
+            onClick={() => setKeyOnly(!keyOnly)}
+          >
+            Key quests only
+          </button>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              className="filter-clear"
+              onClick={clearFilters}
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {hasActiveFilters && (
+        <p className="quest-results-indicator" role="status">
           <span className="results-count">
-            {visibleQuests.length} result
-            {visibleQuests.length === 1 ? "" : "s"} found for "{searchValue}"
+            {visibleQuests.length}{" "}
+            {isSearching
+              ? `result${visibleQuests.length === 1 ? "" : "s"} found for "${trimmedSearch}"`
+              : `quest${visibleQuests.length === 1 ? "" : "s"} shown`}
           </span>
           {visibleQuests.length === 0 && (
             <span className="no-results">
-              Try adjusting your search terms
+              Try adjusting your search or filters
             </span>
           )}
         </p>
       )}
 
       <div className="quest-container">
-        <ul className="quests-list">
-          {visibleQuests.map((ele) => (
-            <QuestInfo
-              key={ele.id}
-              slug={ele.slug}
-              name={ele.name}
-              client={ele.client}
-              description={ele.description}
-              reward={ele.reward}
-              map={ele.map}
-              isKey={ele.isKey}
-              questType={ele.questType}
-              difficulty={ele.difficulty}
-              objective={ele.objective}
-              targets={ele.targets}
-            />
-          ))}
-        </ul>
+        {visibleQuests.length === 0 && !hasActiveFilters ? (
+          <p className="quests-empty">No quests at this difficulty.</p>
+        ) : (
+          <ul className="quests-list">
+            {visibleQuests.map((ele) => (
+              <QuestInfo
+                key={ele.id}
+                slug={ele.slug}
+                name={ele.name}
+                client={ele.client}
+                description={ele.description}
+                reward={ele.reward}
+                map={ele.map}
+                isKey={ele.isKey}
+                questType={ele.questType}
+                difficulty={ele.difficulty}
+                objective={ele.objective}
+                targets={ele.targets}
+              />
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
